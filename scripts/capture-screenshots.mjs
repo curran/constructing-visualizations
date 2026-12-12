@@ -8,7 +8,7 @@ const args = new Map(
     return [key, value];
   }),
 );
-const output = path.resolve(args.get('output') || 'sreenshots');
+const output = path.resolve(args.get('output') || 'screenshots');
 const baseUrl =
   args.get('base-url') ||
   process.env.SCREENSHOT_BASE_URL ||
