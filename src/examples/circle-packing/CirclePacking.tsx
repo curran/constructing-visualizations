@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import { renderCircles } from './renderCircles';
+import { RegionKey } from './RegionKey';
 import { useDimensions } from './useDimensions';
 import { usePackedRoot } from './usePackedRoot';
 import { usePopulationDataset } from './usePopulationDataset';
@@ -11,6 +12,7 @@ export function CirclePacking() {
   const { ref, dimensions } = useDimensions();
   const layer = useRef<SVGGElement>(null);
   const { model, root, color } = usePackedRoot(data, dimensions);
+  const regions = [...(model?.value?.regionTotals.keys() ?? [])].sort();
   useEffect(() => {
     if (root && layer.current)
       renderCircles(select(layer.current), root, color);
@@ -18,6 +20,7 @@ export function CirclePacking() {
   return (
     <main className="flex flex-col w-full h-full">
       <header className="p-2 text-center text-xl">{rootLabel}</header>
+      <RegionKey regions={regions} color={color} />
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
           className="absolute inset-0 w-full h-full"
