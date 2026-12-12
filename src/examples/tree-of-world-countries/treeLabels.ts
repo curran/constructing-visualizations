@@ -7,6 +7,10 @@ type Group = Selection<SVGGElement, unknown, null, undefined>;
 type Point = HierarchyPointNode<Row>;
 type Position = (node: Point) => number;
 
+// The World and its regions. Leaves directly under the World (Antarctica,
+// Taiwan) sit side by side, and their centered labels would overlap.
+const isLabeled = (node: Point) => node.depth <= 1 && !!node.children;
+
 export function drawLabels(
   group: Group,
   root: Point,
@@ -15,10 +19,7 @@ export function drawLabels(
 ) {
   group
     .selectAll<SVGTextElement, Point>('text')
-    .data(
-      root.descendants().filter((node) => node.depth <= 1),
-      (node) => node.data.m49_code,
-    )
+    .data(root.descendants().filter(isLabeled), (node) => node.data.m49_code)
     .join('text')
     .interrupt()
     .transition()
