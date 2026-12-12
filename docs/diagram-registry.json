@@ -66,7 +66,7 @@
     "id": "join-lifecycle",
     "title": "Keyed join",
     "chapter": 3,
-    "description": "B survives a change in order. A leaves and C enters.",
+    "description": "A keyed join matches old nodes to new rows by key rather than position. A exits, B is reused, and C requires a new node.",
     "filename": "join-lifecycle.svg"
   },
   {

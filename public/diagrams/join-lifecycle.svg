@@ -1,22 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
   <title id="title">Keyed join</title>
-  <desc id="description">B survives a change in order. A leaves and C enters.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="70" y="18" font-size="10" text-anchor="middle">Old nodes</text>
-    <text x="200" y="18" font-size="10" text-anchor="middle">Key match</text>
-    <text x="330" y="18" font-size="10" text-anchor="middle">New rows</text>
-    <text x="70" y="48" font-size="10" text-anchor="middle">A</text>
-    <text x="200" y="48" font-size="10" text-anchor="middle">exit</text>
-    <text x="330" y="48" font-size="10" text-anchor="middle">
-    </text>
-    <text x="70" y="101" font-size="10" text-anchor="middle">B</text>
-    <text x="200" y="101" font-size="10" text-anchor="middle">reuse</text>
-    <text x="330" y="101" font-size="10" text-anchor="middle">C</text>
-    <text x="330" y="48" font-size="10" text-anchor="middle">B</text>
-    <path d="M82 44H174m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <path d="M82 97H174m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <path d="M224 97L316 44" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <text x="260" y="101" font-size="10" text-anchor="middle">enter</text>
-    <path d="M282 97H316m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
+  <desc id="description">A keyed join matches old nodes to new rows by key rather than position. A exits, B is reused, and C requires a new node.</desc>
+  <g font-family="DejaVu Sans, sans-serif" font-size="10" fill="#192e40" text-anchor="middle">
+    <text x="55" y="14">Old nodes</text>
+    <text x="200" y="14">Join operation</text>
+    <text x="345" y="14">New rows</text>
+    <g fill="#f2f5f7" stroke="#192e40" stroke-width="1.2">
+      <rect x="43" y="29" width="24" height="23" rx="2"/>
+      <rect x="43" y="64" width="24" height="23" rx="2"/>
+      <rect x="333" y="64" width="24" height="23" rx="2"/>
+      <rect x="333" y="99" width="24" height="23" rx="2"/>
+    </g>
+    <text x="55" y="44">A</text>
+    <text x="55" y="79">B</text>
+    <text x="345" y="79">B</text>
+    <text x="345" y="114">C</text>
+    <text x="200" y="34">Exit (remove)</text>
+    <text x="200" y="69">Update (reuse)</text>
+    <text x="200" y="104">Enter (create)</text>
+    <g fill="none" stroke="#192e40" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M67 40.5H328" stroke-dasharray="5 4"/>
+      <path d="M322 36.5L328 40.5L322 44.5"/>
+      <path d="M340 35.5L350 45.5M350 35.5L340 45.5"/>
+      <path d="M67 75.5H331M325 71.5L331 75.5L325 79.5"/>
+      <path d="M49 110.5H61M55 104.5V116.5"/>
+      <path d="M72 110.5H331" stroke-dasharray="5 4"/>
+      <path d="M325 106.5L331 110.5L325 114.5"/>
+    </g>
   </g>
 </svg>
