@@ -9,8 +9,8 @@
     <text x="192" y="48" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
     <circle cx="120" cy="63" r="3" fill="#999999"/>
     <path d="M162 63h12M168 57v12M120 63H89" fill="none" stroke="#111111" stroke-width="1"/>
-    <text x="296" y="46" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Center → A</text>
-    <text x="296" y="70" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Pointer → B</text>
-    <text x="296" y="94" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Stored answer → A</text>
+    <text x="296" y="46" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Nearest to center: A</text>
+    <text x="296" y="70" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Nearest to pointer: B</text>
+    <text x="296" y="94" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Stored answer: A</text>
   </g>
 </svg>
