@@ -8,10 +8,10 @@ test('activity legend has reserved space and highlights bands in both modes', as
   await expect(ticks).toHaveCount(18);
   for (const stream of [false, true]) {
     await page.getByRole('checkbox', {name:'Streamgraph'}).setChecked(stream);
-    await ticks.first().dispatchEvent('mouseenter');
+    await ticks.first().dispatchEvent('pointerenter');
     await expect(marks.first()).toHaveAttribute('opacity','1');
     await expect(marks.nth(1)).toHaveAttribute('opacity','0.2');
-    await ticks.first().dispatchEvent('mouseleave');
+    await ticks.first().dispatchEvent('pointerleave');
     await expect(marks.nth(1)).toHaveAttribute('opacity','1');
   }
   await page.setViewportSize({width:800,height:1250});
