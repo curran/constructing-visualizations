@@ -11,10 +11,10 @@ test('network highlights neighbors on hover and keyboard focus', async ({page}) 
   await expect(edges).toHaveCount(60);
   await expect(nodes.first()).toHaveAttribute('aria-label', /neighbors/);
   const target = nodes.first();
-  await target.dispatchEvent('mouseenter');
+  await target.dispatchEvent('pointerenter');
   await expect(graph.locator('circle[opacity="0.15"]').first()).toBeAttached();
   await expect(graph.locator('line[stroke-opacity="0.08"]').first()).toBeAttached();
-  await target.dispatchEvent('mouseleave');
+  await target.dispatchEvent('pointerleave');
   await expect(graph.locator('circle[opacity="1"]')).toHaveCount(21);
   await target.focus();
   await expect(target).toHaveAttribute('stroke','#000');

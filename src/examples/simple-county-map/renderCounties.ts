@@ -14,10 +14,10 @@ export function renderCounties(
     .attr('fill', '#d0d0d0')
     .attr('stroke', 'black')
     .attr('stroke-width', 0.2)
-    .on('mouseenter', function () {
+    .on('pointerenter', function () {
       select(this).attr('fill', 'black');
     })
-    .on('mouseleave', function () {
+    .on('pointerleave', function () {
       select(this).attr('fill', '#d0d0d0');
     });
   counties

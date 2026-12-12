@@ -31,8 +31,8 @@ export function renderBars(
       (exit) => exitBars(exit, baseline),
     );
   rects
-    .on('mouseenter', (_event, bin) => onHoverBin(bin))
-    .on('mouseleave', () => onHoverBin(null))
+    .on('pointerenter', (_event, bin) => onHoverBin(bin))
+    .on('pointerleave', () => onHoverBin(null))
     .attr('fill', barFill);
   rects
     .transition('bars')

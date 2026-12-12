@@ -10,11 +10,11 @@ test('county paths gray, black on hover and accessible at mobile size', async ({
   const counties = svg.locator('path');
   await expect(counties).toHaveCount(3221);
   await expect(counties.first()).toHaveAttribute('fill','#d0d0d0');
-  await counties.first().dispatchEvent('mouseenter');
+  await counties.first().dispatchEvent('pointerenter');
   await expect(counties.first()).toHaveAttribute('fill','black');
-  await counties.first().dispatchEvent('mouseleave');
+  await counties.first().dispatchEvent('pointerleave');
   await expect(counties.first()).toHaveAttribute('fill','#d0d0d0');
-  await expect(counties.first()).toHaveAttribute('stroke','white');
+  await expect(counties.first()).toHaveAttribute('stroke','black');
   await expect(page.locator('header, footer, svg text')).toHaveCount(0);
   await page.setViewportSize({ width: 375, height: 650 });
   await expect(svg).toHaveAttribute('width','375');
