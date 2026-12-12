@@ -129,7 +129,7 @@
     "id": "shared-interaction-state",
     "title": "One shared selection",
     "chapter": 6,
-    "description": "A single species value in the parent drives two views. A gesture in either view can request a change.",
+    "description": "Hovering a bar sets hoveredSpecies in the parent through a callback. Both views read that value. The scatter plot has no handler.",
     "filename": "shared-interaction-state.svg"
   },
   {
@@ -157,7 +157,7 @@
     "id": "histogram-binning",
     "title": "From values to bins",
     "chapter": 7,
-    "description": "Values 1, 2, 3, 3 and 5 yield counts of one, three and one at thresholds 2 and 4.",
+    "description": "Values 1, 2, 3, 3 and 5 fall into the bins [0, 2), [2, 4) and [4, 6), giving counts of one, three and one. The value 2 opens the middle bin.",
     "filename": "histogram-binning.svg"
   },
   {
