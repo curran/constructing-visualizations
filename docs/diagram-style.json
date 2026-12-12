@@ -1,0 +1,55 @@
+{
+  "width": 400,
+  "padding": 5,
+  "roles": {
+    "label": [
+      "Epigrafica, sans-serif",
+      10
+    ],
+    "note": [
+      "Epigrafica, sans-serif",
+      9
+    ],
+    "code": [
+      "Inconsolata, monospace",
+      9.5
+    ],
+    "math": [
+      "CMU Serif, serif",
+      10.5
+    ]
+  },
+  "palette": {
+    "ink": "#111111",
+    "secondary": "#555555",
+    "muted": "#999999",
+    "border": "#CCCCCC",
+    "surface": "#F8F8F8",
+    "paper": "#FFFFFF"
+  },
+  "strokes": [
+    0.6,
+    0.75,
+    1
+  ],
+  "accents": {
+    "marks-and-channels": [
+      "#006e70",
+      "#ab471e"
+    ],
+    "channel-choice": [
+      "#006e70"
+    ],
+    "categorical-color-mapping": [
+      "#006e70",
+      "#ab471e"
+    ],
+    "color-channel-perception": [
+      "#006e70",
+      "#ab471e",
+      "#725697",
+      "#4478a7",
+      "#84752a"
+    ]
+  }
+}
