@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="117" viewBox="0 8 400 117" role="img" aria-labelledby="title description">
   <title id="title">Animation-frame throttling</title>
   <desc id="description">Only C and E reach successive frames. Release F cancels the pending callback and applies the final value immediately.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="43" y="41" font-size="10" text-anchor="middle">Events</text>
-    <text x="43" y="99" font-size="10" text-anchor="middle">Map</text>
-    <path d="M82 37H386M82 95H157" fill="none" stroke="#d6dfe5" stroke-width="2"/>
-    <circle cx="92" cy="37" r="4" fill="#192e40"/>
-    <text x="92" y="24" font-size="10" text-anchor="middle">A</text>
-    <circle cx="121" cy="37" r="4" fill="#192e40"/>
-    <text x="121" y="24" font-size="10" text-anchor="middle">B</text>
-    <circle cx="149" cy="37" r="4" fill="#192e40"/>
-    <text x="149" y="24" font-size="10" text-anchor="middle">C</text>
-    <circle cx="209" cy="37" r="4" fill="#192e40"/>
-    <text x="209" y="24" font-size="10" text-anchor="middle">D</text>
-    <circle cx="242" cy="37" r="4" fill="#192e40"/>
-    <text x="242" y="24" font-size="10" text-anchor="middle">E</text>
-    <circle cx="313" cy="37" r="4" fill="#192e40"/>
-    <text x="313" y="24" font-size="10" text-anchor="middle">F</text>
-    <path d="M177 13V84" fill="none" stroke="#647989" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="177" y="117" font-size="10" text-anchor="middle">frame</text>
-    <path d="M272 13V84" fill="none" stroke="#647989" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="272" y="117" font-size="10" text-anchor="middle">frame</text>
-    <path d="M367 13V84" fill="none" stroke="#647989" stroke-width="1" stroke-dasharray="4 3"/>
-    <text x="367" y="117" font-size="10" text-anchor="middle">canceled</text>
-    <path d="M149 42L177 87M242 42L272 87M313 42V87" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <text x="177" y="99" font-size="10" text-anchor="middle">C</text>
-    <text x="272" y="99" font-size="10" text-anchor="middle">E</text>
-    <text x="313" y="99" font-size="10" text-anchor="middle">F</text>
-    <text x="338" y="65" font-size="10" text-anchor="middle">flush</text>
+  <g fill="#111111">
+    <text x="43" y="41" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Events</text>
+    <text x="43" y="99" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Map</text>
+    <path d="M82 37H386M82 95H157" fill="none" stroke="#CCCCCC" stroke-width="0.6"/>
+    <circle cx="92" cy="37" r="3" fill="#111111"/>
+    <text x="92" y="24" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">A</text>
+    <circle cx="121" cy="37" r="3" fill="#111111"/>
+    <text x="121" y="24" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
+    <circle cx="149" cy="37" r="3" fill="#111111"/>
+    <text x="149" y="24" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">C</text>
+    <circle cx="209" cy="37" r="3" fill="#111111"/>
+    <text x="209" y="24" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">D</text>
+    <circle cx="242" cy="37" r="3" fill="#111111"/>
+    <text x="242" y="24" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">E</text>
+    <circle cx="313" cy="37" r="3" fill="#111111"/>
+    <text x="313" y="24" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">F</text>
+    <path d="M177 13V84" fill="none" stroke="#555555" stroke-width="0.6" stroke-dasharray="3 2.5"/>
+    <text x="177" y="117" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">frame</text>
+    <path d="M272 13V84" fill="none" stroke="#555555" stroke-width="0.6" stroke-dasharray="3 2.5"/>
+    <text x="272" y="117" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">frame</text>
+    <path d="M367 13V84" fill="none" stroke="#555555" stroke-width="0.6" stroke-dasharray="3 2.5"/>
+    <text x="367" y="117" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">canceled</text>
+    <path d="M149 42L177 87M242 42L272 87M313 42V87" fill="none" stroke="#111111" stroke-width="1"/>
+    <text x="177" y="99" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">C</text>
+    <text x="272" y="99" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">E</text>
+    <text x="313" y="99" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">F</text>
+    <text x="338" y="65" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">flush</text>
   </g>
 </svg>

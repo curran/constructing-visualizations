@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="101" viewBox="0 4 400 101" role="img" aria-labelledby="title description">
   <title id="title">Simulation ticks</title>
   <desc id="description">The same three links form a triangle throughout these illustrative steps as the nodes spread apart.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="70" y="18" font-size="10" text-anchor="middle">Start</text>
-    <text x="200" y="18" font-size="10" text-anchor="middle">After a tick</text>
-    <text x="330" y="18" font-size="10" text-anchor="middle">Later</text>
-    <path d="M70 61L55 95H85Z" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <circle cx="70" cy="61" r="5" fill="#192e40"/>
-    <circle cx="55" cy="95" r="5" fill="#192e40"/>
-    <circle cx="85" cy="95" r="5" fill="#192e40"/>
-    <path d="M200 49L171 95H229Z" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <circle cx="200" cy="49" r="5" fill="#192e40"/>
-    <circle cx="171" cy="95" r="5" fill="#192e40"/>
-    <circle cx="229" cy="95" r="5" fill="#192e40"/>
-    <path d="M330 37L287 95H373Z" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <circle cx="330" cy="37" r="5" fill="#192e40"/>
-    <circle cx="287" cy="95" r="5" fill="#192e40"/>
-    <circle cx="373" cy="95" r="5" fill="#192e40"/>
-    <path d="M107 68H148m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <path d="M244 68H277m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
+  <g fill="#111111">
+    <text x="70" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Start</text>
+    <text x="200" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">After a tick</text>
+    <text x="330" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Later</text>
+    <path d="M70 61L55 95H85Z" fill="none" stroke="#111111" stroke-width="1"/>
+    <circle cx="70" cy="61" r="5" fill="#111111"/>
+    <circle cx="55" cy="95" r="5" fill="#111111"/>
+    <circle cx="85" cy="95" r="5" fill="#111111"/>
+    <path d="M200 49L171 95H229Z" fill="none" stroke="#111111" stroke-width="1"/>
+    <circle cx="200" cy="49" r="5" fill="#111111"/>
+    <circle cx="171" cy="95" r="5" fill="#111111"/>
+    <circle cx="229" cy="95" r="5" fill="#111111"/>
+    <path d="M330 37L287 95H373Z" fill="none" stroke="#111111" stroke-width="1"/>
+    <circle cx="330" cy="37" r="5" fill="#111111"/>
+    <circle cx="287" cy="95" r="5" fill="#111111"/>
+    <circle cx="373" cy="95" r="5" fill="#111111"/>
+    <path d="M107 68H148m-4 -3 4 3 -4 3" fill="none" stroke="#111111" stroke-width="1"/>
+    <path d="M244 68H277m-4 -3 4 3 -4 3" fill="none" stroke="#111111" stroke-width="1"/>
   </g>
 </svg>

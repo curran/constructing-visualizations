@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="107" viewBox="0 3 400 107" role="img" aria-labelledby="title description">
   <title id="title">Shifting the stack baseline</title>
   <desc id="description">A varying offset moves each column of the stack intact. The two layers retain their thickness at every date.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="100" y="17" font-size="10" text-anchor="middle">Zero baseline</text>
-    <text x="300" y="17" font-size="10" text-anchor="middle">Moving baseline</text>
-    <path fill="#d6dfe5" d="M25 105L100 105 175 105v-30l-75 -39 -75 34Z"/>
-    <path fill="#192e40" d="M25 105L100 105 175 105v-18l-75 -23 -75 27Z"/>
-    <path fill="#d6dfe5" d="M225 80L300 103 375 80v-30l-75 -16 -75 11Z"/>
-    <path fill="#192e40" d="M225 80L300 103 375 80v-18l-75 0 -75 4Z"/>
+  <g fill="#111111">
+    <text x="100" y="17" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Zero baseline</text>
+    <text x="300" y="17" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Moving baseline</text>
+    <path fill="#CCCCCC" d="M25 105L100 105 175 105v-30l-75 -39 -75 34Z"/>
+    <path fill="#555555" d="M25 105L100 105 175 105v-18l-75 -23 -75 27Z"/>
+    <path fill="#CCCCCC" d="M225 80L300 103 375 80v-30l-75 -16 -75 11Z"/>
+    <path fill="#555555" d="M225 80L300 103 375 80v-18l-75 0 -75 4Z"/>
   </g>
 </svg>

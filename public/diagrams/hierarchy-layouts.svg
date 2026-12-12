@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="119" viewBox="0 4 400 119" role="img" aria-labelledby="title description">
   <title id="title">One hierarchy, three layouts</title>
   <desc id="description">Leaves A and B share a parent. Links express that relationship in the tree and containment expresses it in the two area layouts.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="70" y="18" font-size="10" text-anchor="middle">Tree</text>
-    <text x="200" y="18" font-size="10" text-anchor="middle">Treemap</text>
-    <text x="330" y="18" font-size="10" text-anchor="middle">Packing</text>
-    <path d="M40 85L70 40 100 85" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <circle cx="40" cy="85" r="5" fill="#192e40"/>
-    <circle cx="70" cy="40" r="5" fill="#192e40"/>
-    <circle cx="100" cy="85" r="5" fill="#192e40"/>
-    <text x="40" y="106" font-size="10" text-anchor="middle">A</text>
-    <text x="100" y="106" font-size="10" text-anchor="middle">B</text>
-    <rect x="149" y="34" width="102" height="74" fill="#d6dfe5"/>
-    <path d="M200 34v74" fill="none" stroke="white" stroke-width="3"/>
-    <circle cx="330" cy="72" r="46" fill="#d6dfe5"/>
-    <circle cx="309" cy="72" r="20" fill="white"/>
-    <circle cx="351" cy="72" r="20" fill="white"/>
-    <text x="175" y="76" font-size="10" text-anchor="middle">A</text>
-    <text x="225" y="76" font-size="10" text-anchor="middle">B</text>
-    <text x="309" y="76" font-size="10" text-anchor="middle">A</text>
-    <text x="351" y="76" font-size="10" text-anchor="middle">B</text>
+  <g fill="#111111">
+    <text x="70" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Tree</text>
+    <text x="200" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Treemap</text>
+    <text x="330" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Packing</text>
+    <path d="M40 85L70 40 100 85" fill="none" stroke="#111111" stroke-width="1"/>
+    <circle cx="40" cy="85" r="5" fill="#111111"/>
+    <circle cx="70" cy="40" r="5" fill="#111111"/>
+    <circle cx="100" cy="85" r="5" fill="#111111"/>
+    <text x="40" y="106" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">A</text>
+    <text x="100" y="106" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
+    <rect x="149" y="34" width="102" height="74" fill="#CCCCCC"/>
+    <path d="M200 34v74" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="330" cy="72" r="46" fill="#CCCCCC"/>
+    <circle cx="309" cy="72" r="20" fill="#FFFFFF"/>
+    <circle cx="351" cy="72" r="20" fill="#FFFFFF"/>
+    <text x="175" y="76" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">A</text>
+    <text x="225" y="76" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
+    <text x="309" y="76" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">A</text>
+    <text x="351" y="76" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
   </g>
 </svg>

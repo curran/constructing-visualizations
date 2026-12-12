@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="119" viewBox="0 4 400 119" role="img" aria-labelledby="title description">
   <title id="title">Marks and channels</title>
   <desc id="description">One circle moves, grows or changes hue. Only the first pair shares a positional scale.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="70" y="18" font-size="10" text-anchor="middle">Position</text>
-    <text x="200" y="18" font-size="10" text-anchor="middle">Size</text>
-    <text x="330" y="18" font-size="10" text-anchor="middle">Hue</text>
-    <path d="M25 94H115M25 90v8M115 90v8" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <circle cx="35" cy="71" r="5" fill="#192e40"/>
-    <circle cx="105" cy="71" r="5" fill="#192e40"/>
-    <circle cx="171" cy="71" r="5" fill="#192e40"/>
-    <circle cx="227" cy="71" r="15" fill="#192e40"/>
+  <g fill="#111111">
+    <text x="70" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Position</text>
+    <text x="200" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Size</text>
+    <text x="330" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Hue</text>
+    <path d="M25 94H115M25 90v8M115 90v8" fill="none" stroke="#111111" stroke-width="1"/>
+    <circle cx="35" cy="71" r="5" fill="#111111"/>
+    <circle cx="105" cy="71" r="5" fill="#111111"/>
+    <circle cx="171" cy="71" r="5" fill="#111111"/>
+    <circle cx="227" cy="71" r="15" fill="#111111"/>
     <circle cx="305" cy="71" r="9" fill="#006e70"/>
     <circle cx="355" cy="71" r="9" fill="#ab471e"/>
-    <text x="35" y="115" font-size="10" text-anchor="middle">low</text>
-    <text x="105" y="115" font-size="10" text-anchor="middle">high</text>
-    <text x="172" y="115" font-size="10" text-anchor="middle">small</text>
-    <text x="228" y="115" font-size="10" text-anchor="middle">large</text>
-    <text x="305" y="115" font-size="10" text-anchor="middle">A</text>
-    <text x="355" y="115" font-size="10" text-anchor="middle">B</text>
+    <text x="35" y="115" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">low</text>
+    <text x="105" y="115" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">high</text>
+    <text x="172" y="115" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">small</text>
+    <text x="228" y="115" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">large</text>
+    <text x="305" y="115" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">A</text>
+    <text x="355" y="115" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
   </g>
 </svg>

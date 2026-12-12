@@ -9,8 +9,7 @@ https://vizhub.com/curran/textbook-diagrams (saved revision
 `w83hbqxvgmOz7BJ2KuiPa`). The expanded collection redraws these concepts with small worked examples.
 
 Use a stable filename, viewBox, standalone styles, local marker definitions,
-and no scripts or external resources. Use DejaVu Sans and DejaVu Sans Mono
-for consistent browser and vector conversion where those fonts are installed.
+and no scripts or external resources. Use the semantic roles in [diagram-style.json](diagram-style.json).
 Test printed label sizes and alignment before approving publication changes.
 
 Open `?page=diagrams` or `?page=diagrams#channel-choice` on the course site.
@@ -26,15 +25,21 @@ No example IDs or curriculum nodes are allocated by this feature.
    boundaries or intermediate values that let them check the prediction.
 2. Add a chapter-ordered entry with a unique lowercase slug, title, chapter,
    description and matching slug.svg filename. Keep published slugs stable.
-3. Write standalone UTF-8 SVG with a 400 by 126 viewBox and matching dimensions.
+3. Write standalone UTF-8 SVG with a 400-unit wide, content-height viewBox and matching dimensions.
    Use title and desc elements referenced by aria-labelledby. Match their text
    to the registry. Use inline presentation attributes, no CSS, active content,
    embedded images, links, remote fonts or other resource references.
 4. At 33 picas wide, 10 SVG units give roughly 10 pt labels. Use 9 for notes.
-   Set DejaVu Sans for prose and DejaVu Sans Mono for code. Use 1.5–1.6 unit
-   strokes, 6 by 4 arrow wings pointing toward the result, and dashed guides.
-   Prefer ink #192e40 on white, with #d6dfe5 for context. Use hue only when
-   it carries meaning. Repeat distinctions in labels, position or outlines.
+   Label text uses Epigrafica at 10, annotations 9, code and identifiers
+   Inconsolata 9.5, math CMU Serif (Computer Modern Unicode) 10.5.
+   Set data-role, font-family and font-size on every text element.
+   Use 1-unit primary lines, 0.75 secondary lines, 0.6 guides, 4–5 unit
+   arrowheads, and 2-unit radii on grouping panels. Keep about 5 units
+   above and below visible ink. Keep the canvas transparent on white.
+   Use ink for text, secondary for notes, muted for inactive marks,
+   border for guides and surface for grouping. Only marks-and-channels,
+   channel-choice, categorical-color-mapping and color-channel-perception
+   use hue to convey data. Repeat distinctions in labels or geometry.
 5. Check the arithmetic, read the description independently, and review the
    vector conversion in grayscale for overlaps, clipping and missing glyphs.
    Leave enough space for font substitution and keep bounds close to the art.
@@ -43,3 +48,14 @@ Open ?page=diagrams&diagram=ownership for one asset. The preview limits
 width to 33 CSS picas or the available space on narrow devices. Check the
 actual page proof for physical dimensions. Update the inventory assertion
 when adding a chapter or figure.
+
+## Proofing
+
+Run `npm run test:unit` and, with Playwright Chromium installed,
+`node scripts/proof-diagrams.mjs`. Inspect diagram-proof.png at 33 picas
+in color and grayscale for mark collisions, correct arrow endpoints and
+legibility. Repeat with fallback fonts. The script checks text collisions
+and visible bounds. Keep the generated proof out of commits.
+Install the named families locally for exact typography. Keep generic
+fallbacks for offline readers. Do not bundle font binaries without first
+checking redistribution rights for those specific files.

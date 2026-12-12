@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="105" viewBox="0 7 400 105" role="img" aria-labelledby="title description">
   <title id="title">One shared selection</title>
   <desc id="description">A single species value in the parent drives two views. A gesture in either view can request a change.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="200" y="21" font-size="10" text-anchor="middle">Parent · selected species</text>
-    <path d="M155 29L90 82m2 -8 -2 8 8 -1M245 29L310 82m-8 -1 8 1 -2 -8" fill="none" stroke="#192e40" stroke-width="1.6"/>
-    <path d="M63 83V17H120m-7 -4 7 4 -7 4M337 83V17H280m7 -4 -7 4 7 4" fill="none" stroke="#647989" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="70" y="104" font-size="10" text-anchor="middle">Scatter plot</text>
-    <text x="200" y="104" font-size="10" text-anchor="middle">Dashed = callback</text>
-    <text x="330" y="104" font-size="10" text-anchor="middle">Bars</text>
+  <g fill="#111111">
+    <text x="200" y="21" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Parent · selected species</text>
+    <path d="M155 29L90 82m1 -5 -1 5 5 -1M245 29L310 82m-5 -1 5 1 -1 -5" fill="none" stroke="#111111" stroke-width="1"/>
+    <path d="M63 83V17H120m-5 -3 5 3 -5 3M337 83V17H280m5 -3 -5 3 5 3" fill="none" stroke="#555555" stroke-width="0.6" stroke-dasharray="3 2.5"/>
+    <text x="70" y="104" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Scatter plot</text>
+    <text x="200" y="104" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Dashed = callback</text>
+    <text x="330" y="104" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Bars</text>
   </g>
 </svg>
