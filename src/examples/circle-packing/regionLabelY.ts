@@ -22,7 +22,12 @@ function insideY(region: Circle, width: number) {
 }
 
 // Just above the region circle, if on screen and clear of other regions.
-function aboveY(region: Circle, width: number, regions: Circle[], frame: Circle) {
+function aboveY(
+  region: Circle,
+  width: number,
+  regions: Circle[],
+  frame: Circle,
+) {
   const y = region.y - region.r - labelHeight / 2 - labelGap;
   const box = labelBox(region.x, y, width);
   const onScreen = box.y0 >= 0 && box.x0 >= 0 && box.x1 <= frame.x * 2;
