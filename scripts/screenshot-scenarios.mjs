@@ -68,18 +68,20 @@ async function legendHover(page) {
   await wait(page, 500);
 }
 
-// Center of the first bar whose datum passes `test`, as a page position.
-async function barPoint(page, test) {
-  const point = await page.evaluate((source) => {
-    const match = new Function('d', `return (${source})(d)`);
-    const bar = [...document.querySelectorAll('.bars rect')].find(
-      (rect) => rect.__data__ && match(rect.__data__),
-    );
-    if (!bar) return null;
-    const box = bar.getBoundingClientRect();
-    return { x: box.left + box.width / 2, y: box.top + box.height * 0.6 };
-  }, test.toString());
-  if (!point) throw new Error('Missing bar');
+// Page position inside the first bar whose datum has `field` equal to `value`.
+async function barPoint(page, field, value) {
+  const point = await page.evaluate(
+    ([field, value]) => {
+      const bar = [...document.querySelectorAll('.bars rect')].find(
+        (rect) => rect.__data__?.[field] === value,
+      );
+      if (!bar) return null;
+      const box = bar.getBoundingClientRect();
+      return { x: box.left + box.width / 2, y: box.top + box.height * 0.6 };
+    },
+    [field, value],
+  );
+  if (!point) throw new Error(`Missing bar with ${field} ${value}`);
   return point;
 }
 
@@ -90,7 +92,7 @@ const someMarkFaded = () =>
 
 // 017: hover the Gentoo bar; Gentoo marks grow and the rest fade.
 async function hoverGentooBar(page) {
-  const { x, y } = await barPoint(page, (d) => d.species === 'Gentoo');
+  const { x, y } = await barPoint(page, 'species', 'Gentoo');
   await page.mouse.move(x, y);
   await page.waitForFunction(someMarkFaded, null, { timeout });
   await wait(page, 800);
@@ -98,7 +100,7 @@ async function hoverGentooBar(page) {
 
 // 019: hover the tallest body-mass bar, 3,400 to 3,600 g.
 async function hoverTallestBar(page) {
-  const { x, y } = await barPoint(page, (d) => d.x0 === 3400);
+  const { x, y } = await barPoint(page, 'x0', 3400);
   await page.mouse.move(x, y);
   await page.waitForFunction(
     () => document.body.innerText.includes(': 40 penguins'),
