@@ -1,5 +1,6 @@
 import { select } from 'd3-selection';
 import type { createNetwork, NetworkNode, NetworkLink } from './network';
+import { renderNodeLabels } from './nodeLabels';
 
 const nodeColor = '#000';
 const linkColor = '#999';
@@ -34,6 +35,7 @@ export function renderNetwork(
     .data((node) => [node.id + ': ' + node.scenes + ' scenes'])
     .join('title')
     .text((text) => text);
+  const placeLabels = renderNodeLabels(group, nodes, radius);
 
   return () => {
     lines
@@ -42,5 +44,6 @@ export function renderNetwork(
       .attr('x2', (link) => link.target.x)
       .attr('y2', (link) => link.target.y);
     circles.attr('cx', (node) => node.x).attr('cy', (node) => node.y);
+    placeLabels();
   };
 }
