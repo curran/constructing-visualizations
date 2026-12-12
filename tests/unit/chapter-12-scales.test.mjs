@@ -56,20 +56,64 @@ test('quantile legend matches colors at exact thresholds', () => {
   }
 });
 
-test('brush throttling coalesces and flushes final selection', async () => {
+test('brush throttling coalesces and flushes final selection', (t) => {
+  // Node has no browser frame scheduler. Advance frames explicitly instead
+  // of relying on wall-clock timers or a fixed display refresh rate.
+  const frames = new Map();
+  let nextId = 0;
+  const install = (name, fn) => {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, {
+      configurable: true,
+      writable: true,
+      value: fn,
+    });
+    t.after(() => {
+      if (previous) Object.defineProperty(globalThis, name, previous);
+      else delete globalThis[name];
+    });
+  };
+  install('requestAnimationFrame', (callback) => {
+    const id = nextId++;
+    frames.set(id, callback);
+    return id;
+  });
+  install('cancelAnimationFrame', (id) => frames.delete(id));
+  const advanceFrame = () => {
+    for (const [id, callback] of [...frames]) {
+      if (frames.delete(id)) callback(0);
+    }
+  };
+
   const seen = [];
-  const update = throttle((value) => seen.push(value), 20);
+  const update = throttle((value) => seen.push(value));
   update(1);
   update(2);
   update(3);
-  update.flush(4);
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  assert.deepEqual(seen, [1, 4]);
+  assert.deepEqual(seen, []);
+  assert.equal(frames.size, 1);
+  advanceFrame();
+  assert.deepEqual(seen, [3]);
+  assert.equal(frames.size, 0);
+
+  update(4);
   update(5);
-  update(6);
+  update.flush(6);
+  assert.deepEqual(seen, [3, 6]);
+  assert.equal(frames.size, 0);
+  advanceFrame();
+  assert.deepEqual(seen, [3, 6]);
+
+  update(7);
+  update(8);
   update.cancel();
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  assert.deepEqual(seen, [1, 4, 5]);
+  assert.equal(frames.size, 0);
+  advanceFrame();
+  assert.deepEqual(seen, [3, 6]);
+
+  update(9);
+  advanceFrame();
+  assert.deepEqual(seen, [3, 6, 9]);
 });
 
 test('original vision preserves both palettes and simulations produce colors', () => {
