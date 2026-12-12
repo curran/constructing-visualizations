@@ -23,3 +23,35 @@ test('diagram registry matches the standalone SVG assets', () => {
     assert.ok(d.title && d.description && d.chapter);
   }
 });
+
+test('diagram typography, artboards, ink and semantic exceptions', () => {
+  const style = JSON.parse(readFileSync('docs/diagram-style.json', 'utf8'));
+  const registry = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
+  assert.equal(Object.keys(style.accents).length, 4);
+  for (const { id, filename } of registry) {
+    const svg = readFileSync('public/diagrams/' + filename, 'utf8');
+    const attrs = tag => Object.fromEntries(
+      [...tag.matchAll(/([\w-]+)="([^"]+)"/g)].map(([, k, v]) => [k, v])
+    );
+    const root = attrs(svg.split('>')[0]);
+    const [x, y, width, height] = root.viewBox.split(' ').map(Number);
+    assert.deepEqual([x, width, +root.width, +root.height], [0, style.width, width, height], id);
+    assert.ok(Number.isFinite(y) && height > 0, id);
+    assert.equal(root['aria-labelledby'], 'title description');
+    assert.doesNotMatch(svg, /\b(?:style|marker-\w+)=|DejaVu|#192e40/i);
+    const colors = new Set(Object.values(style.palette).concat('none'));
+    const used = new Set();
+    for (const [, key, value] of svg.matchAll(/\b(fill|stroke|stroke-width)="([^"]+)"/g)) {
+      if (key === 'stroke-width') assert.ok(style.strokes.includes(+value), id);
+      else if (!colors.has(value)) used.add(value);
+    }
+    assert.deepEqual(used, new Set(style.accents[id] ?? []), id);
+    const labels = svg.match(/<text\b[^>]*>/g);
+    assert.ok(labels?.length, id);
+    for (const tag of labels) {
+      const a = attrs(tag);
+      assert.deepEqual([a['font-family'], +a['font-size']], style.roles[a['data-role']], id);
+      assert.ok(+a.x >= 0 && +a.x <= width && +a.y >= y + 9 && +a.y <= y + height - 2, id);
+    }
+  }
+});
