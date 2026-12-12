@@ -11,6 +11,13 @@ export function columnLabel(key: Column) {
   );
 }
 
+// Measurement headers sit right-aligned over their right-aligned numbers.
+export function headerClass(key: Column) {
+  return attributes.some((a) => a.key === key)
+    ? 'p-1 text-right'
+    : 'p-1 text-left';
+}
+
 export function cellClass(value: Value) {
   return typeof value === 'number' ? 'p-1 text-right tabular-nums' : 'p-1';
 }

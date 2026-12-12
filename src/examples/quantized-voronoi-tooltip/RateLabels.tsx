@@ -1,5 +1,8 @@
 import { left, right, top, bottom } from './config';
 
+// Rotated label baseline, measured in from the left margin edge.
+const yLabelOffset = 40;
+
 export function RateLabels({
   width,
   height,
@@ -19,7 +22,7 @@ export function RateLabels({
         Date
       </text>
       <text
-        transform={`translate(14,${centerY}) rotate(-90)`}
+        transform={`translate(${left - yLabelOffset},${centerY}) rotate(-90)`}
         textAnchor="middle"
         fontSize={14}
       >

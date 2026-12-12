@@ -1,4 +1,9 @@
-import { columnLabel, cellClass, formatCell } from './formatCell';
+import {
+  columnLabel,
+  cellClass,
+  formatCell,
+  headerClass,
+} from './formatCell';
 import { columns } from './columns';
 import type { PenguinRow } from './PenguinRow';
 
@@ -14,11 +19,11 @@ export function RecordsTable({ filteredData, rowIds }: Props) {
       <p>
         Showing {shown.length} of {filteredData.length} matching records
       </p>
-      <table className="w-full text-sm">
-        <thead>
+      <table className="w-full max-w-5xl text-sm">
+        <thead className="sticky top-0 bg-white">
           <tr>
             {columns.map((key) => (
-              <th key={key} className="text-left p-1">
+              <th key={key} className={headerClass(key)}>
                 {columnLabel(key)}
               </th>
             ))}
@@ -26,7 +31,7 @@ export function RecordsTable({ filteredData, rowIds }: Props) {
         </thead>
         <tbody>
           {shown.map((row) => (
-            <tr key={rowIds.get(row)} className="border-t">
+            <tr key={rowIds.get(row)} className="border-t border-gray-200">
               {columns.map((column) => (
                 <td key={column} className={cellClass(row[column])}>
                   {formatCell(column, row[column])}
