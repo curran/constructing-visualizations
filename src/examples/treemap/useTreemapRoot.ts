@@ -14,6 +14,9 @@ interface Data {
   hierarchy: HierarchyRow[];
 }
 
+// Regions reserve a band for their 14 px heading; other levels a small gap.
+const paddingTop = (node: { depth: number }) => (node.depth === 1 ? 24 : 2);
+
 export function useTreemapRoot(data: Data | null, size: Dimensions | null) {
   const model = useMemo(() => {
     if (!data) return null;
@@ -34,7 +37,7 @@ export function useTreemapRoot(data: Data | null, size: Dimensions | null) {
     return treemap<TreemapNode>()
       .size([width, height])
       .paddingOuter(3)
-      .paddingTop((node) => (node.depth <= 1 ? 20 : 2))
+      .paddingTop(paddingTop)
       .paddingInner(2)(value.root.copy());
   }, [model, size]);
   const color = useMemo(

@@ -1,6 +1,9 @@
 import { select } from 'd3-selection';
 import { renderCellLabels, type Cell } from './renderCellLabels';
 
+// A light tint of the region color keeps dark labels readable on every cell.
+const cellOpacity = 0.45;
+
 const formatPopulation = (value: number) =>
   Math.round(value).toLocaleString('en-US');
 
@@ -19,7 +22,8 @@ export function renderCells(
     .attr('y', (node) => node.y0)
     .attr('width', (node) => node.x1 - node.x0)
     .attr('height', (node) => node.y1 - node.y0)
-    .attr('fill', (node) => color(node.data.region));
+    .attr('fill', (node) => color(node.data.region))
+    .attr('fill-opacity', cellOpacity);
   cells
     .selectAll('title')
     .data((node) => [
