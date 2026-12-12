@@ -11,8 +11,8 @@ export function exitBars(
   return exit
     .classed('exiting', true)
     .raise()
-    .on('mouseenter', null)
-    .on('mouseleave', null)
+    .on('pointerenter', null)
+    .on('pointerleave', null)
     .transition('bars')
     .ease(easeLinear)
     .duration(transitionDuration)
