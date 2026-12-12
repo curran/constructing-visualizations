@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="119" viewBox="0 0 400 119" role="img" aria-labelledby="title description">
   <title id="title">Records and attributes</title>
   <desc id="description">The shaded row is one record. The outlined column is one attribute across three illustrative birds.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <rect x="37" y="54" width="326" height="26" fill="#d6dfe5"/>
-    <text x="85" y="20" font-size="10" text-anchor="middle">ID</text>
-    <text x="199" y="20" font-size="10" text-anchor="middle">Species</text>
-    <text x="313" y="20" font-size="10" text-anchor="middle">Bill (mm)</text>
-    <text x="85" y="45" font-size="10" text-anchor="middle">1</text>
-    <text x="199" y="45" font-size="10" text-anchor="middle">Adelie</text>
-    <text x="313" y="45" font-size="10" text-anchor="middle">39</text>
-    <text x="85" y="71" font-size="10" text-anchor="middle">2</text>
-    <text x="199" y="71" font-size="10" text-anchor="middle">Gentoo</text>
-    <text x="313" y="71" font-size="10" text-anchor="middle">48</text>
-    <text x="85" y="97" font-size="10" text-anchor="middle">3</text>
-    <text x="199" y="97" font-size="10" text-anchor="middle">Adelie</text>
-    <text x="313" y="97" font-size="10" text-anchor="middle">41</text>
-    <path d="M264 5H362V114H264Z" fill="none" stroke="#192e40" stroke-width="1.6"/>
+  <g fill="#111111">
+    <rect x="37" y="54" width="326" height="26" fill="#CCCCCC"/>
+    <text x="85" y="20" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">ID</text>
+    <text x="199" y="20" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Species</text>
+    <text x="313" y="20" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Bill (mm)</text>
+    <text x="85" y="45" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">1</text>
+    <text x="199" y="45" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Adelie</text>
+    <text x="313" y="45" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">39</text>
+    <text x="85" y="71" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">2</text>
+    <text x="199" y="71" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Gentoo</text>
+    <text x="313" y="71" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">48</text>
+    <text x="85" y="97" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">3</text>
+    <text x="199" y="97" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Adelie</text>
+    <text x="313" y="97" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">41</text>
+    <path d="M264 5H362V114H264Z" fill="none" stroke="#111111" stroke-width="1"/>
   </g>
 </svg>

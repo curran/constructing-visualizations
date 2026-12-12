@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="126" viewBox="0 0 400 126" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="114" viewBox="0 4 400 114" role="img" aria-labelledby="title description">
   <title id="title">A shared category key</title>
   <desc id="description">The first and third rows share a species and a color, even though the legend lists that species once.</desc>
-  <g font-family="DejaVu Sans, sans-serif" fill="#192e40">
-    <text x="70" y="18" font-size="10" text-anchor="middle">Rows</text>
-    <text x="200" y="18" font-size="10" text-anchor="middle">Marks</text>
-    <text x="330" y="18" font-size="10" text-anchor="middle">Legend</text>
-    <text x="70" y="45" font-size="10" text-anchor="middle">Gentoo</text>
+  <g fill="#111111">
+    <text x="70" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Rows</text>
+    <text x="200" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Marks</text>
+    <text x="330" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Legend</text>
+    <text x="70" y="45" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Gentoo</text>
     <circle cx="200" cy="41" r="8" fill="#006e70"/>
-    <path d="M108 41H173m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
+    <path d="M108 41H173m-4 -3 4 3 -4 3" fill="none" stroke="#111111" stroke-width="1"/>
     <circle cx="293" cy="41" r="8" fill="#006e70"/>
-    <text x="337" y="45" font-size="10" text-anchor="middle">Gentoo</text>
-    <text x="70" y="77" font-size="10" text-anchor="middle">Adelie</text>
+    <text x="337" y="45" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Gentoo</text>
+    <text x="70" y="77" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Adelie</text>
     <circle cx="200" cy="73" r="8" fill="#ab471e"/>
-    <path d="M108 73H173m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
+    <path d="M108 73H173m-4 -3 4 3 -4 3" fill="none" stroke="#111111" stroke-width="1"/>
     <circle cx="293" cy="73" r="8" fill="#ab471e"/>
-    <text x="337" y="77" font-size="10" text-anchor="middle">Adelie</text>
-    <text x="70" y="109" font-size="10" text-anchor="middle">Gentoo</text>
+    <text x="337" y="77" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Adelie</text>
+    <text x="70" y="109" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Gentoo</text>
     <circle cx="200" cy="105" r="8" fill="#006e70"/>
-    <path d="M108 105H173m-6 -4 6 4 -6 4" fill="none" stroke="#192e40" stroke-width="1.6"/>
+    <path d="M108 105H173m-4 -3 4 3 -4 3" fill="none" stroke="#111111" stroke-width="1"/>
   </g>
 </svg>
