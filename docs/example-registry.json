@@ -970,5 +970,39 @@
       "A025",
       "V101"
     ]
+  },
+  {
+    "id": "057",
+    "title": "Simple World Map",
+    "directory": "src/examples/simple-world-map",
+    "component": "SimpleWorldMap",
+    "chapter": 10,
+    "teachingOrder": 1,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A057",
+    "prerequisites": [
+      "A008"
+    ]
+  },
+  {
+    "id": "058",
+    "title": "Palmer Penguins Islands",
+    "directory": "src/examples/palmer-penguins-islands",
+    "component": "PalmerPenguinsIslands",
+    "chapter": 10,
+    "teachingOrder": 5,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A058",
+    "prerequisites": [
+      "A057"
+    ]
   }
 ]

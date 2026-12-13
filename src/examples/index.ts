@@ -1,3 +1,5 @@
+import { PalmerPenguinsIslands } from './palmer-penguins-islands/PalmerPenguinsIslands';
+import { SimpleWorldMap } from './simple-world-map/SimpleWorldMap';
 import type { ComponentType } from 'react';
 import { PseudoScatterPlot } from './pseudo-scatter-plot/PseudoScatterPlot';
 import { PseudoBarChart } from './pseudo-bar-chart/PseudoBarChart';
@@ -220,6 +222,16 @@ export const examples: Example[] = [
     id: '32',
     name: 'Stacked Area and Streamgraph',
     component: StackedAreaAndStreamgraph,
+  },
+  {
+    id: '57',
+    name: 'Simple World Map',
+    component: SimpleWorldMap,
+  },
+  {
+    id: '58',
+    name: 'Palmer Penguins Islands',
+    component: PalmerPenguinsIslands,
   },
   { id: '33', name: 'Simple County Map', component: SimpleCountyMap },
   { id: '34', name: 'County Choropleth', component: CountyChoropleth },
