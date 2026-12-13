@@ -15,12 +15,13 @@ try {
     '-simplify', 'dp', 'interval=45m', 'keep-shapes',
     '-filter-fields', '', '-o', 'format=geojson', 'precision=0.0001',
     'regional.json'], { cwd, stdio: 'inherit' });
-  const { features } = JSON.parse(readFileSync(join(cwd, 'regional.json')));
+  const raw = JSON.parse(readFileSync(join(cwd, 'regional.json')));
+  const features = raw.features ?? raw.geometries?.map(geometry => ({geometry}));
   if (!features?.length) throw Error('Missing regional polygons');
   const data = JSON.stringify({ type: 'GeometryCollection', geometries: features.map(f => f.geometry) });
   writeFileSync(output, data + '\n');
   console.log('Palmer extract:', features.length, 'features,', data.length, 'bytes');
-  if (process.env.GITHUB_ACTIONS && data.length < 180000) {
+  if (process.env.GITHUB_ACTIONS && data.length < 480000) {
     for (const part of data.match(/.{1,3000}/g)) console.log('Palmer GeoJSON:', part);
   }
 } finally {
