@@ -18,12 +18,15 @@ try {
   const raw = JSON.parse(readFileSync(join(cwd, 'regional.json')));
   const features = raw.features ?? raw.geometries?.map(geometry => ({geometry}));
   if (!features?.length) throw Error('Missing regional polygons');
-  const data = JSON.stringify({ type: 'GeometryCollection', geometries: features.map(f => f.geometry) });
-  writeFileSync(output, data + '\n');
-  console.log('Palmer extract:', features.length, 'features,', data.length, 'bytes');
-  if (process.env.GITHUB_ACTIONS && data.length < 480000) {
-    for (const part of data.match(/.{1,3000}/g)) console.log('Palmer GeoJSON:', part);
-  }
+  const polygons = features.flatMap(({geometry}) =>
+    geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates);
+  // D3 uses clockwise exteriors for polygons smaller than a hemisphere.
+  const orient = (polygons)=>({type:'MultiPolygon',coordinates:polygons.map(rings=>rings.map((ring,index)=>{
+  const area = ring.slice(1).reduce((sum,[x,y],i) =>
+    sum + ring[i][0] * y - x * ring[i][1], 0);
+  return (area > 0) === (index === 0) ? ring.slice().reverse() : ring;
+}))});
+  writeFileSync(output, JSON.stringify(orient(polygons)) + '\n');
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }
