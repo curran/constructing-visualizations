@@ -127,7 +127,8 @@
       "exampleId": "007",
       "prerequisites": [
         "A005",
-        "A006"
+        "A006",
+        "A059"
       ]
     },
     {
@@ -231,7 +232,8 @@
       "exampleId": "016",
       "prerequisites": [
         "A006",
-        "A002"
+        "A002",
+        "A060"
       ]
     },
     {
@@ -252,7 +254,8 @@
       "exampleId": "017",
       "prerequisites": [
         "A015",
-        "A016"
+        "A016",
+        "A061"
       ]
     },
     {
@@ -511,7 +514,8 @@
       "teachingOrder": 10,
       "exampleId": "035",
       "prerequisites": [
-        "A008"
+        "A008",
+        "A062"
       ]
     },
     {
@@ -972,6 +976,47 @@
       "exampleId": "058",
       "prerequisites": [
         "A057"
+      ]
+    },
+    {
+      "id": "A059",
+      "title": "Cleaning and Filtering Data",
+      "chapter": 2,
+      "teachingOrder": 20,
+      "exampleId": "059",
+      "prerequisites": [
+        "A006"
+      ]
+    },
+    {
+      "id": "A060",
+      "title": "Grouping and Summarizing Data",
+      "chapter": 2,
+      "teachingOrder": 30,
+      "exampleId": "060",
+      "prerequisites": [
+        "A059"
+      ]
+    },
+    {
+      "id": "A061",
+      "title": "Side-by-Side Views",
+      "chapter": 6,
+      "teachingOrder": 5,
+      "exampleId": "061",
+      "prerequisites": [
+        "A015",
+        "A016"
+      ]
+    },
+    {
+      "id": "A062",
+      "title": "Nodes and Links",
+      "chapter": 11,
+      "teachingOrder": 5,
+      "exampleId": "062",
+      "prerequisites": [
+        "A008"
       ]
     }
   ]

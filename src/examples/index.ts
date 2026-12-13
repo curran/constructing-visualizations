@@ -1,3 +1,7 @@
+import { NodesAndLinks } from './nodes-and-links/NodesAndLinks';
+import { SideBySideViews } from './side-by-side-views/SideBySideViews';
+import { GroupingAndSummarizingData } from './grouping-and-summarizing-data/GroupingAndSummarizingData';
+import { CleaningAndFilteringData } from './cleaning-and-filtering-data/CleaningAndFilteringData';
 import { PalmerPenguinsIslands } from './palmer-penguins-islands/PalmerPenguinsIslands';
 import { SimpleWorldMap } from './simple-world-map/SimpleWorldMap';
 import type { ComponentType } from 'react';
@@ -306,6 +310,26 @@ export const examples: Example[] = [
     id: '56',
     name: 'Visual Encoding Laboratory',
     component: VisualEncodingLaboratory,
+  },
+  {
+    id: '59',
+    name: 'Cleaning and Filtering Data',
+    component: CleaningAndFilteringData,
+  },
+  {
+    id: '60',
+    name: 'Grouping and Summarizing Data',
+    component: GroupingAndSummarizingData,
+  },
+  {
+    id: '61',
+    name: 'Side-by-Side Views',
+    component: SideBySideViews,
+  },
+  {
+    id: '62',
+    name: 'Nodes and Links',
+    component: NodesAndLinks,
   },
 ];
 
