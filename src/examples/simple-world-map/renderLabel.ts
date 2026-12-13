@@ -5,13 +5,11 @@ export function renderLabel(
   node: SVGGElement,
   name: string,
   [x, y]: [number, number],
-  index: number,
   { width, height }: Dimensions,
 ) {
   const group = select(node);
-  const left = false;
-  const tx = left ? 12 : width - 12;
-  const ty = height * (0.86 + index * 0.05);
+  const tx = width - 12;
+  const ty = height * 0.86;
   const size = Math.min(15, width / 24, height / 15);
 
   group.selectAll('line').data([name]).join('line')
@@ -26,7 +24,7 @@ export function renderLabel(
   group.selectAll('text').data([name]).join('text')
     .attr('x', tx).attr('y', ty)
     .attr('dominant-baseline', 'middle')
-    .attr('text-anchor', left ? 'start' : 'end')
+    .attr('text-anchor', 'end')
     .attr('font-size', size)
     .attr('paint-order', 'stroke').attr('stroke', 'white')
     .attr('stroke-width', 4).text(name);

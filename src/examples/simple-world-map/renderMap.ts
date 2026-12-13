@@ -27,9 +27,9 @@ export function renderMap(node: SVGGElement, options: MapOptions) {
     .data(sites, (site) => site.name)
     .join('g');
 
-  labels.each(function (site, index) {
+  labels.each(function (site) {
     const [longitude, latitude] = site.point;
     const position = projection([longitude, latitude]);
-    if (position) renderLabel(this, site.name, position, index, dimensions);
+    if (position) renderLabel(this, site.name, position, dimensions);
   });
 }

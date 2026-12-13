@@ -55,7 +55,7 @@ const imports = {};
 const tailwindVersion = lock.packages['node_modules/tailwindcss']?.version;
 if (!tailwindVersion) throw new Error('Missing Tailwind version');
 for (const name of Object.keys(pkg.dependencies)) {
-  if (name.startsWith('d3-') || name === '@floating-ui/react-dom' || name === 'react' || name === 'react-dom') {
+  if (name === 'topojson-client' || name.startsWith('d3-') || name === '@floating-ui/react-dom' || name === 'react' || name === 'react-dom') {
     const version = lock.packages['node_modules/' + name]?.version;
     if (!version) throw new Error('Missing locked dependency ' + name);
     imports[name] = 'https://esm.sh/' + name + '@' + version + (name.startsWith('react') || name.startsWith('@floating-ui') ? '?external=react,react-dom' : '');

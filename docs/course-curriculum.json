@@ -953,6 +953,26 @@
       "prerequisites": [
         "A032"
       ]
+    },
+    {
+      "id": "A057",
+      "title": "Simple World Map",
+      "chapter": 10,
+      "teachingOrder": 1,
+      "exampleId": "057",
+      "prerequisites": [
+        "A008"
+      ]
+    },
+    {
+      "id": "A058",
+      "title": "Palmer Penguins Islands",
+      "chapter": 10,
+      "teachingOrder": 5,
+      "exampleId": "058",
+      "prerequisites": [
+        "A057"
+      ]
     }
   ]
 }
