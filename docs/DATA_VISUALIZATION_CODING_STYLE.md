@@ -6,9 +6,10 @@ before adding or refactoring a visualization.
 
 **Guiding principle: as simple as possible, but with clear responsibilities.**
 Prefer a small, readable example that teaches one idea to a generic framework.
-Example `020-basic-histogram` illustrates a minimal static chart,
-`008-scatter-plot` demonstrates `renderMarks`, and `010-hovering` /
-`011-tooltips` show when separate layer components help.
+Example `026-ranked-population-bar-chart` draws static marks in JSX,
+`008-scatter-plot` demonstrates `renderMarks` for a chart that will later
+animate, and `010-hovering` / `011-tooltips` show when separate layer
+components help.
 
 ## Load the full dataset; keep it intact
 
@@ -100,13 +101,44 @@ Example `020-basic-histogram` illustrates a minimal static chart,
 - Guard rendering when dimensions or data are unavailable rather than using
   fake scale domains during loading.
 
-## React owns structure; D3 renders marks
+## D3 computes marks; React draws them unless D3 must own them
 
-- React creates the responsive `<svg>`, static text/labels, and empty
-  container groups (such as `<g ref={marksRef} className="marks" />`).
-  D3 fills those groups with data-driven visual marks and ticks.
-- Prefer a dedicated `renderMarks.ts` function, or a specific name such as
-  `renderCircles.ts` / `renderBars.ts`, to render data-driven SVG elements.
+- D3 always does the math: scales, bins, stacks, symbol, line, area and
+  `geoPath` strings, and hierarchy or network layouts.
+- React creates the responsive `<svg>`, static text and labels, and the
+  layer groups. When marks change only because React renders again (a
+  static chart, or marks that follow state without animating), draw them
+  in JSX. Key each element by the identity a keyed join would use:
+
+  ```tsx
+  <g className="marks">
+    {model.bars.map((bar) => (
+      <rect
+        key={bar.group + ':' + bar.key}
+        x={x(bar.group) ?? 0}
+        width={x.bandwidth()}
+        y={y(bar.high)}
+        height={y(bar.low) - y(bar.high)}
+        fill={color(bar.key)}
+      />
+    ))}
+  </g>
+  ```
+
+- Give D3 an empty group through a ref (such as
+  `<g ref={marksRef} className="marks" />`) only when D3 must own that
+  group's descendants:
+  - D3 generates the content, as `d3-axis` generates ticks;
+  - the marks animate with transitions that can be interrupted or staged;
+  - a behavior attaches to the elements: brush, zoom, drag, or a force
+    simulation.
+- A sequence of examples that later gains transitions keeps D3-owned marks
+  from its first static stage, so the handoff to D3 happens once. The
+  scatter-plot sequence (007 to 018) and the histogram sequence (019 to 024)
+  use joins from the start; the Chapter 1 drawings, the channel panels (025)
+  and the composition charts (026 to 029) draw their marks in JSX.
+- When D3 owns the marks, prefer a dedicated `renderMarks.ts` function, or a
+  specific name such as `renderCircles.ts` / `renderBars.ts`.
   Call it from a `useEffect` after checking data, scales, and the ref.
 - A render helper receives a D3 `selection` and a typed `options`
   object. Name the selection parameter **`selection`**, and use D3's
@@ -128,9 +160,9 @@ Example `020-basic-histogram` illustrates a minimal static chart,
   }
   ```
 
-- Do not use JSX `data.map(...)` to render circles, bars, or other
-  data-driven marks in these D3 examples. Use JSX for fixed, non-data-driven
-  labels and markup; use D3 axes because they generate ticks dynamically.
+- Do not mix owners inside one group: React must not render children into
+  a group that a D3 helper joins, and a D3 helper must not select elements
+  that React rendered. Use D3 axes because they generate ticks dynamically.
 - Keep a basic static example static: do not add transitions, hover state,
   tooltips, or complex joins unless the example is specifically teaching them.
 - Split into separate React layer components (`Marks`, `Axes`, `Labels`,
@@ -184,7 +216,8 @@ Example `020-basic-histogram` illustrates a minimal static chart,
   nearby example with comparable behavior.
 - Confirm the local loader preserves every row and column, the relevant
   data-derived values have accessors, loading state uses `null`, all
-  necessary hooks/helpers are local, and data-driven marks use a D3 join.
+  necessary hooks/helpers are local, and marks are drawn in JSX unless D3
+  generates, animates, or attaches a behavior to them.
 - Check the dataset manifest, stable registry ID, descriptive directory, and `src/examples/index.ts`.
 - Run `npm run validate:examples`, lint, build, formatting, and a visual
   check. If a check was not run, say so in the PR description.
@@ -221,7 +254,8 @@ Playwright setup documented in COURSE_CI.md.
 ## Reading conventions across the course
 
 Pass a selected group to mark renderers and use a keyed join when records
-have stable identities. Set axis typography after calling the axis generator.
+have stable identities; key JSX marks by the same identity. Set axis
+typography after calling the axis generator.
 Use pointer enter/leave for hover and focus/blur for keyboard access. Keep
 TypeScript extensions on imports that Node resolves directly in the unit
 suite; bundler-only examples also support extensionless local imports.

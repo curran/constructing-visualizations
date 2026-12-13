@@ -1,8 +1,6 @@
-import { select } from 'd3-selection';
-import { useEffect, useRef } from 'react';
-import { renderBars } from './renderBars.ts';
 import type { Population } from './parsePopulation.ts';
 import type { makeScales } from './makeScales.ts';
+import { country, population } from './rankCountries.ts';
 
 export function Marks({
   rows,
@@ -11,10 +9,19 @@ export function Marks({
   rows: Population[];
   scales: NonNullable<ReturnType<typeof makeScales>>;
 }) {
-  const ref = useRef<SVGGElement>(null);
-  useEffect(() => {
-    if (!ref.current) return;
-    renderBars(select(ref.current), rows, scales.x, scales.y);
-  }, [rows, scales]);
-  return <g ref={ref} className="marks" />;
+  const { x, y } = scales;
+  return (
+    <g className="marks">
+      {rows.map((row) => (
+        <rect
+          key={country(row)}
+          x={x(0)}
+          y={y(country(row)) ?? 0}
+          height={y.bandwidth()}
+          width={x(population(row)) - x(0)}
+          fill="black"
+        />
+      ))}
+    </g>
+  );
 }

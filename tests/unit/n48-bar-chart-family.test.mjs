@@ -20,12 +20,11 @@ const families = {
   'Pew religion examples': [
     ['grouped-bar-chart', 'stacked-bar-chart',
       'normalized-stacked-bar-chart'],
-    ['Marks.tsx', 'filterRows.ts', 'parseReligionRow.ts',
-      'useReligionDataset.ts'],
+    ['filterRows.ts', 'parseReligionRow.ts', 'useReligionDataset.ts'],
   ],
   'stacked bar examples': [
     ['stacked-bar-chart', 'normalized-stacked-bar-chart'],
-    ['Legend.tsx', 'StackedBarPlot.tsx'],
+    ['Legend.tsx', 'Marks.tsx', 'StackedBarPlot.tsx'],
   ],
   'language census examples': [
     ['ranked-languages-by-census-population',

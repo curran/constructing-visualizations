@@ -79,18 +79,32 @@ before implementing a new one.
   return <g ref={groupRef} className="circles" />;
   ```
 - React owns the SVG structure and the `<g>` elements (mounting, ordering,
-  layering, className, and static transforms). D3 fills each group with marks.
+  layering, className, and static transforms). React draws marks that change
+  only by re-rendering; D3 fills a group only when it must own the marks
+  (see below).
 - The parent (e.g. `Hovering.tsx`, `Tooltips.tsx`) composes the layers inside
   one responsive `<svg>`. Prefer the simplest organization that keeps
   the responsibilities clear.
 
-### D3 selections for marks, JSX for static content
+### JSX for marks that re-render, D3 selections for marks D3 must own
 
-- **Rendering dynamic visual marks: use D3 selections** in a dedicated
-  `render*.ts` function called from a `useEffect`. This is the default for
-  anything data-driven or state-driven — circles, rects, paths, axes, Voronoi
-  cells, etc.
-- The standard pattern is:
+- **D3 computes; React draws by default.** Scales, bins, stacks, symbol and
+  path strings come from D3. When marks change only because React renders
+  again, map the data to elements in JSX with stable keys, as in
+  `ranked-population-bar-chart/Marks.tsx`:
+  ```tsx
+  <g className="marks">
+    {rows.map((row) => (
+      <rect key={country(row)} x={x(0)} y={y(country(row)) ?? 0} />
+    ))}
+  </g>
+  ```
+- **Hand a group to D3** when D3 generates the content (axes), when the
+  marks animate with interruptible or staged transitions, or when a behavior
+  attaches to them (brush, zoom, drag, force). A sequence of examples that
+  later animates (the scatter plot from `scatterplot-basic`, the histograms
+  from `single-histogram`) keeps its joins from the first stage.
+- The standard D3-owned pattern is:
   - An entry component or `Component.tsx` owns a group `useRef` and calls the
     render helper from `useEffect`, listing its changing inputs as dependencies.
   - `renderMarks.ts`, `renderBars.ts`, `renderCircles.ts`, etc. takes the
@@ -118,9 +132,9 @@ before implementing a new one.
   selection. Text overlays are the canonical case — see
   `tooltips/Labels.tsx`, which renders the title and axis labels as JSX
   `<text>` elements. Do not spin up a D3 data join just to draw fixed text.
-- Rule of thumb: if D3 is only being used to fill in fixed attributes with no
-  data join or per-datum variation, render it with JSX instead. Axes are a
-  legitimate D3 case because `d3-axis` generates many ticks dynamically.
+- Rule of thumb: if D3 would only set attributes that React could set on the
+  next render, render it with JSX instead. Axes are a legitimate D3 case
+  because `d3-axis` generates many ticks dynamically.
 
 ### Responsive layout
 

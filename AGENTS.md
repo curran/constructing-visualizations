@@ -29,9 +29,13 @@ organization and update the stale guidance rather than silently diverging.
   empty arrays or zero-valued placeholders. Keep successfully loaded `[]`
   distinct from the loading state.
 - Keep `ResizeObserver` logic in a per-example `useDimensions.ts` hook.
-- React owns SVG structure and fixed labels; D3 renders data-driven marks
-  inside `<g>` containers using `renderMarks`, `renderBars`, or similarly
-  named helpers with typed options.
+- D3 computes scales, bins, stacks, paths and layouts. React owns SVG
+  structure and fixed labels, and draws marks in JSX when they change only
+  by re-rendering. D3 owns a `<g>` (via a ref and a `renderMarks`,
+  `renderBars` or similarly named helper with typed options) when it
+  generates the content (axes), animates the marks with transitions, or
+  attaches a behavior (brush, zoom, drag, force). A sequence of examples
+  that later animates keeps its D3 joins from the first stage.
 - Prefer the simplest code that conveys the visualization. Use named
   constants, direct expressions, clear names, and boundary checks instead
   of buried magic numbers or repeated defensive fallbacks.
