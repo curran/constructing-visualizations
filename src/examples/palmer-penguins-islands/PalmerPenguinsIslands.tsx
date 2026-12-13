@@ -1,25 +1,42 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDimensions } from './useDimensions';
+import { useDetail } from './useDetail';
 import { useLand } from './useLand';
 import { renderMap } from './renderMap';
 
 export function PalmerPenguinsIslands() {
   const { ref, dimensions } = useDimensions();
-  const { land, error } = useLand();
+  const { land: atlas, error } = useLand();
+  const { detail, failure } = useDetail();
+  const [detailed, setDetailed] = useState(true);
+  const land = detailed ? detail : atlas;
   const layer = useRef<SVGGElement>(null);
 
+  const width = Math.max(dimensions?.width ?? 0, 400);
+  const height = Math.max(width / 2.2, Math.min(
+    dimensions?.height ?? 0, width / 1.4,
+  ));
+
   useEffect(() => {
-    if (!land || !dimensions || !layer.current) return;
-    if (dimensions.width < 20 || dimensions.height < 20) return;
-    renderMap(layer.current, { land, dimensions });
-  }, [land, dimensions]);
+    if (!land || !layer.current) return;
+    renderMap(layer.current, { land, dimensions: { width, height } });
+  }, [land, width, height, dimensions]);
 
   return (
     <div ref={ref} className="relative w-full h-full">
-      {error ? (
-        <p role="alert">{error}</p>
+      <label className="absolute right-2 top-1 bg-white px-1 text-xs">
+        <input
+          type="checkbox"
+          checked={detailed}
+          onChange={(event) => setDetailed(event.target.checked)}
+        />{' '}
+        SCAR detail
+      </label>
+      {error || failure ? (
+        <p role="alert">{error || failure}</p>
       ) : land && dimensions ? (
         <svg
+          viewBox={`0 0 ${width} ${height}`}
           role="img"
           aria-label="Dream, Torgersen and Biscoe islands near Palmer Station"
           width={dimensions.width}

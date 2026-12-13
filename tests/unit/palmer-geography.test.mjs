@@ -13,7 +13,7 @@ for (const [slug, map, resolution] of [
 ]) {
   test(slug + ' projects its own atlas and sites at two sizes', t => {
     const files = read('src/examples/' + slug + '/datasets.json');
-    assert.deepEqual(files, ['datasets/world-atlas/land-' + resolution + '.json']);
+    assert.equal(files[0], 'datasets/world-atlas/land-' + resolution + '.json');
     const atlas = read('public/' + files[0]);
     const land = merge(atlas, atlas.objects.land.geometries);
     assert.equal(land.type, 'MultiPolygon');
@@ -31,11 +31,18 @@ for (const [slug, map, resolution] of [
       assert.equal(pixels.size, map.sites.length);
     }
     if (map === local) {
+      const detail = read('public/' + files[1]);
+      const islands = new Set();
       for (const site of map.sites) {
+        const index = detail.coordinates.findIndex(coordinates =>
+          geoContains({ type: 'Polygon', coordinates }, site.point));
+        assert.ok(index >= 0, site.name);
+        islands.add(index);
         const polygon = land.coordinates.findIndex(coordinates =>
           geoContains({ type: 'Polygon', coordinates }, site.point));
         t.diagnostic(site.name + ' containing polygon (-1 if omitted): ' + polygon);
       }
+      assert.equal(islands.size, 4);
     }
   });
 }
