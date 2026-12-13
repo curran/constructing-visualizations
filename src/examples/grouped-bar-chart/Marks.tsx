@@ -1,20 +1,20 @@
-import { select } from 'd3-selection';
-import { useEffect, useRef } from 'react';
-import { renderBars } from './renderBars.ts';
 import type { Model } from './model.ts';
-import type { makeScales } from './scales.ts';
+import type { Scales } from './scales.ts';
 
-export function Marks({
-  model,
-  scales,
-}: {
-  model: Model;
-  scales: NonNullable<ReturnType<typeof makeScales>>;
-}) {
-  const ref = useRef<SVGGElement>(null);
-  useEffect(() => {
-    if (!ref.current) return;
-    renderBars(select(ref.current), model, scales);
-  }, [model, scales]);
-  return <g ref={ref} className="marks" />;
+export function Marks({ model, scales }: { model: Model; scales: Scales }) {
+  const { x, y, color, withinCountry } = scales;
+  return (
+    <g className="marks">
+      {model.bars.map((bar) => (
+        <rect
+          key={bar.group + ':' + bar.key}
+          x={(x(bar.group) ?? 0) + (withinCountry(bar.key) ?? 0)}
+          width={withinCountry.bandwidth()}
+          y={y(bar.high)}
+          height={y(bar.low) - y(bar.high)}
+          fill={color(bar.key)}
+        />
+      ))}
+    </g>
+  );
 }

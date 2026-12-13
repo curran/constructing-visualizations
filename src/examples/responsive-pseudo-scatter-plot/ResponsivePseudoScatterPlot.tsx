@@ -1,16 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { select } from 'd3-selection';
-import { renderMarks } from './renderMarks';
+import { Marks } from './Marks';
 import { useDimensions } from './useDimensions';
 
 export function ResponsivePseudoScatterPlot() {
-  const marksRef = useRef<SVGGElement>(null);
   const { ref: divRef, dimensions } = useDimensions();
-
-  useEffect(() => {
-    if (dimensions === null || !marksRef.current) return;
-    renderMarks(select(marksRef.current), dimensions);
-  }, [dimensions]);
 
   return (
     <div ref={divRef} className="relative w-full h-full">
@@ -20,7 +12,7 @@ export function ResponsivePseudoScatterPlot() {
         aria-label="Responsive scatter plot showing 6 data points"
       >
         {dimensions && dimensions.width > 0 && dimensions.height > 0 ? (
-          <g ref={marksRef} className="marks" />
+          <Marks width={dimensions.width} height={dimensions.height} />
         ) : null}
       </svg>
     </div>

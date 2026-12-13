@@ -1,12 +1,7 @@
-import { useEffect, useRef } from 'react';
 import type { Channel } from './channelConfig';
-import { renderMarks } from './renderMarks';
+import { channelMarks } from './channelMarks';
 
 export function ChannelPanel({ channel }: { channel: Channel }) {
-  const layer = useRef<SVGGElement>(null);
-  useEffect(() => {
-    if (layer.current) renderMarks(layer.current, channel);
-  }, [channel]);
   return (
     <figure className="border border-gray-400 rounded p-3 flex flex-col">
       <figcaption>{channel}</figcaption>
@@ -16,7 +11,9 @@ export function ChannelPanel({ channel }: { channel: Channel }) {
         role="img"
         aria-label={channel}
       >
-        <g ref={layer} />
+        <g>
+          {channelMarks(channel).map((mark, i) => <path key={i} {...mark} />)}
+        </g>
       </svg>
     </figure>
   );
