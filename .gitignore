@@ -36,3 +36,5 @@ test-results
 # Locally generated datasets; redistribution rights not confirmed
 /public/datasets/migrant-deaths/MissingMigrants-Global-2019-10-08T09-47-14-subset.csv
 /public/datasets/riaa-us-revenue/riaa-us-revenue.csv
+
+/public/datasets/world-atlas/land-*.json
