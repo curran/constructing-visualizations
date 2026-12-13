@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "prettier": "prettier --write \"src/**/*.{ts,tsx,js,jsx,css}\" \"docs/**/*.{md,html}\" *.js index.html README.md *.json *.config.ts",
     "preview": "vite preview",
-    "validate:datasets:prepare": "node public/datasets/migrant-deaths/fetch-migrant-deaths.mjs && node public/datasets/riaa-us-revenue/fetch-riaa-us-revenue.mjs && npm run prepare:atlas",
+    "validate:datasets:prepare": "node public/datasets/migrant-deaths/fetch-migrant-deaths.mjs && node public/datasets/riaa-us-revenue/fetch-riaa-us-revenue.mjs && npm run prepare:atlas && node public/datasets/world-atlas/palmer.mjs",
     "validate:examples": "node scripts/validate-examples.mjs && npm run test:unit && npm run validate:source-readability",
     "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
     "vizhub:package": "node scripts/package-vizhub-example.mjs",
