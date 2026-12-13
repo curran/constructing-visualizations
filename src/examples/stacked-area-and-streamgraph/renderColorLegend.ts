@@ -25,8 +25,8 @@ export function renderColorLegend(
     .attr('transform', (_d, i) => `translate(0, ${i * 30})`)
     .style('cursor', 'pointer')
     .style('user-select', 'none')
-    .on('mouseenter', (_event, d) => setHoveredActivity(d))
-    .on('mouseleave', () => setHoveredActivity(null))
+    .on('pointerenter', (_event, d) => setHoveredActivity(d))
+    .on('pointerleave', () => setHoveredActivity(null))
     .attr('tabindex', 0)
     .on('focus', (_event, d) => setHoveredActivity(d))
     .on('blur', () => setHoveredActivity(null));
