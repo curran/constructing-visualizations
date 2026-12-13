@@ -112,7 +112,8 @@
     "dagNodeId": "A007",
     "prerequisites": [
       "A005",
-      "A006"
+      "A006",
+      "A059"
     ]
   },
   {
@@ -267,7 +268,8 @@
     "dagNodeId": "A016",
     "prerequisites": [
       "A006",
-      "A002"
+      "A002",
+      "A060"
     ]
   },
   {
@@ -285,7 +287,8 @@
     "dagNodeId": "A017",
     "prerequisites": [
       "A015",
-      "A016"
+      "A016",
+      "A061"
     ]
   },
   {
@@ -599,7 +602,8 @@
     },
     "dagNodeId": "A035",
     "prerequisites": [
-      "A008"
+      "A008",
+      "A062"
     ]
   },
   {
@@ -1003,6 +1007,75 @@
     "dagNodeId": "A058",
     "prerequisites": [
       "A057"
+    ]
+  },
+  {
+    "id": "059",
+    "title": "Cleaning and Filtering Data",
+    "directory": "src/examples/cleaning-and-filtering-data",
+    "component": "CleaningAndFilteringData",
+    "chapter": 2,
+    "teachingOrder": 20,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A059",
+    "prerequisites": [
+      "A006"
+    ]
+  },
+  {
+    "id": "060",
+    "title": "Grouping and Summarizing Data",
+    "directory": "src/examples/grouping-and-summarizing-data",
+    "component": "GroupingAndSummarizingData",
+    "chapter": 2,
+    "teachingOrder": 30,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A060",
+    "prerequisites": [
+      "A059"
+    ]
+  },
+  {
+    "id": "061",
+    "title": "Side-by-Side Views",
+    "directory": "src/examples/side-by-side-views",
+    "component": "SideBySideViews",
+    "chapter": 6,
+    "teachingOrder": 5,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A061",
+    "prerequisites": [
+      "A015",
+      "A016"
+    ]
+  },
+  {
+    "id": "062",
+    "title": "Nodes and Links",
+    "directory": "src/examples/nodes-and-links",
+    "component": "NodesAndLinks",
+    "chapter": 11,
+    "teachingOrder": 5,
+    "vizhub": {
+      "id": null,
+      "url": null,
+      "status": "not-published"
+    },
+    "dagNodeId": "A062",
+    "prerequisites": [
+      "A008"
     ]
   }
 ]
