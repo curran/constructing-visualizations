@@ -1,7 +1,6 @@
 import { geoMercator } from 'd3-geo';
 import type { Dimensions } from './useDimensions';
 
-// Longitude first. Island labels use interior points on SCAR land.
 export const sites = [
   { name: 'Dream Island', point: [-64.222, -64.7268] },
   { name: 'Torgersen Island', point: [-64.075, -64.773] },

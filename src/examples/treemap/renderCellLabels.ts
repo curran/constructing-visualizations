@@ -8,10 +8,11 @@ type Group = Selection<SVGGElement, unknown, null, undefined>;
 const ink = '#111';
 const regionFontSize = 14;
 const countryFontSize = 12;
+const emWidth = 0.6;
+const inset = 8;
 
-// Approximate text width as 0.6 em per character, plus 8 px of inset.
 const fits = (node: Cell, fontSize: number) =>
-  node.x1 - node.x0 > node.data.name.length * fontSize * 0.6 + 8 &&
+  node.x1 - node.x0 > node.data.name.length * fontSize * emWidth + inset &&
   node.y1 - node.y0 > fontSize + 6;
 
 export function renderCellLabels(group: Group, root: Cell, leaves: Cell[]) {

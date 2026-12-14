@@ -9,7 +9,6 @@ import {
 
 const scanStep = 2;
 
-// Highest y inside the region circle where the label clears every child.
 function insideY(region: Circle, width: number) {
   const children = region.children ?? [];
   const top = region.y - region.r + labelHeight;
@@ -21,7 +20,6 @@ function insideY(region: Circle, width: number) {
   return null;
 }
 
-// Just above the region circle, if on screen and clear of other regions.
 function aboveY(
   region: Circle,
   width: number,

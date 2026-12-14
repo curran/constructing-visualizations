@@ -8,8 +8,6 @@ type Group = Selection<SVGGElement, unknown, null, undefined>;
 const fontSize = 11;
 const weight = (node: Circle) => (node.depth === 1 ? 'bold' : 'normal');
 
-// Measures labels with a temporary text element so placement uses the
-// actual rendered font rather than a per-character estimate.
 function placeMeasuredLabels(group: Group, nodes: Circle[]) {
   const probe = group.append('text').attr('font-size', fontSize);
   const placements = placeCircleLabels(nodes, (node) => {
