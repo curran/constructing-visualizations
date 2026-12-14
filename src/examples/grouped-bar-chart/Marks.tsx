@@ -1,12 +1,7 @@
 import type { Model } from './model.ts';
 import type { Scales } from './scales.ts';
 
-// A dashed outline, not a bar: there is no value to give it a height.
-export const missingStyle = {
-  fill: 'none',
-  stroke: '#666',
-  strokeDasharray: '2 2',
-};
+import { missingStyle } from './missingStyle.ts';
 
 export function Marks({ model, scales }: { model: Model; scales: Scales }) {
   const { x, y, color, withinCountry } = scales;
