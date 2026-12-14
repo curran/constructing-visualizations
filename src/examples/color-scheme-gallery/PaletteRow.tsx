@@ -20,29 +20,19 @@ export function PaletteRow({
     <section>
       <h2 className="font-mono text-sm">{name}</h2>
       <svg
-        viewBox="0 0 560 38"
-        className="w-full"
+        viewBox="0 0 560 20"
+        preserveAspectRatio="none"
+        className="block w-full h-6"
         role="img"
         aria-label={name + ': ' + labels.join(', ')}
       >
         <g ref={ref} />
-        {labels.map((label, i) => {
-          const x = (i * 560) / Math.max(1, labels.length - 1);
-          return (
-            <text
-              key={i}
-              x={x}
-              y={34}
-              fontSize={12}
-              textAnchor={
-                i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'
-              }
-            >
-              {label}
-            </text>
-          );
-        })}
       </svg>
+      <div className="flex justify-between text-xs" aria-hidden="true">
+        {labels.map((label, i) => (
+          <span key={i}>{label}</span>
+        ))}
+      </div>
     </section>
   );
 }
