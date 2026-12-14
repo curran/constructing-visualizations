@@ -21,14 +21,18 @@ export function religionPopulations(data: ReligionRow[]) {
     country,
     religion,
   );
-  const bars = countries.flatMap((group) =>
+  const cells = countries.flatMap((group) =>
     religionKeys.map((key) => ({
       group,
       key,
-      low: 0,
-      high: counts.get(group)?.get(key) ?? 0,
+      count: counts.get(group)?.get(key),
     })),
   );
-  return { countries, religionKeys, bars };
+  // A combination with no row has no estimate. It is not a zero.
+  const bars = cells.flatMap(({ group, key, count }) =>
+    count === undefined ? [] : [{ group, key, low: 0, high: count }],
+  );
+  const missing = cells.filter(({ count }) => count === undefined);
+  return { countries, religionKeys, bars, missing };
 }
 export type Model = ReturnType<typeof religionPopulations>;
