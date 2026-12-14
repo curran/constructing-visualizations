@@ -17,6 +17,10 @@ export function useAggregatedData(
       (row) => row.species,
     );
 
-    return Array.from(grouped, ([species, value]) => ({ species, value }));
+    const bars: SpeciesDatum[] = [];
+    for (const [species, value] of grouped) {
+      if (value !== undefined) bars.push({ species, value });
+    }
+    return bars;
   }, [data, measure]);
 }
