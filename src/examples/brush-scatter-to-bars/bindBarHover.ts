@@ -7,6 +7,7 @@ export function bindBarHover(
 ) {
   rects
     .attr('tabindex', 0)
+    .attr('role', 'img')
     .classed('focus-visible:outline-2', true)
     .attr('aria-label', (d) => barColorValue(d))
     .on('focus', (_event, d) => onHoverSpecies(barColorValue(d)))

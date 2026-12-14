@@ -15,7 +15,7 @@ export function PointDetails({ id, row, index, count }: Props) {
       aria-atomic="true"
     >
       {row && index !== null ? (
-        <div id={id} role="tooltip">
+        <div id={id}>
           Record {index + 1} of {count}: {row.species}, {row.island}. Bill
           length {row.bill_length_mm} mm; bill depth {row.bill_depth_mm} mm.
         </div>
