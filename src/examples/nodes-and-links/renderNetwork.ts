@@ -8,7 +8,7 @@ export function renderNetwork(group: SVGGElement) {
     .selectAll('line')
     .data(links)
     .join('line')
-    .attr('stroke', '#64748b')
+    .attr('stroke', 'black')
     .attr('stroke-width', 3)
     .attr('x1', (d) => d.source.x)
     .attr('y1', (d) => d.source.y)
@@ -19,7 +19,7 @@ export function renderNetwork(group: SVGGElement) {
     .selectAll('circle')
     .data(nodes)
     .join('circle')
-    .attr('fill', '#245781')
+    .attr('fill', 'black')
     .attr('r', 16)
     .attr('cx', (d) => d.x)
     .attr('cy', (d) => d.y);
@@ -31,6 +31,6 @@ export function renderNetwork(group: SVGGElement) {
     .attr('text-anchor', 'middle')
     .attr('font-size', 22)
     .attr('x', (d) => d.x)
-    .attr('y', (d) => d.y + 42)
+    .attr('y', (d) => (d.label === 'above' ? d.y - 28 : d.y + 42))
     .text((d) => d.name);
 }
