@@ -21,7 +21,7 @@ export function renderLegendTicks(
       tick.append('text');
       return tick;
     })
-    .attr('transform', (_d, i) => `translate(${i * legendTickSpacing}, 0)`)
+    .attr('transform', (_d, i) => `translate(0, ${i * legendTickSpacing})`)
     .attr('tabindex', 0)
     .attr('aria-label', (d) => d)
     .on('focus', (_event, d) => setHoveredSpecies(d))

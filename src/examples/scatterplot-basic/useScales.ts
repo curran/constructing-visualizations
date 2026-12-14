@@ -1,12 +1,11 @@
-import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
-import { getDomains } from './getDomains';
-import type { Accessor } from './getDomains';
+import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
+import type { Dimensions } from './useDimensions';
 import type { PenguinRow } from './PenguinRow';
 
-export type { Accessor } from './getDomains';
+export type Accessor = (row: PenguinRow) => number;
 
 export interface UseScalesOptions {
   data: PenguinRow[] | null;
@@ -27,15 +26,17 @@ export function useScales({
   yValue,
 }: UseScalesOptions): Scales | null {
   return useMemo(() => {
-    if (!dimensions) return null;
+    if (!data?.length || !dimensions) return null;
     const { width, height } = dimensions;
-    if (width <= 0 || height <= 0) return null;
-    const domains = getDomains(data, xValue, yValue);
-    if (!domains) return null;
 
-    return {
-      xScale: scaleLinear().domain(domains.xDomain).range([0, width]),
-      yScale: scaleLinear().domain(domains.yDomain).range([height, 0]),
-    };
+    const xScale = scaleLinear()
+      .domain(extent(data, xValue) as [number, number])
+      .range([0, width]);
+
+    const yScale = scaleLinear()
+      .domain(extent(data, yValue) as [number, number])
+      .range([height, 0]);
+
+    return { xScale, yScale };
   }, [data, dimensions, xValue, yValue]);
 }

@@ -4,7 +4,6 @@ import { seamOverlap } from './config';
 import { margin } from './histogramScales';
 import type { HistogramScales } from './histogramScales';
 
-// One colored rectangle per class, as tall as the plot, clipped by the bars.
 export function renderBands(
   group: SVGGElement,
   bands: ColorBand[],

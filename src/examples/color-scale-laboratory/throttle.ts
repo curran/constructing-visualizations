@@ -1,5 +1,3 @@
-// Coalesce calls into one update per animation frame, using the latest
-// arguments. flush applies the final value now; cancel drops pending work.
 export function throttle<Args extends unknown[]>(fn: (...args: Args) => void) {
   let frame: number | undefined;
   let pending: Args | undefined;

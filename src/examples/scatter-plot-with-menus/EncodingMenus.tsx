@@ -10,8 +10,8 @@ interface Props {
 
 export function EncodingMenus({ xKey, yKey, setXKey, setYKey }: Props) {
   return (
-    <header
-      className="flex flex-wrap items-end gap-6 px-4 py-3 border-b
+    <aside
+      className="flex flex-col gap-4 w-44 shrink-0 px-4 py-3 border-r
         border-gray-200"
     >
       <EncodingMenu
@@ -26,6 +26,6 @@ export function EncodingMenus({ xKey, yKey, setXKey, setYKey }: Props) {
         onChange={setYKey}
         options={columns}
       />
-    </header>
+    </aside>
   );
 }

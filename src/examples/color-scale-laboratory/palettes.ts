@@ -12,7 +12,6 @@ export const paletteOptions: { value: PaletteId; label: string }[] = [
   { value: 'blues', label: 'Blues' },
 ];
 
-// Each range trims an end that would vanish against a white page.
 const palettes: Record<
   PaletteId,
   { interpolate: (t: number) => string; range: [number, number] }

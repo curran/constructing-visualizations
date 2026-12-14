@@ -6,8 +6,8 @@ import { useInteraction } from './InteractionContext';
 export function ExplorerHeader() {
   const { xKey, setXKey, yKey, setYKey } = useInteraction();
   return (
-    <header
-      className="flex flex-wrap items-center gap-6 px-4 py-3 border-b
+    <aside
+      className="flex flex-col gap-4 w-44 shrink-0 px-4 py-3 border-r
         border-gray-200"
     >
       <EncodingMenu
@@ -22,9 +22,7 @@ export function ExplorerHeader() {
         onChange={setYKey}
         options={columns}
       />
-      <div className="ml-auto">
-        <ColorLegend />
-      </div>
-    </header>
+      <ColorLegend />
+    </aside>
   );
 }

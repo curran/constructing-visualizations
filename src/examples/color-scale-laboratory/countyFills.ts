@@ -8,8 +8,6 @@ export interface CountyFill {
   dimmed: string;
 }
 
-// One fill per feature, in feature order, so a path's index finds its fill.
-// Everything costly happens here, once per data or scale change.
 export function countyFills(
   features: CountyFeature[],
   lookup: Map<string, number>,

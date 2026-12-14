@@ -3,7 +3,6 @@ import type { ValueBin } from './bins';
 import { barGap } from './config';
 import type { HistogramScales } from './histogramScales';
 
-// The bars are a mask: white where a bar is, so the bands show through there.
 export function renderBars(
   group: SVGGElement,
   bins: ValueBin[],

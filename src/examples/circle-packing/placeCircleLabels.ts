@@ -6,8 +6,6 @@ export interface LabelPlacement {
   y: number;
 }
 
-// Places region (depth 1) and leaf labels; omits labels without room.
-// The first node is the packed root, whose center is half the frame.
 export function placeCircleLabels(
   nodes: Circle[],
   textWidth: (node: Circle) => number,

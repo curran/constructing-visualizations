@@ -23,10 +23,10 @@ export function ScatterPlotAndBarChart() {
   const shared = { data, colorScale, hoveredSpecies };
 
   return (
-    <div className="flex flex-col w-full h-full">
+    <div className="flex w-full h-full">
       <CoordinatedHeader {...encoding} {...menu} />
 
-      <div className="relative flex flex-1 min-h-0 flex-col lg:flex-row">
+      <div className="relative flex flex-col flex-1 min-w-0">
         <DataStatus data={data} error={error} />
         <ScatterPlot
           {...shared}

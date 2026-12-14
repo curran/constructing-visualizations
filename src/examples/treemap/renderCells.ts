@@ -1,7 +1,6 @@
 import { select } from 'd3-selection';
 import { renderCellLabels, type Cell } from './renderCellLabels';
 
-// A light tint of the region color keeps dark labels readable on every cell.
 const cellOpacity = 0.45;
 
 const formatPopulation = (value: number) =>

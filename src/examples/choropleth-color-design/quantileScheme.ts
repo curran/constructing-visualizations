@@ -4,7 +4,6 @@ import type { Scheme } from './Scheme';
 import { validIncomes } from './incomeValues.ts';
 import { quantileLegend } from './quantileLegend.ts';
 
-// Five rank-based classes; ties can make their counts unequal.
 export function quantileScheme(values: number[]): Scheme {
   const colors = schemeBlues[5];
   const scale = scaleQuantile<string>()

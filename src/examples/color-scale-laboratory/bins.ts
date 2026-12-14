@@ -14,7 +14,6 @@ export function binValues(values: number[]): ValueBin[] {
   const generator = bin<number, number>().thresholds(binCount);
   if (min === max) generator.domain([min - 0.5, max + 0.5]);
   const bins = generator(finite);
-  // With nonempty finite input, every bin has finite bounds.
   return bins.map((b) => ({
     x0: b.x0 as number,
     x1: b.x1 as number,

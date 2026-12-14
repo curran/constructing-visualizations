@@ -3,7 +3,6 @@ interface RegionKeyProps {
   color: (region: string) => string;
 }
 
-// Keyed caption that identifies regions whose labels have no room.
 export function RegionKey({ regions, color }: RegionKeyProps) {
   return (
     <ul

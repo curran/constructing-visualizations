@@ -2,7 +2,6 @@ import { scaleLinear } from 'd3-scale';
 import type { CellOptions, CellsSelection } from './RenderCells';
 import { barFraction, markColor, markPadding, valueDomain } from './config.ts';
 
-// Length: the bar grows from a common baseline at the bottom of its cell.
 export function renderLength(
   selection: CellsSelection,
   { values, cellWidth, cellHeight }: CellOptions,

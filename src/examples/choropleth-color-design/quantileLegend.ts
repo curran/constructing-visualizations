@@ -10,8 +10,8 @@ export function quantileLegend(
   return colors.flatMap((color, i) => {
     const lower = thresholds[i - 1];
     const upper = thresholds[i];
-    // Repeated thresholds represent an empty interval.
-    if (lower !== undefined && lower === upper) return [];
+    const isEmptyInterval = lower !== undefined && lower === upper;
+    if (isEmptyInterval) return [];
     const label =
       lower === undefined
         ? '< ' + dollars(upper)

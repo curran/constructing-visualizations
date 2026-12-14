@@ -1,8 +1,6 @@
 import type { Selection } from 'd3-selection';
 import type { NetworkNode } from './network';
 
-// Name the characters with the most scenes so the drawing can be read in
-// print. The rest are found by the titles of their circles.
 const labeledCount = 6;
 const labelGap = 4;
 

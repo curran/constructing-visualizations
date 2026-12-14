@@ -11,7 +11,6 @@ export function columnLabel(key: Column) {
   );
 }
 
-// Measurement headers sit right-aligned over their right-aligned numbers.
 export function headerClass(key: Column) {
   return attributes.some((a) => a.key === key)
     ? 'p-1 text-right'
