@@ -1,12 +1,12 @@
 export function PseudoScatterPlot() {
   return (
     <svg width="960" height="500">
-      <circle cx="132" cy="391" r="34"></circle>
-      <circle cx="330" cy="349" r="34"></circle>
-      <circle cx="410" cy="192" r="34"></circle>
-      <circle cx="527" cy="257" r="34"></circle>
-      <circle cx="688" cy="119" r="34"></circle>
-      <circle cx="878" cy="55" r="34"></circle>
+      <circle cx="77" cy="423" r="34"></circle>
+      <circle cx="291" cy="380" r="34"></circle>
+      <circle cx="377" cy="218" r="34"></circle>
+      <circle cx="504" cy="285" r="34"></circle>
+      <circle cx="678" cy="143" r="34"></circle>
+      <circle cx="883" cy="77" r="34"></circle>
     </svg>
   );
 }

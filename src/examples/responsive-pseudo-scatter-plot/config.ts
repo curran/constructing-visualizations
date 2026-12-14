@@ -4,12 +4,12 @@ export interface DataPoint {
 }
 
 export const data: DataPoint[] = [
-  { x: 132, y: 391 },
-  { x: 330, y: 349 },
-  { x: 410, y: 192 },
-  { x: 527, y: 257 },
-  { x: 688, y: 119 },
-  { x: 878, y: 55 },
+  { x: 77, y: 423 },
+  { x: 291, y: 380 },
+  { x: 377, y: 218 },
+  { x: 504, y: 285 },
+  { x: 678, y: 143 },
+  { x: 883, y: 77 },
 ];
 
 export const ORIGINAL_WIDTH = 960;
