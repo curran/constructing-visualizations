@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="109" viewBox="0 15 400 109" role="img" aria-labelledby="title description">
   <title id="title">Shared bin edges</title>
-  <desc id="description">The same three bins hold 2, 4 and 3 records before filtering and 1, 3 and 0 afterward.</desc>
+  <desc id="description">The same three bins hold 2, 4 and 3 items before filtering and 1, 3 and 0 afterward.</desc>
   <g fill="#111111">
     <rect x="42" y="60" width="50" height="40" fill="#CCCCCC"/>
     <rect x="95" y="20" width="50" height="80" fill="#CCCCCC"/>

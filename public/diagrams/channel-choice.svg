@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="104" viewBox="0 18 400 104" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="100" viewBox="0 18 400 100" role="img" aria-labelledby="title description">
   <title id="title">Channel choice</title>
   <desc id="description">Bill length sets x, depth sets y and a species key supplies the fill.</desc>
   <g fill="#111111">
     <path d="M180 23V95H365" fill="none" stroke="#111111" stroke-width="1"/>
     <path d="M280 95V48H180" fill="none" stroke="#555555" stroke-width="0.6" stroke-dasharray="3 2.5"/>
     <circle cx="280" cy="48" r="7" fill="#F28E2B"/>
-    <text x="280" y="114" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Length 45 mm</text>
-    <text x="133" y="51" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Depth 17 mm</text>
+    <text x="280" y="110" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Length 45 mm</text>
+    <text x="172" y="51" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="end">Depth 17 mm</text>
     <circle cx="33" cy="84" r="7" fill="#F28E2B"/>
-    <text x="76" y="88" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Gentoo</text>
+    <text x="48" y="88" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="start">Gentoo</text>
   </g>
 </svg>

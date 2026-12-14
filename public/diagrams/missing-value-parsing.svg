@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="101" viewBox="0 4 400 101" role="img" aria-labelledby="title description">
   <title id="title">Parsing missing measurements</title>
-  <desc id="description">Testing the trimmed field before conversion preserves a measured zero.</desc>
+  <desc id="description">Checking the trimmed field before conversion preserves a measured zero.</desc>
   <g fill="#111111">
     <text x="70" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Raw field</text>
     <text x="200" y="18" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Empty?</text>
