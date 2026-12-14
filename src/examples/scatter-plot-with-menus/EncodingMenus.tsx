@@ -11,7 +11,7 @@ interface Props {
 export function EncodingMenus({ xKey, yKey, setXKey, setYKey }: Props) {
   return (
     <aside
-      className="flex flex-col gap-4 w-44 shrink-0 px-4 py-3 border-r
+      className="flex flex-col gap-4 w-52 shrink-0 px-4 py-3 border-r
         border-gray-200"
     >
       <EncodingMenu
