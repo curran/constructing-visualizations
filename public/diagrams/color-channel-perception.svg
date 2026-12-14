@@ -4,23 +4,23 @@
   <g fill="#111111">
     <text x="58" y="36" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Hue</text>
     <text x="58" y="93" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Lightness</text>
-    <rect x="105" y="10" width="45" height="26" fill="#006e70"/>
+    <rect x="105" y="10" width="45" height="26" fill="#3f9597"/>
     <text x="127" y="50" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">A</text>
     <rect x="105" y="69" width="45" height="26" fill="#F8F8F8"/>
     <text x="127" y="111" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">1</text>
-    <rect x="162" y="10" width="45" height="26" fill="#ab471e"/>
+    <rect x="162" y="10" width="45" height="26" fill="#d56a3f"/>
     <text x="184" y="50" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">B</text>
     <rect x="162" y="69" width="45" height="26" fill="#CCCCCC"/>
     <text x="184" y="111" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">2</text>
-    <rect x="219" y="10" width="45" height="26" fill="#725697"/>
+    <rect x="219" y="10" width="45" height="26" fill="#9a7bc0"/>
     <text x="241" y="50" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">C</text>
     <rect x="219" y="69" width="45" height="26" fill="#999999"/>
     <text x="241" y="111" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">3</text>
-    <rect x="276" y="10" width="45" height="26" fill="#4478a7"/>
+    <rect x="276" y="10" width="45" height="26" fill="#5b8dbd"/>
     <text x="298" y="50" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">D</text>
     <rect x="276" y="69" width="45" height="26" fill="#555555"/>
     <text x="298" y="111" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">4</text>
-    <rect x="333" y="10" width="45" height="26" fill="#84752a"/>
+    <rect x="333" y="10" width="45" height="26" fill="#99893d"/>
     <text x="355" y="50" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">E</text>
     <rect x="333" y="69" width="45" height="26" fill="#111111"/>
     <text x="355" y="111" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">5</text>
