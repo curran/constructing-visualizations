@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import type { Dimensions } from './useDimensions';
 import { useAggregatedData } from './useAggregatedData';
 import { useBarScales } from './useBarScales';
+import { barDomainMax } from './barDomain';
 import { margin } from './config';
 import { barXValue, barYValue } from './speciesDatum';
 import type { Measure } from './measures';
@@ -17,12 +19,18 @@ export function useBarView(options: Options) {
   const { data, filteredData, dimensions, measure } = options;
   const total = useAggregatedData(data, measure);
   const selected = useAggregatedData(filteredData, measure);
+  // Fixed for the whole drag: no selection can reach past it.
+  const yMax = useMemo(
+    () => barDomainMax(data, total, measure),
+    [data, total, measure],
+  );
   const scales = useBarScales({
     data: total,
     dimensions,
     margin,
     xValue: barXValue,
     yValue: barYValue,
+    yMax,
   });
   const ariaLabel =
     `Bar chart of Palmer Penguins showing ${measure.label} by species, ` +

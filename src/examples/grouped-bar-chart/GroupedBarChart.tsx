@@ -24,7 +24,11 @@ export function GroupedBarChart() {
         <svg
           className="absolute inset-0 w-full h-full"
           role="img"
-          aria-label="Estimated religious populations in 2020"
+          aria-label={
+            'Estimated religious populations in 2020. ' +
+            `${model.missing.length} country and group combinations ` +
+            'have no estimate and are drawn as dashed outlines.'
+          }
         >
           <GroupedBarPlot {...{ ...dimensions, model }} />
         </svg>
