@@ -5,7 +5,6 @@ import { incomeDomain } from './config.ts';
 import { rampSwatches } from './swatches.ts';
 import { divergingDomain } from './incomeValues.ts';
 
-// Diverging only makes sense around a justified midpoint: here the median.
 export function divergingScheme(values: number[]): Scheme {
   const [low, mid, high] = divergingDomain(values, incomeDomain);
   const color = scaleDiverging(interpolateRdBu)

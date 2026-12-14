@@ -2,7 +2,6 @@ import { scaleSqrt } from 'd3-scale';
 import type { CellOptions, CellsSelection } from './RenderCells';
 import { markColor, markPadding, valueDomain } from './config.ts';
 
-// Area: the radius grows with the square root, so the area follows the value.
 export function renderArea(
   selection: CellsSelection,
   { values, cellWidth, cellHeight }: CellOptions,

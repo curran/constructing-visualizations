@@ -3,7 +3,6 @@ import { median } from 'd3-array';
 export const validIncomes = (values: number[]) =>
   values.filter((value) => Number.isFinite(value) && value > 0);
 
-// Include an observed median even when it lies outside the usual domain.
 export function divergingDomain(
   values: number[],
   [low, high]: [number, number],

@@ -1,6 +1,5 @@
 import { left, right, top, bottom } from './config';
 
-// Rotated label baseline, measured in from the left margin edge.
 const yLabelOffset = 40;
 
 export function RateLabels({

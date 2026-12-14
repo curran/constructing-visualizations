@@ -7,8 +7,6 @@ type Group = Selection<SVGGElement, unknown, null, undefined>;
 type Point = HierarchyPointNode<Row>;
 type Position = (node: Point) => number;
 
-// The World and its regions. Leaves directly under the World (Antarctica,
-// Taiwan) sit side by side, and their centered labels would overlap.
 const isLabeled = (node: Point) => node.depth <= 1 && !!node.children;
 
 export function drawLabels(

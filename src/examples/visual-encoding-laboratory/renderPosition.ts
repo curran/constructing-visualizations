@@ -2,7 +2,6 @@ import { scaleLinear } from 'd3-scale';
 import type { CellOptions, CellsSelection } from './RenderCells';
 import { dotRadius, markColor, markPadding, valueDomain } from './config.ts';
 
-// Position on a common scale: the dot's height inside its cell.
 export function renderPosition(
   selection: CellsSelection,
   { values, cellWidth, cellHeight }: CellOptions,
