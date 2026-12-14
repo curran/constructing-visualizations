@@ -20,9 +20,9 @@ export function ScatterPlotWithMenus() {
   const values = { xValue: xColumn.accessor, yValue: yColumn.accessor };
 
   return (
-    <div className="flex flex-col w-full h-full">
+    <div className="flex w-full h-full">
       <EncodingMenus {...encoding} />
-      <div ref={divRef} className="relative flex-1 min-h-0">
+      <div ref={divRef} className="relative flex-1 min-w-0">
         <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"

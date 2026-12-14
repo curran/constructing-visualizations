@@ -15,8 +15,8 @@ interface Props {
 export function CoordinatedHeader(props: Props) {
   const { xKey, setXKey, yKey, setYKey, measureKey, setMeasureKey } = props;
   return (
-    <header
-      className="flex flex-wrap items-end gap-6 px-4 py-3 border-b
+    <aside
+      className="flex flex-col gap-4 w-44 shrink-0 px-4 py-3 border-r
         border-gray-200"
     >
       <EncodingMenu
@@ -36,6 +36,6 @@ export function CoordinatedHeader(props: Props) {
         onChange={setMeasureKey}
         options={measures}
       />
-    </header>
+    </aside>
   );
 }
