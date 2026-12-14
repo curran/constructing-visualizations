@@ -1,7 +1,7 @@
 import type { Model } from './model.ts';
 import type { Scales } from './scales.ts';
 import { margin } from './scales.ts';
-import { missingStyle } from './Marks.tsx';
+import { missingStyle } from './missingStyle.ts';
 const { left, right } = margin;
 
 export function Legend({
