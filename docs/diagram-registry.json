@@ -29,9 +29,9 @@
   },
   {
     "id": "records-and-attributes",
-    "title": "Records and attributes",
+    "title": "Items and attributes",
     "chapter": 2,
-    "description": "The shaded row is one record. The outlined column is one attribute across three illustrative birds.",
+    "description": "One item and one attribute in a table of three illustrative birds.",
     "filename": "records-and-attributes.svg"
   },
   {
@@ -45,7 +45,7 @@
     "id": "missing-value-parsing",
     "title": "Parsing missing measurements",
     "chapter": 2,
-    "description": "Testing the trimmed field before conversion preserves a measured zero.",
+    "description": "Checking the trimmed field before conversion preserves a measured zero.",
     "filename": "missing-value-parsing.svg"
   },
   {
@@ -73,7 +73,7 @@
     "id": "scatterplot-construction",
     "title": "Building a scatter plot",
     "chapter": 3,
-    "description": "Guides locate one record. Repeating the same two lookups places the rest of the sample.",
+    "description": "The two scales turn one item's bill length and depth into a position, where the dashed guides meet. Repeating the same two lookups positions the rest of the items.",
     "filename": "scatterplot-construction.svg"
   },
   {
@@ -108,7 +108,7 @@
     "id": "categorical-color-mapping",
     "title": "A shared category key",
     "chapter": 5,
-    "description": "The first and third rows share a species and a color, even though the legend lists that species once.",
+    "description": "The first and third items share a species and a color, even though the legend lists that species once.",
     "filename": "categorical-color-mapping.svg"
   },
   {
@@ -164,7 +164,7 @@
     "id": "baseline-vs-selected-bins",
     "title": "Shared bin edges",
     "chapter": 7,
-    "description": "The same three bins hold 2, 4 and 3 records before filtering and 1, 3 and 0 afterward.",
+    "description": "The same three bins hold 2, 4 and 3 items before filtering and 1, 3 and 0 afterward.",
     "filename": "baseline-vs-selected-bins.svg"
   },
   {
