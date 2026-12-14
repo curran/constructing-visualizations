@@ -1,21 +1,68 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import ts from 'typescript';
-import vm from 'node:vm';
-for (const dir of ["scatterplot-basic","scatter-plot","tooltips","vanilla-tooltips","interactive-color-legend","scatter-plot-with-menus","scatter-plot-explorer"]) test(dir + ' finite paired domains', () => {
-  const source = readFileSync(new URL('../../src/examples/' + dir + '/useScales.ts', import.meta.url), 'utf8');
-  const js = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
-  const dependencies = {react:{useMemo: fn=>fn()}, 'd3-array':{extent}, 'd3-scale':{scaleLinear}};
-  const helperSource = readFileSync(new URL('../../src/examples/' + dir + '/getDomains.ts', import.meta.url), 'utf8');
-  const helper = {exports:{}, require: name => dependencies[name]};
-  vm.runInNewContext(ts.transpileModule(helperSource, {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText, helper);
-  const context = {exports:{}, require: name => name === './getDomains' ? helper.exports : dependencies[name]};
-  vm.runInNewContext(js, context);
-  const run = data => context.exports.useScales({data,dimensions:{width:100,height:100},margin:{left:10,right:10,top:10,bottom:10},xValue:d=>d.x,yValue:d=>d.y});
-  for (const data of [null, [], [{x:NaN,y:2}], [{x:1,y:Infinity}], [{x:1,y:NaN},{x:NaN,y:2}]]) assert.equal(run(data),null);
-  const one = run([{x:1,y:2}]); assert.ok(Number.isFinite(one.xScale(1))); assert.ok(Math.abs(one.xScale(1)-50)<1e-9);
-  const two = run([{x:1,y:2},{x:3,y:2},{x:Infinity,y:99}]); assert.deepEqual([...two.xScale.domain()],[1-.06,3+.06]); assert.deepEqual([...two.yScale.domain()],[2-.06,2+.06]);
-});
+
+const hooks = [
+  ['scatterplot-basic', 'useScales'],
+  ['scatter-plot', 'useScales'],
+  ['tooltips', 'useScales'],
+  ['vanilla-tooltips', 'useScales'],
+  ['interactive-color-legend', 'useScales'],
+  ['scatter-plot-with-menus', 'useScales'],
+  ['scatter-plot-explorer', 'useScales'],
+  ['side-by-side-views', 'useScatterScales'],
+  ['scatter-plot-and-bar-chart', 'useScatterScales'],
+  ['brush-scatter-to-bars', 'useScatterScales'],
+];
+
+const dependencies = {
+  react: { useMemo: (fn) => fn() },
+  'd3-array': { extent },
+  'd3-scale': { scaleLinear },
+};
+
+const margin = { top: 10, right: 10, bottom: 10, left: 10 };
+const dimensions = { width: 100, height: 100 };
+
+for (const [dir, name] of hooks) {
+  test(dir + ': domains are the exact extents of the items', () => {
+    const source = readFileSync(
+      new URL('../../src/examples/' + dir + '/' + name + '.ts', import.meta.url),
+      'utf8',
+    );
+    assert.doesNotMatch(source, /getDomains/);
+    const js = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS },
+    }).outputText;
+    const context = { exports: {}, require: (id) => dependencies[id] };
+    vm.runInNewContext(js, context);
+    const run = (data, size = dimensions) =>
+      context.exports[name]({
+        data,
+        dimensions: size,
+        margin,
+        xValue: (d) => d.x,
+        yValue: (d) => d.y,
+      });
+
+    assert.equal(run(null), null);
+    assert.equal(run([]), null);
+    assert.equal(run([{ x: 1, y: 2 }], null), null);
+
+    const scales = run([
+      { x: 4, y: 9 },
+      { x: 2, y: 12 },
+      { x: 3, y: NaN },
+    ]);
+    assert.deepEqual([...scales.xScale.domain()], [2, 4]);
+    assert.deepEqual([...scales.yScale.domain()], [9, 12]);
+
+    const constant = run([{ x: 5, y: 5 }]);
+    const [start, end] = constant.xScale.range();
+    assert.equal(constant.xScale(5), (start + end) / 2);
+  });
+}
