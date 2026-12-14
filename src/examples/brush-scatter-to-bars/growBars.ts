@@ -5,7 +5,7 @@ import 'd3-transition';
 import type { BarScales } from './useBarScales';
 import { barColorValue, barXValue, barYValue } from './speciesDatum';
 import type { SpeciesDatum } from './speciesDatum';
-import { barDuration, barStaggerMaxDelay, margin } from './config';
+import { barDuration, barStaggerMaxDelay } from './config';
 
 export interface BarGeometry extends BarScales {
   colorScale: ScaleOrdinal<string, string>;
@@ -17,8 +17,7 @@ export function growBars(
 ) {
   const delayPerItem = barStaggerMaxDelay / Math.max(rects.size(), 1);
   const baseline = yScale(0);
-  const barTop = (d: SpeciesDatum) =>
-    Math.max(margin.top, yScale(barYValue(d)));
+  const barTop = (d: SpeciesDatum) => yScale(barYValue(d));
   rects
     .transition('bars')
     .ease(easeLinear)

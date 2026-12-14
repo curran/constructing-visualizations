@@ -13,6 +13,8 @@ export interface UseBarScalesOptions {
   margin: Margin;
   xValue: (datum: SpeciesDatum) => string;
   yValue: (datum: SpeciesDatum) => number;
+  // The top of the Y domain. Without it, the largest value in data.
+  yMax?: number;
 }
 
 export interface BarScales {
@@ -26,6 +28,7 @@ export function useBarScales({
   margin,
   xValue,
   yValue,
+  yMax,
 }: UseBarScalesOptions): BarScales | null {
   return useMemo(() => {
     if (!dimensions) return null;
@@ -40,10 +43,10 @@ export function useBarScales({
       .padding(barPadding);
 
     const yScale = scaleLinear()
-      .domain([0, max(data, yValue) ?? 0])
+      .domain([0, yMax ?? max(data, yValue) ?? 0])
       .nice()
       .range([height - margin.bottom, margin.top]);
 
     return { xScale, yScale };
-  }, [data, dimensions, margin, xValue, yValue]);
+  }, [data, dimensions, margin, xValue, yValue, yMax]);
 }
