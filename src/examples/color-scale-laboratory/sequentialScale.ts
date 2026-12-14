@@ -1,7 +1,6 @@
 import { scaleSequential } from 'd3-scale';
 import type { ColorScale } from './ColorScale';
 
-// Continuous: every value gets its own color; 'steps' slices approximate it.
 export function sequentialScale(
   min: number,
   max: number,

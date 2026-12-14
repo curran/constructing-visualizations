@@ -4,8 +4,6 @@ import type { HistogramScales } from './histogramScales';
 import type { Interval } from './types';
 import type { BrushState } from './useValueBrush';
 
-// Move the brush to match the interval, unless the user is dragging it now.
-// During a drag, the interval updates on the next animation frame.
 export function useBrushSync(
   layer: RefObject<SVGGElement | null>,
   scales: HistogramScales,

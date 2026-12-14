@@ -19,7 +19,6 @@ export function useCountyMarks(
   layer: RefObject<SVGGElement | null>,
   { geometry, path, lookup, colorScale, brushed }: Options,
 ) {
-  // The costly per-county work reruns only when the data or the scale changes.
   const fills = useMemo(
     () =>
       geometry && lookup && colorScale
