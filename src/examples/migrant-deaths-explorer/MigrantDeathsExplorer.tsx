@@ -36,6 +36,12 @@ export function MigrantDeathsExplorer() {
       {bins.length > 0 && (
         <TimeHistogram bins={bins} selected={selected} onChange={setSelected} />
       )}
+      <p className="shrink-0 pt-2 text-xs text-gray-700">
+        Recorded incidents in which migrants died or went missing. Circle area
+        shows the number reported dead and missing. The record is incomplete:
+        an empty stretch of map is not evidence that no one died there.
+        Source: IOM Missing Migrants Project, archived October 2019 subset.
+      </p>
     </main>
   );
 }
