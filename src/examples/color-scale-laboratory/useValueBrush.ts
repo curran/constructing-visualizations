@@ -12,18 +12,15 @@ export function useValueBrush(
 ) {
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
   const dragging = useRef(false);
-  // Keep the latest callback without rebuilding the brush when it changes.
   const onChangeRef = useRef(onChange);
-  useEffect(() => {
-    onChangeRef.current = onChange;
-  }, [onChange]);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
     if (!layer.current) return;
     const { x, width, height } = scales;
     const group = select(layer.current);
-    const update = throttle((interval: Interval | null) =>
-      onChangeRef.current(interval),
+    const update = throttle((i: Interval | null) =>
+      onChangeRef.current(i),
     );
     const brush = brushX<unknown>()
       .extent([

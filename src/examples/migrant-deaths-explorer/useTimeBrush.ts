@@ -14,20 +14,14 @@ export function useTimeBrush(
 ) {
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
   const dragging = useRef(false);
-  // Keep the latest callback without rebuilding the brush when it changes.
   const onChangeRef = useRef(onChange);
-  useEffect(() => {
-    onChangeRef.current = onChange;
-  }, [onChange]);
+  onChangeRef.current = onChange;
   useEffect(() => {
     if (!layer.current || !scales) return;
     const { x, width, height } = scales;
     const group = select(layer.current);
     const brush = brushX<unknown>()
-      .extent([
-        [left, top],
-        [width - right, height - bottom],
-      ])
+      .extent([[left, top], [width - right, height - bottom]])
       .on('start brush end', (event: D3BrushEvent<unknown>) => {
         if (!event.sourceEvent) return;
         dragging.current = event.type !== 'end';
