@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeLookup } from '../../src/examples/quantized-voronoi-tooltip/grid.ts';
+import { makeGrid } from '../../src/examples/quantized-voronoi-tooltip/grid.ts';
 import { overlayCells } from '../../src/examples/quantized-voronoi-tooltip/overlayCells.ts';
+const makeLookup = (...args) => {
+  const grid = makeGrid(...args);
+  return (x, y) => {
+    const cell = grid.cellAt(x, y);
+    return cell === null ? null : grid.sampleIn(cell);
+  };
+};
 const points = [{ x: 1, y: 1, color: 'red' }, { x: 22, y: 19, color: 'blue' }];
 test('overlay covers clipped cells and agrees with lookup at centers', () => {
   for (const size of [4, 12, 40]) {
