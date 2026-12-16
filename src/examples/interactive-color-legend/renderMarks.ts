@@ -22,8 +22,8 @@ export function renderMarks(
     hoveredSpecies !== null && colorValue(d) !== hoveredSpecies;
 
   marks
-    .selectAll('circle')
-    .data(data)
+    .selectAll<SVGCircleElement, PenguinRow>('circle')
+    .data(data, (d) => d.id)
     .join('circle')
     .attr('cx', (d) => xScale(xValue(d)))
     .attr('cy', (d) => yScale(yValue(d)))
