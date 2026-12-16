@@ -21,5 +21,5 @@ export function drawLinks(
     .duration(duration)
     .attr('d', curve)
     .attr('fill', 'none')
-    .attr('stroke', '#aab4bd');
+    .attr('stroke', '#7f8b96');
 }
