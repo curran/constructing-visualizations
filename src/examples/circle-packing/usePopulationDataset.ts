@@ -17,7 +17,8 @@ export function usePopulationDataset() {
     const init = { signal: controller.signal };
     Promise.all([
       csv(
-        import.meta.env.BASE_URL + 'datasets/un-wpp-2024/un_wpp_2024.csv',
+        import.meta.env.BASE_URL +
+          'datasets/world-bank-population/world_bank_population.csv',
         init,
         parsePopulation,
       ),

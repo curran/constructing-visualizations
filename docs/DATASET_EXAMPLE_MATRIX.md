@@ -5,7 +5,7 @@ Planning snapshot 2026-12-02. Candidate uses from the repository dataset invento
 | Dataset family                                | Intended examples / teaching use                                                                                        |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Palmer Penguins                               | Foundational scatter, histograms, brushing, crossfiltering                                                              |
-| World Bank population (un-wpp-2024 directory) | 026 ranked bars, 037 treemap (2023), 045 circle packing (V912, #111); verify source/units and exclude aggregates        |
+| World Bank population (world-bank-population) | 026 ranked bars, 037 treemap (2023), 045 circle packing (V912, #111); verify source/units and exclude aggregates        |
 | UN M49                                        | 036 tree, 037 treemap, 044 dendrogram (#103), 045 circle packing (#111), V913/V914 hierarchy comparisons                |
 | UN Population by Language                     | 042 (V56), 043 (V78), V79, V86, V124; census observations, not annual panel                                             |
 | Pew Religion                                  | 027–029 existing checked-in snapshot; newer data refresh **blocked on licensing**                                       |

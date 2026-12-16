@@ -8,7 +8,7 @@ import {
 } from '../../src/examples/treemap/treemapModel.ts';
 
 const read = path => readFile(new URL('../../' + path, import.meta.url), 'utf8');
-const population = csvParse(await read('public/datasets/un-wpp-2024/un_wpp_2024.csv'), parsePopulation);
+const population = csvParse(await read('public/datasets/world-bank-population/world_bank_population.csv'), parsePopulation);
 const hierarchy = csvParse(await read('public/datasets/un-m49/un_m49_hierarchy.csv'));
 const model = buildTreemapModel(population, hierarchy);
 
@@ -133,7 +133,7 @@ test('parsePopulation keeps blanks as NaN, never zero', () => {
 
 test('manifest lists exactly the files 037 loads and no Penguins loader remains', async () => {
   const manifest = JSON.parse(await read('src/examples/treemap/datasets.json'));
-  assert.deepEqual(manifest, ['datasets/un-wpp-2024/un_wpp_2024.csv', 'datasets/un-m49/un_m49_hierarchy.csv']);
+  assert.deepEqual(manifest, ['datasets/world-bank-population/world_bank_population.csv', 'datasets/un-m49/un_m49_hierarchy.csv']);
   const files = await readdir(new URL('../../src/examples/treemap/', import.meta.url));
   assert.ok(!files.includes('usePenguinsDataset.ts'));
   for (const file of files.filter(name => /\.tsx?$/.test(name))) {

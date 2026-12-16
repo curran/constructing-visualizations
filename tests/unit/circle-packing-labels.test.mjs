@@ -7,7 +7,7 @@ import { buildPopulationModel, parsePopulation } from '../../src/examples/circle
 import { placeCircleLabels } from '../../src/examples/circle-packing/placeCircleLabels.ts';
 
 const read = path => readFileSync(new URL('../../public/datasets/' + path, import.meta.url), 'utf8');
-const population = csvParse(read('un-wpp-2024/un_wpp_2024.csv'), parsePopulation);
+const population = csvParse(read('world-bank-population/world_bank_population.csv'), parsePopulation);
 const hierarchy = csvParse(read('un-m49/un_m49_hierarchy.csv'));
 const model = buildPopulationModel(population, hierarchy);
 

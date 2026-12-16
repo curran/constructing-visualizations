@@ -10,7 +10,7 @@ test('population model modules are independent identical local copies',()=>{
   for(const file of ['population.ts','populationRow.ts','populationTypes.ts','populationByCode.ts','keptAncestors.ts','buildPopulationHierarchy.ts','regionColor.ts']){
     assert.equal(read('src/examples/treemap/'+file),read('src/examples/circle-packing/'+file));
   }
-  const population=csvParse(read('public/datasets/un-wpp-2024/un_wpp_2024.csv'),parsePopulation);
+  const population=csvParse(read('public/datasets/world-bank-population/world_bank_population.csv'),parsePopulation);
   const hierarchy=csvParse(read('public/datasets/un-m49/un_m49_hierarchy.csv'));
   const t=buildTreemapModel(population,hierarchy),p=buildPopulationModel(population,hierarchy);
   assert.equal(t.root.value,p.root.value);
