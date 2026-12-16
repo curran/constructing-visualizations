@@ -17,8 +17,8 @@ export function renderMarks(
 ) {
   const { data, xScale, yScale, xValue, yValue } = options;
   marks
-    .selectAll('path')
-    .data(data)
+    .selectAll<SVGPathElement, PenguinRow>('path')
+    .data(data, (d) => d.id)
     .join('path')
     .attr('d', (d) => speciesPath(d.species))
     .attr('fill', (d) => speciesColor(d.species))
