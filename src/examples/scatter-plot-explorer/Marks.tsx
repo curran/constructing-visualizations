@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import { renderMarks } from './renderMarks';
+import { renderMarkHighlight } from './renderMarkHighlight';
 import { useData } from './DataContext';
 import { useInteraction } from './InteractionContext';
 import type { PenguinRow } from './PenguinRow';
@@ -24,18 +25,13 @@ export function Marks({ data, scales }: Props) {
       colorScale,
       xValue: xColumn.accessor,
       yValue: yColumn.accessor,
-      hoveredSpecies,
-      hoveredIndex,
     });
-  }, [
-    data,
-    scales,
-    colorScale,
-    xColumn,
-    yColumn,
-    hoveredSpecies,
-    hoveredIndex,
-  ]);
+  }, [data, scales, colorScale, xColumn, yColumn]);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    renderMarkHighlight(select(ref.current), { hoveredSpecies, hoveredIndex });
+  }, [data, colorScale, hoveredSpecies, hoveredIndex]);
 
   return <g ref={ref} className="marks" />;
 }
