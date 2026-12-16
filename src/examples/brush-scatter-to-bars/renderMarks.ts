@@ -3,7 +3,6 @@ import type { ScaleOrdinal } from 'd3-scale';
 import 'd3-transition';
 import type { PenguinRow } from './PenguinRow';
 import type { ScatterScales } from './useScatterScales';
-import { markOpacity } from './focus';
 import {
   colorValue,
   markRadius,
@@ -16,8 +15,6 @@ export interface RenderMarksOptions extends ScatterScales {
   colorScale: ScaleOrdinal<string, string>;
   xValue: (row: PenguinRow) => number;
   yValue: (row: PenguinRow) => number;
-  hoveredSpecies: string | null;
-  isSelected: (row: PenguinRow) => boolean;
 }
 
 export function renderMarks(
@@ -25,19 +22,16 @@ export function renderMarks(
   options: RenderMarksOptions,
 ) {
   const { data, xScale, yScale, colorScale, xValue, yValue } = options;
-  const { hoveredSpecies, isSelected } = options;
   const delayPerItem = scatterStaggerMaxDelay / Math.max(data.length, 1);
-  const circles = marks
+  marks
     .selectAll<SVGCircleElement, PenguinRow>('circle')
-    .data(data)
+    .data(data, (d) => d.id)
     .join('circle')
     .attr('r', markRadius)
-    .attr('fill', (d) => colorScale(colorValue(d)));
-  circles
+    .attr('fill', (d) => colorScale(colorValue(d)))
     .transition('position')
     .delay((_d, i) => i * delayPerItem)
     .duration(scatterDuration)
     .attr('cx', (d) => xScale(xValue(d)))
     .attr('cy', (d) => yScale(yValue(d)));
-  circles.style('opacity', (d) => markOpacity(d, isSelected, hoveredSpecies));
 }
