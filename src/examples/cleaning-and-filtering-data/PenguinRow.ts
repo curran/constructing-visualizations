@@ -1,4 +1,5 @@
 export interface PenguinRow {
+  id: number;
   species: string;
   island: string;
   bill_length_mm: number;
