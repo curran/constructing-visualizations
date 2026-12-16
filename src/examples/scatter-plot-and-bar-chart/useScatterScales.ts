@@ -31,7 +31,10 @@ export function useScatterScales({
   return useMemo(() => {
     if (!data?.length || !dimensions) return null;
     const { width, height } = dimensions;
-    if (width <= margin.left + margin.right || height <= margin.top + margin.bottom)
+    if (
+      width <= margin.left + margin.right ||
+      height <= margin.top + margin.bottom
+    )
       return null;
 
     const xScale = scaleLinear()
