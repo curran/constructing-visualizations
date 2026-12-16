@@ -15,7 +15,7 @@ export function useDendrogramLayout(
   const model = useMemo(() => {
     if (!data) return null;
     try {
-      return { root: buildHierarchy(data), error: '' };
+      return { root: buildHierarchy(data), error: null };
     } catch (err) {
       return { root: null, error: String(err) };
     }

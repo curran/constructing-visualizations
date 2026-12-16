@@ -5,7 +5,7 @@ import { validateActivity } from './validateActivity';
 
 export function useActivityDataset() {
   const [data, setData] = useState<Activity[] | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const init = { signal: controller.signal };

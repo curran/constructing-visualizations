@@ -7,7 +7,7 @@ const url =
 
 export function useDetail() {
   const [detail, setDetail] = useState<MultiPolygon | null>(null);
-  const [failure, setFailure] = useState('');
+  const [failure, setFailure] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();

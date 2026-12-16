@@ -11,7 +11,7 @@ export function useTreeLayout(
   const model = useMemo(() => {
     if (!data) return null;
     try {
-      return { root: buildHierarchy(data), error: '' };
+      return { root: buildHierarchy(data), error: null };
     } catch (err) {
       return { root: null, error: String(err) };
     }
@@ -22,5 +22,5 @@ export function useTreeLayout(
     if (width < 150 || height < 150) return null;
     return createTreeLayout(model.root, layout, width, height);
   }, [model, layout, dimensions]);
-  return { root, error: model?.error ?? '' };
+  return { root, error: model?.error ?? null };
 }

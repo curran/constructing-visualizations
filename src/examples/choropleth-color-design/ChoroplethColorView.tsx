@@ -14,7 +14,7 @@ interface Props {
   scheme: Scheme | null;
   schemeId: SchemeId;
   setSchemeId: (id: SchemeId) => void;
-  error: string;
+  error: string | null;
   ready: boolean;
   empty: boolean;
 }

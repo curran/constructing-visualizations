@@ -8,7 +8,7 @@ const url =
 
 export function useCountyGeometry() {
   const [data, setData] = useState<Counties | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     json<Counties>(url, { signal: controller.signal })

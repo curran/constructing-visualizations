@@ -4,7 +4,7 @@ import { parseRow, type Row } from './dendrogram';
 
 export function useHierarchyDataset() {
   const [data, setData] = useState<Row[] | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const init = { signal: controller.signal };

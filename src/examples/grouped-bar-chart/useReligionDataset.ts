@@ -6,7 +6,7 @@ export type { ReligionRow } from './parseReligionRow.ts';
 
 export function useReligionDataset() {
   const [data, setData] = useState<ReligionRow[] | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     csv(
