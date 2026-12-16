@@ -5,7 +5,7 @@ import { csvParse } from 'd3-dsv';
 import { pack } from 'd3-hierarchy';
 import { buildPopulationModel, parsePopulation } from '../../src/examples/circle-packing/populationModel.ts';
 const read = path => readFileSync(new URL('../../public/datasets/' + path, import.meta.url), 'utf8');
-const population = csvParse(read('un-wpp-2024/un_wpp_2024.csv'), parsePopulation);
+const population = csvParse(read('world-bank-population/world_bank_population.csv'), parsePopulation);
 const hierarchy = csvParse(read('un-m49/un_m49_hierarchy.csv'));
 test('reviewed population totals and missing coverage', () => {
   const model = buildPopulationModel(population, hierarchy);

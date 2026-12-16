@@ -24,7 +24,7 @@ export function useTreemapRoot(data: Data | null, size: Dimensions | null) {
     try {
       return {
         value: buildTreemapModel(data.population, data.hierarchy),
-        error: '',
+        error: null,
       };
     } catch (err) {
       return { value: null, error: String(err) };

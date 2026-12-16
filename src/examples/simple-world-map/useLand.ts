@@ -19,7 +19,7 @@ const url =
 
 export function useLand() {
   const [land, setLand] = useState<MultiPolygon | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();

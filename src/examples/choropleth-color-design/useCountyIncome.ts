@@ -8,7 +8,7 @@ const url =
 
 export function useCountyIncome() {
   const [data, setData] = useState<CountyRow[] | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     csv(url, { signal: controller.signal }, parseCountyRow)

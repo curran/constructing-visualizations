@@ -14,7 +14,7 @@ interface Dataset {
 
 export function useStarWarsDataset() {
   const [data, setData] = useState<Dataset | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const init = { signal: controller.signal };

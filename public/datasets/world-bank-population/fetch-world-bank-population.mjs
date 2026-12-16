@@ -1,7 +1,7 @@
 import { writeFileSync, statSync } from "fs";
 import { stringify } from "csv-stringify/sync";
 
-const OUTPUT_CSV = new URL("un_wpp_2024.csv", import.meta.url).pathname;
+const OUTPUT_CSV = new URL("world_bank_population.csv", import.meta.url).pathname;
 
 // World Bank indicators mapped to our schema columns
 const INDICATORS = {
@@ -23,7 +23,7 @@ const OUR_COLUMNS = [
 ];
 
 // Country metadata: ISO3 → { name, region, subregion }
-// Sourced from UN M49 classification
+// Sourced from the ISO-3166 regional codes table (not UN M49)
 const COUNTRY_REGIONS = {};
 
 async function fetchCountryRegions() {
@@ -94,7 +94,7 @@ async function fetchIndicator(indicatorId, columnName) {
 }
 
 async function main() {
-  console.log("=== UN WPP 2024 Dataset (via World Bank API) ===\n");
+  console.log("=== World Bank population indicators (WDI) ===\n");
 
   // 1. Fetch country region metadata
   await fetchCountryRegions();
@@ -106,12 +106,7 @@ async function main() {
     indicatorData[colName] = await fetchIndicator(wbId, colName);
   }
 
-  // 3. Also get median age from WDI if available
-  // SP.POP.DPND (age dependency ratio) is different, use SP.POP.00TO04.MA.ZS etc.
-  // Actually median age isn't directly available from WB. Let's try to get it.
-  console.log("  Fetching SP.POP.65UP.MA.ZS (for reference, not median age)...");
-  // Median age isn't in World Bank indicators directly.
-  // We'll leave it empty and note it.
+  // 3. Median age is not a World Bank indicator; the column stays empty.
 
   // 4. Collect all years and countries
   const allKeys = new Set();

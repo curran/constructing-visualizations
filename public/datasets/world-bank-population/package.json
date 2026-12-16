@@ -1,7 +1,7 @@
 {
-  "name": "un-wpp-2024",
+  "name": "world-bank-population",
   "version": "1.0.0",
-  "description": "UN World Population Prospects 2024 dataset",
+  "description": "World Bank WDI population and demographic indicators",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

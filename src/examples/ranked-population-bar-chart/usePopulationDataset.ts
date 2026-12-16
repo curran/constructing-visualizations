@@ -8,13 +8,14 @@ export function usePopulationDataset() {
     population: Population[];
     hierarchy: Record<string, string>[];
   } | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const init = { signal: controller.signal };
     Promise.all([
       csv(
-        import.meta.env.BASE_URL + 'datasets/un-wpp-2024/un_wpp_2024.csv',
+        import.meta.env.BASE_URL +
+          'datasets/world-bank-population/world_bank_population.csv',
         init,
         parsePopulation,
       ),

@@ -4,7 +4,7 @@ import { parseModelRow, type ModelRow } from './openRouterModels';
 
 export function useOpenRouterModels() {
   const [data, setData] = useState<ModelRow[] | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     csv(

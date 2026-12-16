@@ -29,7 +29,7 @@ Total: **25 datasets**, **34 CSV files** (~66 MB combined).
 | `bls-qcew` | `bls_qcew_county_manufacturing.csv` | 1.1M | 15,562 | Derived (`31-33` code, all years) |
 | `atus` | `atus_streamgraph.csv` + `atus_streamgraph_15min_by_sex_age.csv` | 1.4M + 1.0M | 24,536 + 15,721 | BLS ATUS 2024 microdata |
 | `nyc-tlc` | `nyc_tlc_trips.csv` | 1.6M | 24,119 | NYC S3 + DuckDB |
-| `un-wpp-2024` | `un_wpp_2024.csv` | 1.9M | 16,966 | World Bank API |
+| `world-bank-population` | `world_bank_population.csv` | 1.9M | 16,966 | World Bank API (WDI) |
 | `nasa-exoplanets` | `nasa_exoplanets.csv` | 2.5M | 27,522 | NASA TAP API |
 | `noaa-storm-events` | `noaa_storm_events_2024.csv` | 4.0M | 69,802 | NOAA NCEI |
 | `bls-qcew` | `bls_qcew_county_2024.csv` | 5.4M | 65,355 | Derived (all codes, 2024 only) |
@@ -44,7 +44,10 @@ Total: **25 datasets**, **34 CSV files** (~66 MB combined).
 - All datasets were downloaded from public APIs or portals — no authentication required
   for most sources. Exceptions noted in each dataset's README.
 - **ga4-ecommerce** uses realistic synthetic data (BigQuery access unavailable).
-- **un-wpp-2024** uses the UN World Population Prospects 2024 estimates.
+- **world-bank-population** holds World Bank World Development Indicators
+  (population, births, deaths, fertility, life expectancy, urbanization) for
+  countries, areas and aggregates, 1960–2024. It was previously named
+  `un-wpp-2024`, but the data never came from UN World Population Prospects.
 - **un-population-by-language** holds UNdata table 27 census observations (92
   countries/areas, 1995–2024) with source footnote text preserved per row.
 - **atus** aggregates the official BLS 2024 ATUS microdata into weighted,

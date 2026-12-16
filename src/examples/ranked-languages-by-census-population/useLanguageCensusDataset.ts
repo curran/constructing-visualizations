@@ -7,7 +7,7 @@ import {
 
 export function useLanguageCensusDataset() {
   const [data, setData] = useState<LanguageCensusRow[] | null>(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     csv(
