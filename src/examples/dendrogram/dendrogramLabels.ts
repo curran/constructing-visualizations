@@ -17,7 +17,7 @@ export function renderLabels(group: Group, root: Point, leafSpacing: number) {
     .attr('x', (node) => node.y - 5)
     .attr('y', (node) => node.x - 5)
     .attr('text-anchor', 'end')
-    .attr('font-size', 11)
+    .attr('font-size', 12)
     .attr('fill', '#333')
     .text((node) => node.data.name);
   const leafLabels = leafSpacing >= minLabelSpacing ? root.leaves() : [];
@@ -29,6 +29,6 @@ export function renderLabels(group: Group, root: Point, leafSpacing: number) {
     .attr('x', (node) => node.y + 6)
     .attr('y', (node) => node.x)
     .attr('dy', '0.32em')
-    .attr('font-size', Math.min(11, leafSpacing - 1))
+    .attr('font-size', 12)
     .text((node) => node.data.name);
 }
