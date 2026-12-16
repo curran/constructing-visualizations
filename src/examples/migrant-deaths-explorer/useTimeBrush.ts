@@ -14,6 +14,11 @@ export function useTimeBrush(
 ) {
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
   const dragging = useRef(false);
+  // Keep the latest callback without rebuilding the brush when it changes.
+  const onChangeRef = useRef(onChange);
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
   useEffect(() => {
     if (!layer.current || !scales) return;
     const { x, width, height } = scales;
@@ -27,7 +32,7 @@ export function useTimeBrush(
         if (!event.sourceEvent) return;
         dragging.current = event.type !== 'end';
         const pixels = event.selection as [number, number] | null;
-        onChange(dateBrushRange(x, pixels));
+        onChangeRef.current(dateBrushRange(x, pixels));
       });
     behavior.current = brush;
     group.call(brush);
@@ -36,7 +41,7 @@ export function useTimeBrush(
       behavior.current = null;
       group.on('.brush', null);
     };
-  }, [layer, scales, onChange]);
+  }, [layer, scales]);
   useEffect(() => {
     if (!layer.current || !scales || !behavior.current || dragging.current) {
       return;
