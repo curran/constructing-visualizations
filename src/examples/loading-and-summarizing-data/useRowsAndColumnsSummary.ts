@@ -6,7 +6,6 @@ export interface Summary {
   columns: number;
 }
 
-// The parser adds `id` for keyed joins; it is not a CSV column.
 const isDataColumn = (key: string) => key !== 'id';
 
 export function useRowsAndColumnsSummary(
