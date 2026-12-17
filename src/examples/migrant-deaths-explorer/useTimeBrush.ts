@@ -15,7 +15,7 @@ export function useTimeBrush(
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
   const dragging = useRef(false);
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
+  useEffect(() => void (onChangeRef.current = onChange));
   useEffect(() => {
     if (!layer.current || !scales) return;
     const { x, width, height } = scales;
