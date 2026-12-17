@@ -26,7 +26,7 @@ export function renderMarks(
 
   const circles = marks
     .selectAll<SVGCircleElement, PenguinRow>('circle')
-    .data(data)
+    .data(data, (d) => d.id)
     .join('circle')
     .attr('r', markRadius)
     .attr('fill', (d) => colorScale(colorValue(d)));

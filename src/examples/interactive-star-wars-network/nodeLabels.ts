@@ -16,7 +16,7 @@ export function renderNodeLabels(
     .selectAll<SVGTextElement, NetworkNode>('text')
     .data(largest, (node) => node.id)
     .join('text')
-    .attr('font-size', 11)
+    .attr('font-size', 12)
     .attr('font-family', 'sans-serif')
     .attr('dy', '0.32em')
     .attr('paint-order', 'stroke')

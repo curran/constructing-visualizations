@@ -21,8 +21,8 @@ export function renderMarks(
   const delayPerItem = circleStaggerMaxDelay / Math.max(data.length, 1);
 
   marks
-    .selectAll('circle')
-    .data(data)
+    .selectAll<SVGCircleElement, PenguinRow>('circle')
+    .data(data, (d) => d.id)
     .join('circle')
     .transition()
     .delay((_d, i) => i * delayPerItem)

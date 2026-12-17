@@ -12,12 +12,16 @@ export function useValueBrush(
 ) {
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
   const dragging = useRef(false);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
 
   useEffect(() => {
     if (!layer.current) return;
     const { x, width, height } = scales;
     const group = select(layer.current);
-    const update = throttle(onChange);
+    const update = throttle((i: Interval | null) =>
+      onChangeRef.current(i),
+    );
     const brush = brushX<unknown>()
       .extent([
         [margin.left, margin.top],
@@ -40,7 +44,7 @@ export function useValueBrush(
       behavior.current = null;
       group.on('.brush', null);
     };
-  }, [layer, scales, onChange]);
+  }, [layer, scales]);
 
   return { behavior, dragging };
 }

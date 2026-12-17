@@ -1,13 +1,9 @@
 import type { Selection } from 'd3-selection';
-import 'd3-transition';
 import { growBars, type BarGeometry } from './growBars';
-import { highlightOpacity } from './highlight';
 import { barColorValue, barXValue, type SpeciesDatum } from './speciesDatum';
-import { transitionDuration } from './config';
 
 export interface RenderBarsOptions extends BarGeometry {
   data: SpeciesDatum[];
-  hoveredSpecies: string | null;
   onHoverSpecies: (species: string | null) => void;
 }
 
@@ -15,8 +11,7 @@ export function renderBars(
   bars: Selection<SVGGElement, unknown, null, undefined>,
   options: RenderBarsOptions,
 ) {
-  const { data, xScale, yScale, colorScale } = options;
-  const { hoveredSpecies, onHoverSpecies } = options;
+  const { data, xScale, yScale, colorScale, onHoverSpecies } = options;
   const rects = bars
     .selectAll<SVGRectElement, SpeciesDatum>('rect')
     .data(data, barXValue)
@@ -41,10 +36,4 @@ export function renderBars(
     });
 
   growBars(rects, options);
-  rects
-    .transition('appearance')
-    .duration(transitionDuration)
-    .style('opacity', (d) =>
-      highlightOpacity(barColorValue(d), hoveredSpecies),
-    );
 }

@@ -14,20 +14,19 @@ export function useTimeBrush(
 ) {
   const behavior = useRef<BrushBehavior<unknown> | null>(null);
   const dragging = useRef(false);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
   useEffect(() => {
     if (!layer.current || !scales) return;
     const { x, width, height } = scales;
     const group = select(layer.current);
     const brush = brushX<unknown>()
-      .extent([
-        [left, top],
-        [width - right, height - bottom],
-      ])
+      .extent([[left, top], [width - right, height - bottom]])
       .on('start brush end', (event: D3BrushEvent<unknown>) => {
         if (!event.sourceEvent) return;
         dragging.current = event.type !== 'end';
         const pixels = event.selection as [number, number] | null;
-        onChange(dateBrushRange(x, pixels));
+        onChangeRef.current(dateBrushRange(x, pixels));
       });
     behavior.current = brush;
     group.call(brush);
@@ -36,7 +35,7 @@ export function useTimeBrush(
       behavior.current = null;
       group.on('.brush', null);
     };
-  }, [layer, scales, onChange]);
+  }, [layer, scales]);
   useEffect(() => {
     if (!layer.current || !scales || !behavior.current || dragging.current) {
       return;

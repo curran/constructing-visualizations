@@ -3,8 +3,10 @@ import { parseMeasurement } from './parseMeasurement';
 
 export function parsePenguinRow(
   rawRow: Record<string, string | undefined>,
+  index: number,
 ): PenguinRow {
   return {
+    id: index,
     species: rawRow.species ?? '',
     island: rawRow.island ?? '',
     bill_length_mm: parseMeasurement(rawRow.bill_length_mm),

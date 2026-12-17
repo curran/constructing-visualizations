@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { csv } from 'd3-fetch';
 
-type RowParser<Row> = (raw: Record<string, string | undefined>) => Row;
+type RowParser<Row> = (
+  raw: Record<string, string | undefined>,
+  index: number,
+) => Row;
 
 export function useDataset<Row extends object>(
   url: string,

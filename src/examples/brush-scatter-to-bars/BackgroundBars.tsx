@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import { renderBars } from './renderBars';
+import { renderBarHighlight } from './renderBarHighlight';
 import type { BarGeometry } from './growBars';
 import type { SpeciesDatum } from './speciesDatum';
 import { fadedOpacity } from './config';
@@ -13,13 +14,9 @@ export function BackgroundBars({ data, xScale, yScale, colorScale }: Props) {
   const ref = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!ref.current) return;
-    renderBars(select(ref.current), {
-      data,
-      xScale,
-      yScale,
-      colorScale,
-      baseOpacity: fadedOpacity,
-    });
+    const group = select(ref.current);
+    renderBars(group, { data, xScale, yScale, colorScale });
+    renderBarHighlight(group, null, fadedOpacity);
   }, [data, xScale, yScale, colorScale]);
 
   return <g ref={ref} className="bars-background" pointerEvents="none" />;

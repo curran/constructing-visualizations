@@ -4,7 +4,7 @@ import { ancestry, labelWidth, type Row } from './dendrogram';
 import { renderLabels } from './dendrogramLabels';
 
 export const margin = { top: 16, right: labelWidth, bottom: 16, left: 16 };
-const linkColor = '#aab4bd';
+const linkColor = '#7f8b96';
 const nodeColor = '#000';
 const leafColor = '#000';
 

@@ -18,8 +18,8 @@ export function buildHierarchy(rows: Row[]): HierarchyNode<Row> {
     .sort((a, b) => a.data.name.localeCompare(b.data.name));
 }
 
-export const leafSpacing = 12;
-export const minLabelSpacing = 8;
+export const leafSpacing = 14;
+export const minLabelSpacing = 13;
 export const labelWidth = 220;
 
 export function layoutDendrogram(

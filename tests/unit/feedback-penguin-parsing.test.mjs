@@ -13,10 +13,11 @@ for (const dir of dirs) test(dir + ' typed immutable row conversion', () => {
   const js = ts.transpileModule(measurement + '\n' + parser, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const context = { exports: {} }; vm.runInNewContext(js, context);
   const raw = Object.freeze({ species: 'Adelie', island: 'Torgersen', bill_length_mm: '39.1', bill_depth_mm: 'NA', flipper_length_mm: '', body_mass_g: '  ', sex: 'female', year: '2007' });
-  const row = context.exports.parsePenguinRow(raw);
+  const row = context.exports.parsePenguinRow(raw, 4);
   assert.notEqual(row, raw); assert.equal(row.bill_length_mm, 39.1);
+  assert.equal(row.id, 4, 'the row index becomes a stable id');
   for (const key of ['bill_depth_mm','flipper_length_mm','body_mass_g']) assert.ok(Number.isNaN(row[key]), key);
   for (const key of ['species','island','sex','year']) assert.equal(row[key], raw[key]);
-  assert.ok(Number.isNaN(context.exports.parsePenguinRow({}).bill_length_mm));
-  assert.equal(context.exports.parsePenguinRow({}).species, '');
+  assert.ok(Number.isNaN(context.exports.parsePenguinRow({}, 0).bill_length_mm));
+  assert.equal(context.exports.parsePenguinRow({}, 0).species, '');
 });
