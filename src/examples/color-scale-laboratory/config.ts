@@ -11,7 +11,7 @@ export const classCounts = [3, 4, 5, 6, 7];
 export const defaultChoice: ScaleChoice = {
   kind: 'quantile',
   classCount: 4,
-  palette: 'inferno',
+  palette: 'blues',
 };
 export const rampSteps = 60;
 export const binCount = 40;
