@@ -2,7 +2,7 @@
   <title id="title">Elapsed time and position</title>
   <desc id="description">At 80 units per day, January 2 falls one quarter of the way from January 1 to January 5.</desc>
   <g fill="#111111">
-    <path d="M40 70H360M40 64v12M120 64v12M360 64v12" fill="none" stroke="#111111" stroke-width="1"/>
+    <path d="M40 70H360" fill="none" stroke="#111111" stroke-width="1"/>
     <circle cx="40" cy="70" r="5" fill="#111111"/>
     <circle cx="120" cy="70" r="5" fill="#111111"/>
     <circle cx="360" cy="70" r="5" fill="#111111"/>
