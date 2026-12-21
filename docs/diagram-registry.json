@@ -35,6 +35,13 @@
     "filename": "ai-and-human-agency.svg"
   },
   {
+    "id": "lewitt-and-ai-directed-book",
+    "title": "Sol LeWitt and an AI-directed book",
+    "chapter": 1,
+    "description": "LeWitt gave instructions to people who interpreted them on a wall. For Constructing Visualizations, the author directs AI agents and revises the instructions after reviewing each draft.",
+    "filename": "lewitt-and-ai-directed-book.svg"
+  },
+  {
     "id": "records-and-attributes",
     "title": "Items and attributes",
     "chapter": 2,
