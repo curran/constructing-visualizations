@@ -1,4 +1,4 @@
-import { geoEqualEarth } from 'd3-geo';
+import { geoNaturalEarth1 } from 'd3-geo';
 import type { Dimensions } from './useDimensions';
 
 export const sites = [
@@ -7,7 +7,7 @@ export const sites = [
 
 export function makeProjection({ width, height }: Dimensions) {
   const padding = 8;
-  return geoEqualEarth().fitExtent(
+  return geoNaturalEarth1().fitExtent(
     [
       [padding, padding],
       [width - padding, height - padding],

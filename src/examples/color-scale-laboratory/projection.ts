@@ -1,4 +1,5 @@
-import { geoAlbersUsa, geoPath } from 'd3-geo';
+import { geoAlbersUsaTerritories } from 'd3-composite-projections';
+import { geoPath } from 'd3-geo';
 import type { Counties } from './geo';
 
 const padding = 8;
@@ -14,7 +15,7 @@ export function makePath(
   )
     return null;
   return geoPath(
-    geoAlbersUsa().fitExtent(
+    geoAlbersUsaTerritories().fitExtent(
       [
         [padding, padding],
         [width - padding, height - padding],

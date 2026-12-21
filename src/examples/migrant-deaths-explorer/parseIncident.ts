@@ -1,19 +1,15 @@
+import { utcFormat, utcParse } from 'd3-time-format';
 import type { Incident } from './types';
 
-const months = (
-  'January February March April May June July August ' +
-  'September October November December'
-).split(' ');
+const parseDay = utcParse('%B %d, %Y');
+const formatDay = utcFormat('%B %-d, %Y');
 
 function reportedDate(value: string): number | null {
   const match = /^(\w+) (\d{1,2}), (\d{4})$/.exec(value.trim());
   if (!match) return null;
-  const month = months.indexOf(match[1]);
-  const day = Number(match[2]);
-  const date = new Date(Date.UTC(Number(match[3]), month, day));
-  return month >= 0 && date.getUTCDate() === day && date.getUTCMonth() === month
-    ? +date
-    : null;
+  const day = `${match[1]} ${Number(match[2])}, ${match[3]}`;
+  const date = parseDay(day);
+  return date && formatDay(date) === day ? +date : null;
 }
 
 function coordinates(value: string): Incident['coordinates'] {
