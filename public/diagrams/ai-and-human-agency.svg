@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="230" viewBox="0 0 400 230" role="img" aria-labelledby="title description">
+  <title id="title">AI and the future of human agency</title>
+  <desc id="description">Checking an AI response can lead us to revise the original question. Accepting a plausible answer without checking it can leave us unable to explain it.</desc>
+  <path d="M200 5V225" stroke="#CCCCCC" stroke-width="0.6"/>
+  <text x="96" y="13" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Cognitive augmentation</text>
+  <rect x="16" y="25" width="160" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="96" y="40" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Human intention</text>
+  <text x="96" y="53" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Frame the question</text>
+  <path d="M96 62v17m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="16" y="80" width="160" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="96" y="95" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">AI assistance</text>
+  <text x="96" y="108" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Explore possible answers</text>
+  <path d="M96 117v17m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="16" y="135" width="160" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="96" y="150" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Human judgment</text>
+  <text x="96" y="163" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Check the evidence and revise</text>
+  <path d="M96 172v17m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="96" y="204" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Understanding deepens</text>
+  <text x="96" y="222" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">You can explain your reasoning.</text>
+  <text x="300" y="13" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Cognitive surrender</text>
+  <rect x="220" y="25" width="160" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="300" y="40" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Prompt</text>
+  <text x="300" y="53" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Request an answer</text>
+  <path d="M300 62v17m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="220" y="80" width="160" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="300" y="95" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">AI-generated output</text>
+  <text x="300" y="108" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Receive a plausible answer</text>
+  <path d="M300 117v17m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="220" y="135" width="160" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="300" y="150" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Uncritical acceptance</text>
+  <text x="300" y="163" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Adopt it without checking</text>
+  <path d="M300 172v17m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="300" y="204" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Understanding is bypassed</text>
+  <text x="300" y="222" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">You may struggle to explain why.</text>
+  <path d="M176 153H190V43H177m4 -3 -4 3 4 3" fill="none" stroke="#111111" stroke-width="1"/>
+</svg>
