@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
+import * as timeFormat from 'd3-time-format';
 
 const root = new URL('../../src/examples/migrant-deaths-explorer/', import.meta.url);
 
@@ -12,7 +13,11 @@ function load(name) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   });
   const exports = {};
-  vm.runInNewContext(outputText, { exports });
+  const require = (name) => {
+    assert.equal(name, 'd3-time-format');
+    return timeFormat;
+  };
+  vm.runInNewContext(outputText, { exports, require });
   return exports;
 }
 
