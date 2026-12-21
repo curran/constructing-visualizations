@@ -1,4 +1,4 @@
-import { geoMercator } from 'd3-geo';
+import { geoCentroid, geoOrthographic } from 'd3-geo';
 import type { Dimensions } from './useDimensions';
 
 export const sites = [
@@ -9,14 +9,19 @@ export const sites = [
 ];
 
 export function makeProjection({ width, height }: Dimensions) {
-  const coordinates = sites.map((site) => site.point);
-  return geoMercator()
+  const studyArea = {
+    type: 'MultiPoint' as const,
+    coordinates: sites.map((site) => site.point),
+  };
+  const [longitude, latitude] = geoCentroid(studyArea);
+  return geoOrthographic()
+    .rotate([-longitude, -latitude])
     .fitExtent(
       [
         [width * 0.22, height * 0.19],
         [width * 0.78, height * 0.81],
       ],
-      { type: 'MultiPoint', coordinates },
+      studyArea,
     )
     .clipExtent([
       [0, 0],
