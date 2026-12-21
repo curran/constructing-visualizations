@@ -5,12 +5,14 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import * as d3Geo from 'd3-geo';
 import * as d3TimeFormat from 'd3-time-format';
-import * as composite from 'd3-composite-projections';
+// Node does not resolve this package's extensionless ESM index as Vite does.
+// Use the very same implementation that the index re-exports for bundlers.
+import geoAlbersUsaTerritories from 'd3-composite-projections/src/albersUsaTerritories.js';
 
 const deps = {
   'd3-geo': d3Geo,
   'd3-time-format': d3TimeFormat,
-  'd3-composite-projections': composite,
+  'd3-composite-projections': { geoAlbersUsaTerritories },
 };
 
 function load(example, file) {
