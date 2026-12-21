@@ -28,6 +28,13 @@
     "filename": "ownership.svg"
   },
   {
+    "id": "ai-and-human-agency",
+    "title": "AI and the future of human agency",
+    "chapter": 1,
+    "description": "Checking an AI response can lead us to revise the original question. Accepting a plausible answer without checking it can leave us unable to explain it.",
+    "filename": "ai-and-human-agency.svg"
+  },
+  {
     "id": "records-and-attributes",
     "title": "Items and attributes",
     "chapter": 2,
