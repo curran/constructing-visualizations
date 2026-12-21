@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 test('diagram registry matches the standalone SVG assets', () => {
   const diagrams = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
-  assert.equal(diagrams.length, 41);
+  assert.equal(diagrams.length, 42);
   assert.deepEqual([...new Set(diagrams.map(d => d.chapter))],
     Array.from({ length: 12 }, (_, i) => i + 1));
   assert.ok(diagrams.some(d => d.id === 'animation-frame-throttling' && d.chapter === 12));

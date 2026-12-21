@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="234" viewBox="0 0 400 234" role="img" aria-labelledby="title description">
+  <title id="title">Sol LeWitt and an AI-directed book</title>
+  <desc id="description">LeWitt gave instructions to people who interpreted them on a wall. For Constructing Visualizations, the author directs AI agents and revises the instructions after reviewing each draft.</desc>
+  <path d="M196 5V229" stroke="#CCCCCC" stroke-width="0.6"/>
+  <text x="98" y="13" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Sol LeWitt</text>
+  <rect x="14" y="24" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="98" y="39" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Artistic concept</text>
+  <text x="98" y="52" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">LeWitt plans a drawing</text>
+  <path d="M98 61v18m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="14" y="80" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="98" y="95" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Instructions</text>
+  <text x="98" y="108" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">He sets out the rules</text>
+  <path d="M98 117v18m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="14" y="136" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="98" y="151" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Human collaborators</text>
+  <text x="98" y="164" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">They interpret the plan</text>
+  <path d="M98 173v18m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="14" y="192" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="98" y="207" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Wall drawing</text>
+  <text x="98" y="220" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">The team draws on site</text>
+  <text x="288" y="13" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Constructing Visualizations</text>
+  <rect x="204" y="24" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="288" y="39" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Teaching goal</text>
+  <text x="288" y="52" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">I decide what to teach</text>
+  <path d="M288 61v18m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="204" y="80" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="288" y="95" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Instructions</text>
+  <text x="288" y="108" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">I specify an example</text>
+  <path d="M288 117v18m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="204" y="136" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="288" y="151" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">AI agents</text>
+  <text x="288" y="164" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">Draft prose, code and figures</text>
+  <path d="M288 173v18m-3 -4 3 4 3 -4" fill="none" stroke="#111111" stroke-width="1"/>
+  <rect x="204" y="192" width="168" height="37" rx="2" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="0.75"/>
+  <text x="288" y="207" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">Manuscript</text>
+  <text x="288" y="220" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">I review and revise</text>
+  <path d="M372 210H389V98H373m4 -3 -4 3 4 3" fill="none" stroke="#111111" stroke-width="1"/>
+</svg>
