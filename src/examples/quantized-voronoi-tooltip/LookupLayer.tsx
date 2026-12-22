@@ -32,6 +32,7 @@ export function LookupLayer({
           r={5}
           fill={sample.color}
           stroke="white"
+          strokeWidth={2.5}
         />
       )}
       <rect

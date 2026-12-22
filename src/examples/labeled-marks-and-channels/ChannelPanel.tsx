@@ -11,6 +11,8 @@ export function ChannelPanel({ channel }: { channel: Channel }) {
         role="img"
         aria-label={channel}
       >
+        {channel === 'X position' && <path d="M16,62H352" stroke="#333" />}
+        {channel === 'Y position' && <path d="M176,12V156" stroke="#333" />}
         <g>
           {channelMarks(channel).map((mark, i) => <path key={i} {...mark} />)}
         </g>

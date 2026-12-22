@@ -9,6 +9,7 @@ export function CellSizeMenu({
     <label className="text-center">
       Grid cell size
       <select
+        className="ml-2 rounded border border-gray-500 px-1"
         value={cellSize}
         onChange={(event) => onChange(Number(event.target.value))}
       >

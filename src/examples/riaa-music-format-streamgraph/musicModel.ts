@@ -1,7 +1,7 @@
 import { stack, stackOffsetWiggle, stackOrderInsideOut } from 'd3-shape';
 import type { Revenue } from './parseRevenue';
 
-const groupColors = new Map([
+export const groupColors = new Map([
   ['Disc', '#25a9e0'],
   ['Tape', '#ff9f1c'],
   ['Vinyl', '#f15b83'],
