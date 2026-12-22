@@ -32,6 +32,7 @@ async function sourceFiles(directory, prefix = '') {
         // Keep exact educational source separately; browser entry uses transpiled ESM.
         await put('source/' + relative, code);
         originalSourcePaths.add(relative);
+        if (entry.name.endsWith('.d.ts')) continue;
         const result = ts.transpileModule(code.replaceAll('import.meta.env.BASE_URL', "'./'"), {
           fileName: relative,
           reportDiagnostics: true,
