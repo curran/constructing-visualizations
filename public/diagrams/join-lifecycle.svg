@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="127" viewBox="0 0 400 127" role="img" aria-labelledby="title description">
   <title id="title">Keyed join</title>
-  <desc id="description">A keyed join matches old nodes to new rows by key rather than position. A exits, B is reused, and C requires a new node.</desc>
+  <desc id="description">A keyed join matches old nodes to new rows by key rather than position. A exits, B is reused and moves up a row, and C requires a new node.</desc>
   <g font-size="10" fill="#111111" text-anchor="middle">
     <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="55" y="14">Old nodes</text>
     <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="200" y="14">Join operation</text>
@@ -8,24 +8,23 @@
     <g fill="#F8F8F8" stroke="#111111" stroke-width="1">
       <rect x="43" y="29" width="24" height="23" rx="2"/>
       <rect x="43" y="64" width="24" height="23" rx="2"/>
+      <rect x="333" y="29" width="24" height="23" rx="2"/>
       <rect x="333" y="64" width="24" height="23" rx="2"/>
-      <rect x="333" y="99" width="24" height="23" rx="2"/>
     </g>
     <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="55" y="44">A</text>
     <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="55" y="79">B</text>
-    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="345" y="79">B</text>
-    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="345" y="114">C</text>
-    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="200" y="34">Exit (remove)</text>
-    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="200" y="69">Update (reuse)</text>
-    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="200" y="104">Enter (create)</text>
+    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="345" y="44">B</text>
+    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="345" y="79">C</text>
+    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="160" y="44">Exit (remove)</text>
+    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="200" y="76">Update (reuse)</text>
+    <text data-role="label" font-family="Epigrafica, sans-serif" font-size="10" x="200" y="108">Enter (create)</text>
     <g fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M67 40.5H328" stroke="#555555" stroke-width="0.75" stroke-dasharray="3 2.5"/>
-      <path d="M322 36.5L328 40.5L322 44.5"/>
-      <path d="M340 35.5L350 45.5M350 35.5L340 45.5"/>
-      <path d="M67 75.5H331M325 71.5L331 75.5L325 79.5"/>
+      <path d="M67 40.5H108" stroke="#555555" stroke-width="0.75" stroke-dasharray="3 2.5"/>
+      <path d="M111 35.5L121 45.5M121 35.5L111 45.5"/>
+      <path d="M67 75.5L331 40.5M324.5 37.3L331 40.5L325.6 45.3"/>
       <path d="M49 110.5H61M55 104.5V116.5"/>
-      <path d="M72 110.5H331" stroke="#555555" stroke-width="0.75" stroke-dasharray="3 2.5"/>
-      <path d="M325 106.5L331 110.5L325 114.5"/>
+      <path d="M67 110.5L331 75.5" stroke="#555555" stroke-width="0.75" stroke-dasharray="3 2.5"/>
+      <path d="M324.5 72.3L331 75.5L325.6 80.3"/>
     </g>
   </g>
 </svg>

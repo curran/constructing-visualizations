@@ -6,7 +6,7 @@
     <path d="M155 29L90 82m1 -5 -1 5 5 -1M245 29L310 82m-5 -1 5 1 -1 -5" fill="none" stroke="#111111" stroke-width="1"/>
     <path d="M337 83V17H280m5 -3 -5 3 5 3" fill="none" stroke="#555555" stroke-width="0.6" stroke-dasharray="3 2.5"/>
     <text x="70" y="104" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Scatter plot</text>
-    <text x="200" y="104" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">Dashed = callback from Bars</text>
+    <text x="366" y="53" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle">callback</text>
     <text x="330" y="104" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle">Bars</text>
   </g>
 </svg>
