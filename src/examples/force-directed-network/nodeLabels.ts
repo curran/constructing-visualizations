@@ -1,7 +1,7 @@
 import type { Selection } from 'd3-selection';
 import type { NetworkNode } from './network';
 
-const labeledCount = 6;
+const labeledCount = 8;
 const labelGap = 4;
 
 export function renderNodeLabels(
