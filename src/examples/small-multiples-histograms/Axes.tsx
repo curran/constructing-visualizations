@@ -16,7 +16,7 @@ export function Axes({ scales, width, height }: Props) {
   useEffect(() => {
     if (!xAxisRef.current || !yAxisRef.current) return;
     const { xScale, yScale } = scales;
-    const xAxisTicks = width < 470 ? 4 : 7;
+    const xAxisTicks = width < 470 ? 5 : 7;
     select(xAxisRef.current)
       .call(axisBottom(xScale).ticks(xAxisTicks))
       .attr('font-size', 12);

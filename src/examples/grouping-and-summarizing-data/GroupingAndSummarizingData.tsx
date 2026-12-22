@@ -15,11 +15,14 @@ export function GroupingAndSummarizingData() {
 
   return (
     <div className="grid h-full place-items-center overflow-auto">
-      <table className="text-right text-lg border-separate border-spacing-3">
+      <table
+        className="border-separate border-spacing-3
+          text-right text-lg tabular-nums"
+      >
         <caption>Palmer Penguins</caption>
         <thead>
           <tr>
-            <th>Species</th>
+            <th className="text-left">Species</th>
             <th>Rows</th>
             <th>Both bill measurements</th>
           </tr>
@@ -27,7 +30,9 @@ export function GroupingAndSummarizingData() {
         <tbody>
           {groups.map(([species, counts]) => (
             <tr key={species}>
-              <th scope="row">{species}</th>
+              <th scope="row" className="text-left">
+                {species}
+              </th>
               <td>{counts.total}</td>
               <td>{counts.measured}</td>
             </tr>

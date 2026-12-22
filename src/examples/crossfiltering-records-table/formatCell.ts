@@ -13,12 +13,14 @@ export function columnLabel(key: Column) {
 
 export function headerClass(key: Column) {
   return attributes.some((a) => a.key === key)
-    ? 'p-1 text-right'
-    : 'p-1 text-left';
+    ? 'px-3 py-1 text-right'
+    : 'px-3 py-1 text-left';
 }
 
 export function cellClass(value: Value) {
-  return typeof value === 'number' ? 'p-1 text-right tabular-nums' : 'p-1';
+  return typeof value === 'number'
+    ? 'px-3 py-1 text-right tabular-nums'
+    : 'px-3 py-1';
 }
 
 export function formatCell(column: Column, value: Value) {

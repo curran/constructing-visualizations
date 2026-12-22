@@ -9,7 +9,7 @@ test('records table formatting preserves values and missing measurements', () =>
   assert.equal(formatCell('body_mass_g', Infinity), '—');
   assert.equal(formatCell('species', 'Adelie'), 'Adelie');
   assert.equal(formatCell('body_mass_g', 0), '0');
-  assert.equal(cellClass(42), 'p-1 text-right tabular-nums');
-  assert.equal(cellClass('Adelie'), 'p-1');
+  assert.equal(cellClass(42), 'px-3 py-1 text-right tabular-nums');
+  assert.equal(cellClass('Adelie'), 'px-3 py-1');
   assert.equal(columnLabel('species'), 'Species');
 });
