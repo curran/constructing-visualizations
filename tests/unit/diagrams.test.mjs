@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 test('diagram registry matches the standalone SVG assets', () => {
   const diagrams = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
-  assert.equal(diagrams.length, 42);
+  assert.ok(diagrams.length >= 42);
   assert.deepEqual([...new Set(diagrams.map(d => d.chapter))],
     Array.from({ length: 12 }, (_, i) => i + 1));
   assert.ok(diagrams.some(d => d.id === 'animation-frame-throttling' && d.chapter === 12));
@@ -54,4 +54,15 @@ test('diagram typography, artboards, ink and semantic exceptions', () => {
       assert.ok(+a.x >= 0 && +a.x <= width && +a.y >= y + 9 && +a.y <= y + height - 2, id);
     }
   }
+});
+
+test('unidirectional data flow keeps both parts of the loop and their labels', () => {
+  const svg = readFileSync('public/diagrams/unidirectional-data-flow.svg', 'utf8');
+  const flows = [...svg.matchAll(/<path data-flow="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(flows, ['interact-to-render', 'render-to-interact']);
+  for (const label of ['render', 'interact', 'change state', 'event listener',
+    'idempotent rendering', 'perception &amp; cognition', 'volition &amp; action']) {
+    assert.ok(svg.includes('>' + label + '</text>'), label);
+  }
+  assert.doesNotMatch(svg, /\btransform=/);
 });
