@@ -22,7 +22,7 @@ export function renderSwatches(
     .attr('transform', (_, i) => `translate(${i * step},0)`);
   groups
     .select('rect')
-    .attr('width', step + 0.2)
+    .attr('width', (_, i) => width - i * step)
     .attr('height', 20)
     .attr('fill', (d) => d.color);
   groups.select('title').text((d) => d.label);

@@ -17,7 +17,7 @@ export function PaletteRow({
       renderSwatches(select(ref.current), { colors, width: 560 });
   }, [colors]);
   return (
-    <section>
+    <section className="mt-2">
       <h2 className="font-mono text-sm">{name}</h2>
       <svg
         viewBox="0 0 560 20"

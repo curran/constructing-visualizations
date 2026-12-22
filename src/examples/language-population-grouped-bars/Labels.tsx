@@ -27,9 +27,7 @@ export function Labels({ title, width, height, measure }: Props) {
         textAnchor="middle"
         fontSize={axisLabelFontSize}
       >
-        {measure === 'count'
-          ? 'Population (persons)'
-          : 'Share of the group’s census total'}
+        {measure === 'count' ? 'Population (persons)' : 'Share of group total'}
       </text>
       <text
         className="x-axis-label"

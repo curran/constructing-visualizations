@@ -12,7 +12,7 @@ export function divergingScheme(values: number[]): Scheme {
     .clamp(true);
   const ticks = [low, (low + mid) / 2, mid, (mid + high) / 2, high];
   const legend = rampSwatches(color, ticks);
-  legend[2].label = `Median: ${mid.toLocaleString('en-US', {
+  legend[2].label = `Median county: ${mid.toLocaleString('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 2,
