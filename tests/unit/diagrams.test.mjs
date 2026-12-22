@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 test('diagram registry matches the standalone SVG assets', () => {
   const diagrams = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
-  assert.ok(diagrams.length >= 42);
+  assert.ok(diagrams.length >= 43);
   assert.deepEqual([...new Set(diagrams.map(d => d.chapter))],
     Array.from({ length: 12 }, (_, i) => i + 1));
   assert.ok(diagrams.some(d => d.id === 'animation-frame-throttling' && d.chapter === 12));
@@ -64,5 +64,6 @@ test('unidirectional data flow keeps both parts of the loop and their labels', (
     'idempotent rendering', 'perception &amp; cognition', 'volition &amp; action']) {
     assert.ok(svg.includes('>' + label + '</text>'), label);
   }
+  assert.doesNotMatch(svg, />Unidirectional Data Flow<\/text>/);
   assert.doesNotMatch(svg, /\btransform=/);
 });
