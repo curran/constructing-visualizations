@@ -61,19 +61,28 @@ test('the same dependency graph completes in five parallel waves', () => {
   const panels = svg.split(/<g data-wave="\d+"/).slice(1);
   const waves = ['', 'A', 'BCD', 'EF', 'G', 'H'];
   assert.equal(panels.length, waves.length);
-  const geometry = panel => ({
-    edges: [...panel.matchAll(/<path data-edge="([^"]+)" d="([^"]+)"/g)]
-      .map(([, id, path]) => [id, path]),
-    nodes: [...panel.matchAll(/<g data-scope="(.)"[^>]*>\s*<circle cx="([^"]+)" cy="([^"]+)"/g)]
-      .map(([, id, x, y]) => [id, x, y]),
-  });
-  const base = geometry(panels[0]);
+  const geometry = (panel, wave) => {
+    const offsetX = wave % 3 * 134 + 1;
+    const offsetY = Math.floor(wave / 3) * 85;
+    const xAtOrigin = value => String(Math.round((+value - offsetX) * 10) / 10);
+    const yAtOrigin = value => String(Math.round((+value - offsetY) * 10) / 10);
+    return {
+      edges: [...panel.matchAll(/<path data-edge="([^"]+)" d="([^"]+)"/g)]
+        .map(([, id, path]) => [id, path.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g,
+          (_, command, x, y) => command + xAtOrigin(x) + ' ' + yAtOrigin(y))]),
+      nodes: [...panel.matchAll(/<g data-scope="(.)"[^>]*>\s*<circle cx="([^"]+)" cy="([^"]+)"/g)]
+        .map(([, id, x, y]) => [id, xAtOrigin(x), yAtOrigin(y)]),
+    };
+  };
+  // The publication proof reads text x/y directly, not ancestor transforms.
+  assert.doesNotMatch(svg, /\btransform=/);
+  const base = geometry(panels[0], 0);
   assert.deepEqual(base.nodes.map(([id]) => id), [...'ABCDEFGH']);
   const edges = base.edges.map(([id]) => id);
   assert.deepEqual(edges, ['A-B', 'A-C', 'A-D', 'B-E', 'C-E', 'C-F', 'D-F', 'E-G', 'F-G', 'G-H']);
   const completed = new Set();
   panels.forEach((panel, w) => {
-    assert.deepEqual(geometry(panel), base, 'node positions and arrows must stay fixed');
+    assert.deepEqual(geometry(panel, w), base, 'node positions and arrows must stay fixed');
     const current = [...waves[w]];
     for (const [, parent, child] of edges.map(id => id.match(/^(.)-(.)$/))) {
       if (current.includes(child)) assert.ok(completed.has(parent), parent + ' before ' + child);
