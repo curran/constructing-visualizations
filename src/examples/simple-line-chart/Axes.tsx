@@ -21,7 +21,7 @@ export function Axes({
     select(yAxis.current)
       .call(
         axisLeft(scales.y)
-          .ticks(5)
+          .ticks(8)
           .tickFormat((value) => value + '%'),
       )
       .attr('font-size', 12);

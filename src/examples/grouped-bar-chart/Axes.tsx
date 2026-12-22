@@ -18,7 +18,9 @@ export function Axes({
   const yAxis = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
-    select(xAxis.current).call(axisBottom(scales.x)).attr('font-size', 12);
+    select(xAxis.current)
+      .call(axisBottom(scales.x).tickSizeOuter(0))
+      .attr('font-size', 12);
     const format = scales.y.tickFormat(5, '~s');
     select(yAxis.current)
       .call(

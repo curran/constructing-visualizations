@@ -5,28 +5,24 @@ import { country } from './rankCountries.ts';
 import type { Population } from './parsePopulation.ts';
 import type { makeScales } from './makeScales.ts';
 
-export function Axes({
-  scales,
-  left,
-  bottom,
-  height,
-  rows,
-}: {
+type Props = {
   scales: NonNullable<ReturnType<typeof makeScales>>;
   left: number;
   bottom: number;
   height: number;
   rows: Population[];
-}) {
+};
+
+export function Axes({ scales, left, bottom, height, rows }: Props) {
   const xAxis = useRef<SVGGElement>(null);
   const yAxis = useRef<SVGGElement>(null);
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
-    const format = scales.x.tickFormat(4, '~s');
+    const format = scales.x.tickFormat(8, '~s');
     select(xAxis.current)
       .call(
         axisBottom(scales.x)
-          .ticks(4)
+          .ticks(8)
           .tickFormat((value) =>
             Number(value) === 0 ? '0' : format(value).replace('G', 'B'),
           ),
@@ -34,7 +30,11 @@ export function Axes({
       .attr('font-size', 12);
     const names = new Map(rows.map((row) => [country(row), row.location]));
     select(yAxis.current)
-      .call(axisLeft(scales.y).tickFormat((code) => names.get(code) ?? code))
+      .call(
+        axisLeft(scales.y)
+          .tickSizeOuter(0)
+          .tickFormat((code) => names.get(code) ?? code),
+      )
       .attr('font-size', 12);
   }, [scales, rows]);
   return (

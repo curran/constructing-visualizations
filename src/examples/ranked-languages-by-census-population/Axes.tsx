@@ -30,7 +30,7 @@ export function Axes({
       )
       .attr('font-size', 12);
     select(yAxis.current)
-      .call(axisLeft(scales.y).tickFormat(languageLabel))
+      .call(axisLeft(scales.y).tickSizeOuter(0).tickFormat(languageLabel))
       .attr('font-size', 12);
   }, [scales]);
   return (
