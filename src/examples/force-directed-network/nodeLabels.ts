@@ -1,6 +1,6 @@
 import type { Selection } from 'd3-selection';
 import type { NetworkNode } from './network';
-import { labelSide } from './labelSide';
+import { labelPlacement } from './labelPlacement';
 
 const labeledCount = 8;
 const labelGap = 4;
@@ -27,15 +27,15 @@ export function renderNodeLabels(
     .attr('aria-hidden', 'true')
     .text((node) => node.id);
   return () => {
-    const sides = new Map(
-      largest.map((node) => [node, labelSide(node, nodes, radius, labelGap)]),
+    const spots = new Map(
+      largest.map((node) => [
+        node,
+        labelPlacement(node, nodes, radius, labelGap),
+      ]),
     );
     labels
-      .attr('text-anchor', (node) => (sides.get(node)! < 0 ? 'end' : 'start'))
-      .attr('x', (node) => {
-        const offset = radius(node.scenes) + labelGap;
-        return node.x + sides.get(node)! * offset;
-      })
-      .attr('y', (node) => node.y);
+      .attr('text-anchor', (node) => spots.get(node)!.anchor)
+      .attr('x', (node) => spots.get(node)!.x)
+      .attr('y', (node) => spots.get(node)!.y);
   };
 }
