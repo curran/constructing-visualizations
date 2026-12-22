@@ -21,6 +21,13 @@
     "filename": "react-render-cycle.svg"
   },
   {
+    "id": "unidirectional-data-flow",
+    "title": "Unidirectional Data Flow",
+    "chapter": 1,
+    "description": "An event listener changes state when a person interacts, and the application renders from that state. The person perceives and interprets the result, then decides how to act again.",
+    "filename": "unidirectional-data-flow.svg"
+  },
+  {
     "id": "ownership",
     "title": "Rendering ownership",
     "chapter": 1,
