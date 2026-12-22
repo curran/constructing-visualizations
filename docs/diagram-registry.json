@@ -42,6 +42,13 @@
     "filename": "lewitt-and-ai-directed-book.svg"
   },
   {
+    "id": "dag-completion-waves",
+    "title": "Completing a chart in waves",
+    "chapter": 1,
+    "description": "Read left to right across each row. Each arrow points from a prerequisite to a dependent scope. Finishing the brief unlocks data, layout and copy together. The five waves finish one, three, two, one and one scopes; an outer ring marks each new completion.",
+    "filename": "dag-completion-waves.svg"
+  },
+  {
     "id": "records-and-attributes",
     "title": "Items and attributes",
     "chapter": 2,
