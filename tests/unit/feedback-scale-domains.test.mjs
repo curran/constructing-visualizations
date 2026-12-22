@@ -17,6 +17,7 @@ const hooks = [
   ['side-by-side-views', 'useScatterScales'],
   ['scatter-plot-and-bar-chart', 'useScatterScales'],
   ['brush-scatter-to-bars', 'useScatterScales'],
+  ['accessible-scatter-plot', 'useScales'],
 ];
 
 const dependencies = {
@@ -29,19 +30,30 @@ const margin = { top: 10, right: 10, bottom: 10, left: 10 };
 const dimensions = { width: 100, height: 100 };
 
 for (const [dir, name] of hooks) {
-  test(dir + ': domains are the exact extents of the items', () => {
+  test(dir + ': domains leave room around every item', () => {
     const source = readFileSync(
       new URL('../../src/examples/' + dir + '/' + name + '.ts', import.meta.url),
       'utf8',
     );
     assert.doesNotMatch(source, /getDomains/);
-    const js = ts.transpileModule(source, {
-      compilerOptions: { module: ts.ModuleKind.CommonJS },
-    }).outputText;
-    const context = { exports: {}, require: (id) => dependencies[id] };
-    vm.runInNewContext(js, context);
+    const load = (code, modules) => {
+      const js = ts.transpileModule(code, {
+        compilerOptions: { module: ts.ModuleKind.CommonJS },
+      }).outputText;
+      const context = { exports: {}, require: (id) => modules[id] };
+      vm.runInNewContext(js, context);
+      return context.exports;
+    };
+    const helper = load(
+      readFileSync(
+        new URL('../../src/examples/' + dir + '/paddedExtent.ts', import.meta.url),
+        'utf8',
+      ),
+      dependencies,
+    );
+    const hook = load(source, { ...dependencies, './paddedExtent': helper });
     const run = (data, size = dimensions) =>
-      context.exports[name]({
+      hook[name]({
         data,
         dimensions: size,
         margin,
@@ -58,8 +70,9 @@ for (const [dir, name] of hooks) {
       { x: 2, y: 12 },
       { x: 3, y: NaN },
     ]);
-    assert.deepEqual([...scales.xScale.domain()], [2, 4]);
-    assert.deepEqual([...scales.yScale.domain()], [9, 12]);
+    // Padded by 3% of the extent, then rounded outward to tick values.
+    assert.deepEqual([...scales.xScale.domain()], [1.8, 4.2]);
+    assert.deepEqual([...scales.yScale.domain()], [8.5, 12.5]);
 
     const constant = run([{ x: 5, y: 5 }]);
     const [start, end] = constant.xScale.range();

@@ -6,7 +6,7 @@ export const title = 'Palmer Penguins';
 export const titleFontSize = 20;
 export const axisLabelFontSize = 14;
 export const xAxisLabelOffset = 40;
-export const yAxisLabelOffset = 52;
+export const yAxisLabelOffset = 58;
 
 export const markRadius = 3;
 export const hoveredMarkRadius = 5;

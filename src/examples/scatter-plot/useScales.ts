@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
-import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
 import type { Dimensions } from './useDimensions';
 import type { Margin } from './margin';
 import type { PenguinRow } from './PenguinRow';
+import { paddedExtent } from './paddedExtent';
 
 export type Accessor = (row: PenguinRow) => number;
 
@@ -38,13 +38,13 @@ export function useScales({
       return null;
 
     const xScale = scaleLinear()
-      .domain(extent(data, xValue) as [number, number])
+      .domain(paddedExtent(data, xValue))
+      .nice()
       .range([margin.left, width - margin.right]);
-
     const yScale = scaleLinear()
-      .domain(extent(data, yValue) as [number, number])
+      .domain(paddedExtent(data, yValue))
+      .nice()
       .range([height - margin.bottom, margin.top]);
-
     return { xScale, yScale };
   }, [data, dimensions, margin, xValue, yValue]);
 }
