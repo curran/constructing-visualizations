@@ -25,7 +25,7 @@
     "small-multiples-histograms": ["histogramDefinitions.ts", "prepareHistograms.ts", "Histogram.tsx", "SmallMultiplesHistograms.tsx"],
     "histogram-with-brushing": ["config.ts", "bins.ts", "useFilters.ts", "HistogramWithBrushing.tsx", "HistogramPanel.tsx", "Histogram.tsx", "useHistogramScales.ts", "HistogramPlot.tsx", "useBinLayers.ts", "useBaselineLayer.ts", "useSelectedLayer.ts", "renderMarks.ts", "enterAndUpdate.ts", "exitAndSnap.ts", "transitions.ts", "useBrush.ts", "useBrushBehavior.ts", "useBrushSync.ts"],
     "crossfiltered-histograms": ["CrossfilteredHistograms.tsx"],
-    "crossfiltering-records-table": ["CrossfilteringRecordsTable.tsx", "indexRows.ts", "RecordsTable.tsx", "columns.ts"],
+    "crossfiltering-records-table": ["CrossfilteringRecordsTable.tsx", "RecordsTable.tsx", "columns.ts"],
     "ranked-population-bar-chart": ["rankCountries.ts", "makeScales.ts", "usePopulationDataset.ts", "parsePopulation.ts", "DataStatus.tsx", "Marks.tsx", "Axes.tsx", "PopulationPlot.tsx", "RankedPopulationBarChart.tsx"],
     "ranked-languages-by-census-population": ["census.ts", "parseLanguageCensusRow.ts", "selectRankedLanguages.ts", "makeScales.ts", "renderBars.ts", "Marks.tsx", "Axes.tsx", "RankedLanguagePlot.tsx", "RankedLanguagesByCensusPopulation.tsx"],
     "grouped-bar-chart": ["filterRows.ts", "parseReligionRow.ts", "model.ts", "scales.ts", "Legend.tsx", "Marks.tsx", "Axes.tsx", "GroupedBarPlot.tsx", "GroupedBarChart.tsx"],

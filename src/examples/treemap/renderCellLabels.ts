@@ -1,5 +1,6 @@
 import type { HierarchyRectangularNode } from 'd3-hierarchy';
 import type { Selection } from 'd3-selection';
+import { shortName } from './shortName';
 import type { TreemapNode } from './treemapModel';
 
 export type Cell = HierarchyRectangularNode<TreemapNode>;
@@ -12,7 +13,7 @@ const emWidth = 0.6;
 const inset = 8;
 
 const fits = (node: Cell, fontSize: number) =>
-  node.x1 - node.x0 > node.data.name.length * fontSize * emWidth + inset &&
+  node.x1 - node.x0 > shortName(node).length * fontSize * emWidth + inset &&
   node.y1 - node.y0 > fontSize + 6;
 
 export function renderCellLabels(group: Group, root: Cell, leaves: Cell[]) {
@@ -29,7 +30,7 @@ export function renderCellLabels(group: Group, root: Cell, leaves: Cell[]) {
     .attr('font-size', regionFontSize)
     .attr('font-weight', 'bold')
     .attr('fill', ink)
-    .text((node) => node.data.name);
+    .text(shortName);
   group
     .selectAll<SVGTextElement, Cell>('text.country')
     .data(
@@ -43,5 +44,5 @@ export function renderCellLabels(group: Group, root: Cell, leaves: Cell[]) {
     .attr('font-size', countryFontSize)
     .attr('fill', ink)
     .attr('pointer-events', 'none')
-    .text((node) => node.data.name);
+    .text(shortName);
 }

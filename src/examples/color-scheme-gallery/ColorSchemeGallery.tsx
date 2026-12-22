@@ -8,7 +8,7 @@ export function ColorSchemeGallery() {
         {families.map((family) => (
           <section key={family.name}>
             <h2 className="font-semibold">{family.name}</h2>
-            <p className="text-xs">{family.description}</p>
+            <p className="text-xs md:min-h-8">{family.description}</p>
             {family.palettes.map((palette) => (
               <PaletteRow key={palette.name} {...palette} />
             ))}

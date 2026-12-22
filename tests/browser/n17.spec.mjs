@@ -17,7 +17,7 @@ test('network highlights neighbors on hover and keyboard focus', async ({page}) 
   await target.dispatchEvent('pointerleave');
   await expect(graph.locator('circle[opacity="1"]')).toHaveCount(21);
   await target.focus();
-  await expect(target).toHaveAttribute('stroke','#000');
+  await expect(target).toHaveAttribute('stroke','#d95f02');
   await expect(graph.locator('circle[opacity="0.15"]').first()).toBeAttached();
   await target.press('Escape');
   await expect(graph.locator('circle[opacity="1"]')).toHaveCount(21);

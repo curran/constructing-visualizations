@@ -1,12 +1,10 @@
 import { clearButton } from './clearButton';
-import { useMemo } from 'react';
 import { HistogramPanel } from './HistogramPanel';
 import { RecordsTable } from './RecordsTable';
 import { attributes } from './config';
 import { useFilters } from './useFilters';
 import { useDataset } from './useDataset';
 import { parsePenguinRow } from './parsePenguinRow';
-import { indexRows } from './indexRows';
 import { DataStatus } from './DataStatus';
 
 const dataURL =
@@ -16,7 +14,6 @@ const grid = 'grid grid-cols-1 sm:grid-cols-2 ' +
 export function CrossfilteringRecordsTable() {
   const { data, error } = useDataset(dataURL, parsePenguinRow);
   const { filters, filteredData, change, clear } = useFilters(data);
-  const rowIds = useMemo(() => indexRows(data), [data]);
   if (error || !data?.length || !filteredData)
     return (
       <div className="relative h-full w-full">
@@ -44,7 +41,7 @@ export function CrossfilteringRecordsTable() {
           />
         ))}
       </div>
-      <RecordsTable filteredData={filteredData} rowIds={rowIds} />
+      <RecordsTable filteredData={filteredData} />
     </main>
   );
 }

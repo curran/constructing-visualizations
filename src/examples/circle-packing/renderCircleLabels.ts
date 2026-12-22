@@ -1,6 +1,7 @@
 import type { Selection } from 'd3-selection';
 import type { Circle } from './labelGeometry';
 import { placeCircleLabels, type LabelPlacement } from './placeCircleLabels';
+import { shortName } from './shortName';
 
 export type { Circle } from './labelGeometry';
 type Group = Selection<SVGGElement, unknown, null, undefined>;
@@ -11,7 +12,7 @@ const weight = (node: Circle) => (node.depth === 1 ? 'bold' : 'normal');
 function placeMeasuredLabels(group: Group, nodes: Circle[]) {
   const probe = group.append('text').attr('font-size', fontSize);
   const placements = placeCircleLabels(nodes, (node) => {
-    probe.attr('font-weight', weight(node)).text(node.data.name);
+    probe.attr('font-weight', weight(node)).text(shortName(node));
     return (probe.node() as SVGTextElement).getComputedTextLength();
   });
   probe.remove();
@@ -35,5 +36,5 @@ export function renderCircleLabels(group: Group, nodes: Circle[]) {
     .attr('stroke-width', 3)
     .attr('stroke-linejoin', 'round')
     .attr('paint-order', 'stroke')
-    .text((label) => label.node.data.name);
+    .text((label) => shortName(label.node));
 }
