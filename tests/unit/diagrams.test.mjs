@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 test('diagram registry matches the standalone SVG assets', () => {
   const diagrams = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
-  assert.equal(diagrams.length, 42);
+  assert.equal(diagrams.length, 43);
   assert.deepEqual([...new Set(diagrams.map(d => d.chapter))],
     Array.from({ length: 12 }, (_, i) => i + 1));
   assert.ok(diagrams.some(d => d.id === 'animation-frame-throttling' && d.chapter === 12));
@@ -54,4 +54,48 @@ test('diagram typography, artboards, ink and semantic exceptions', () => {
       assert.ok(+a.x >= 0 && +a.x <= width && +a.y >= y + 9 && +a.y <= y + height - 2, id);
     }
   }
+});
+
+test('the same dependency graph completes in five parallel waves', () => {
+  const svg = readFileSync('public/diagrams/dag-completion-waves.svg', 'utf8');
+  const panels = svg.split(/<g data-wave="\d+"/).slice(1);
+  const waves = ['', 'A', 'BCD', 'EF', 'G', 'H'];
+  assert.equal(panels.length, waves.length);
+  const geometry = (panel, wave) => {
+    const offsetX = wave % 3 * 134 + 1;
+    const offsetY = Math.floor(wave / 3) * 85;
+    const xAtOrigin = value => String(Math.round((+value - offsetX) * 10) / 10);
+    const yAtOrigin = value => String(Math.round((+value - offsetY) * 10) / 10);
+    return {
+      edges: [...panel.matchAll(/<path data-edge="([^"]+)" d="([^"]+)"/g)]
+        .map(([, id, path]) => [id, path.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g,
+          (_, command, x, y) => command + xAtOrigin(x) + ' ' + yAtOrigin(y))]),
+      nodes: [...panel.matchAll(/<g data-scope="(.)"[^>]*>\s*<circle cx="([^"]+)" cy="([^"]+)"/g)]
+        .map(([, id, x, y]) => [id, xAtOrigin(x), yAtOrigin(y)]),
+    };
+  };
+  // The publication proof reads text x/y directly, not ancestor transforms.
+  assert.doesNotMatch(svg, /\btransform=/);
+  const base = geometry(panels[0], 0);
+  assert.deepEqual(base.nodes.map(([id]) => id), [...'ABCDEFGH']);
+  const edges = base.edges.map(([id]) => id);
+  assert.deepEqual(edges, ['A-B', 'A-C', 'A-D', 'B-E', 'C-E', 'C-F', 'D-F', 'E-G', 'F-G', 'G-H']);
+  const completed = new Set();
+  panels.forEach((panel, w) => {
+    assert.deepEqual(geometry(panel, w), base, 'node positions and arrows must stay fixed');
+    const current = [...waves[w]];
+    for (const [, parent, child] of edges.map(id => id.match(/^(.)-(.)$/))) {
+      if (current.includes(child)) assert.ok(completed.has(parent), parent + ' before ' + child);
+    }
+    const nodes = [...panel.matchAll(/<g data-scope="(.)" data-state="([^"]+)">([\s\S]*?)<\/g>/g)];
+    for (const [, id, state, drawing] of nodes) {
+      const expected = current.includes(id) ? 'new' : completed.has(id) ? 'prior' : 'pending';
+      assert.equal(state, expected);
+      // The extra outline identifies the latest wave even without color.
+      assert.equal((drawing.match(/<circle /g) ?? []).length, expected === 'new' ? 2 : 1);
+    }
+    current.forEach(id => completed.add(id));
+    assert.ok(panel.includes(completed.size + ' of 8</text>'));
+  });
+  assert.equal(completed.size, 8);
 });
