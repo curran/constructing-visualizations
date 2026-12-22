@@ -4,6 +4,7 @@ import { episodeGraph } from './starWarsNetwork';
 import { useDimensions } from './useDimensions';
 import { useStarWarsDataset } from './useStarWarsDataset';
 import { NetworkCredit } from './NetworkCredit';
+import { ResetButton } from './ResetButton';
 
 export function InteractiveStarWarsNetwork() {
   const { data, error } = useStarWarsDataset();
@@ -28,7 +29,7 @@ export function InteractiveStarWarsNetwork() {
   return (
     <main className="flex flex-col w-full h-full">
       {error && <p role="alert">{error}</p>}
-      <button onClick={() => reset.current()}>Reset view</button>
+      <ResetButton onReset={() => reset.current()} />
       {graph && graph.problems.length > 0 && (
         <p role="alert">{graph.problems.join('; ')}</p>
       )}

@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { runNetwork } from './runNetwork';
-import { episodeGraph, episodeLabel } from './starWarsNetwork';
+import { networkLabel } from './networkLabel';
+import { episodeGraph } from './starWarsNetwork';
 import { useDimensions } from './useDimensions';
 import { useStarWarsDataset } from './useStarWarsDataset';
 import { NetworkCredit } from './NetworkCredit';
 import { NetworkProblems } from './NetworkProblems';
-
-const label =
-  'Force-directed network of ' + episodeLabel + ' character interactions';
+import { ResetButton } from './ResetButton';
 
 export function ForceDirectedNetwork() {
   const { data, error } = useStarWarsDataset();
@@ -32,14 +31,14 @@ export function ForceDirectedNetwork() {
   return (
     <main className="flex flex-col w-full h-full">
       {error && <p role="alert">{error}</p>}
-      <button onClick={() => reset.current()}>Reset view</button>
+      <ResetButton onReset={() => reset.current()} />
       {graph && <NetworkProblems problems={graph.problems} />}
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
           width={dimensions?.width}
           height={dimensions?.height}
           role="img"
-          aria-label={label}
+          aria-label={networkLabel}
         >
           <g ref={layer} />
         </svg>

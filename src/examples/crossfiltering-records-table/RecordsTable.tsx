@@ -9,10 +9,9 @@ import type { PenguinRow } from './PenguinRow';
 
 interface Props {
   filteredData: PenguinRow[];
-  rowIds: Map<PenguinRow, number>;
 }
 
-export function RecordsTable({ filteredData, rowIds }: Props) {
+export function RecordsTable({ filteredData }: Props) {
   const shown = filteredData.slice(0, 20);
   return (
     <section className="flex-[1_1_0%] min-h-0 overflow-auto">
@@ -31,7 +30,7 @@ export function RecordsTable({ filteredData, rowIds }: Props) {
         </thead>
         <tbody>
           {shown.map((row) => (
-            <tr key={rowIds.get(row)} className="border-t border-gray-200">
+            <tr key={row.id} className="border-t border-gray-200">
               {columns.map((column) => (
                 <td key={column} className={cellClass(row[column])}>
                   {formatCell(column, row[column])}

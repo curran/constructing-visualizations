@@ -1,7 +1,7 @@
 import { select } from 'd3-selection';
 import { renderCellLabels, type Cell } from './renderCellLabels';
 
-const cellOpacity = 0.45;
+export const cellOpacity = 0.45;
 
 const formatPopulation = (value: number) =>
   Math.round(value).toLocaleString('en-US');

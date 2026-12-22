@@ -73,7 +73,9 @@ test('the three small-multiple and crossfilter layouts break at the same width',
 
 test('example 024 passes its props explicitly and shows at most twenty rows', async () => {
   const main = await read('src/examples/crossfiltering-records-table/CrossfilteringRecordsTable.tsx');
-  assert.match(main, /<RecordsTable filteredData=\{filteredData\} rowIds=\{rowIds\} \/>/);
+  assert.match(main, /<RecordsTable filteredData=\{filteredData\} \/>/);
   assert.doesNotMatch(main, /\{\.\.\.\{/);
-  assert.match(await read('src/examples/crossfiltering-records-table/RecordsTable.tsx'), /slice\(0, 20\)/);
+  const table = await read('src/examples/crossfiltering-records-table/RecordsTable.tsx');
+  assert.match(table, /slice\(0, 20\)/);
+  assert.match(table, /<tr key=\{row\.id\}/);
 });
