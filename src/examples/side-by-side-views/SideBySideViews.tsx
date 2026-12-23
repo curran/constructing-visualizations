@@ -17,7 +17,7 @@ export function SideBySideViews() {
   const shared = { data, colorScale };
 
   return (
-    <div className="relative flex h-full w-full flex-col lg:flex-row">
+    <div className="relative flex h-full w-full flex-col md:flex-row">
       <DataStatus data={data} error={error} />
       <ScatterPlot
         {...shared}

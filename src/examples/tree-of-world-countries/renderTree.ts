@@ -19,5 +19,5 @@ export function renderTree(
   const duration = !layer.childElementCount || reduced ? 0 : 450;
   drawLinks(group, root, curve, duration);
   drawNodes(group, root, { x, y }, duration);
-  drawLabels(group, root, { x, y }, duration);
+  drawLabels(group, root, { x, y }, duration, radial);
 }

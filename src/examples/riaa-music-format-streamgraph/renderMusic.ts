@@ -21,7 +21,7 @@ export function renderMusic(
   const [low, high] = extent(intervals);
   const y = scaleLinear()
     .domain([low ?? 0, high ?? 1])
-    .range([height - 36, 12]);
+    .range([height - 44, 12]);
   const shape = area<SeriesPoint<AnnualRevenue>>()
     .x((d) => x(d.data.year))
     .y0((d) => y(d[0]))

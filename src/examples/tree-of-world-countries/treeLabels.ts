@@ -14,17 +14,31 @@ export function drawLabels(
   root: Point,
   { x, y }: { x: Position; y: Position },
   duration: number,
+  radial: boolean,
 ) {
+  const outward = (node: Point) => radial && node.depth > 0;
+  const side = (node: Point) => {
+    const sine = outward(node) ? Math.sin(node.x) : 0;
+    return Math.abs(sine) < 0.3 ? 0 : Math.sign(sine);
+  };
+  const dx = (node: Point) => (outward(node) ? 7 * Math.sin(node.x) : 0);
+  const dy = (node: Point) =>
+    outward(node) ? 3 - 9 * Math.cos(node.x) : -6;
   group
     .selectAll<SVGTextElement, Point>('text')
     .data(root.descendants().filter(isLabeled), (node) => node.data.m49_code)
     .join('text')
+    .attr('text-anchor', (node) =>
+      side(node) < 0 ? 'end' : side(node) > 0 ? 'start' : 'middle',
+    )
+    .attr('paint-order', 'stroke')
+    .attr('stroke', 'white')
+    .attr('stroke-width', 3)
     .interrupt()
     .transition()
     .duration(duration)
-    .attr('x', x)
-    .attr('y', (node) => y(node) - 6)
+    .attr('x', (node) => x(node) + dx(node))
+    .attr('y', (node) => y(node) + dy(node))
     .attr('font-size', 10)
-    .attr('text-anchor', 'middle')
     .text((node) => node.data.name);
 }

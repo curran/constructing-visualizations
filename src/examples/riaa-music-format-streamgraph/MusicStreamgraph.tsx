@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useDimensions } from './useDimensions';
 import { useRevenueDataset } from './useRevenueDataset';
-import { prepareMusic } from './musicModel';
+import { prepareMusic, groupColors } from './musicModel';
 import { MusicPlot } from './MusicPlot';
 
 export function MusicStreamgraph() {
@@ -20,6 +20,14 @@ export function MusicStreamgraph() {
       <p className="text-sm">
         1973–2019 · Inflation-adjusted U.S. dollars · RIAA
       </p>
+      <ul className="flex flex-wrap gap-x-3 text-sm">
+        {[...groupColors].map(([group, color]) => (
+          <li key={group} className="flex items-center gap-1">
+            <span className="size-3" style={{ backgroundColor: color }} />
+            {group}
+          </li>
+        ))}
+      </ul>
       {error || (data && !model) ? (
         <p role="alert">
           Could not load the RIAA CSV. Run the dataset downloader.
