@@ -1,3 +1,4 @@
+import { CountryFinder } from './CountryFinder';
 import { useEffect, useRef } from 'react';
 import { renderDendrogram } from './renderDendrogram';
 import { useDendrogramLayout } from './useDendrogramLayout';
@@ -28,6 +29,7 @@ export function Dendrogram() {
         {model?.root ? summary(leafCount) : 'Loading hierarchy…'}
       </header>
       {(error || model?.error) && <p role="alert">{error || model?.error}</p>}
+      {data && <CountryFinder rows={data} />}
       <div ref={ref} className="relative flex-1 min-h-0 overflow-y-auto">
         <svg
           width={dimensions?.width}

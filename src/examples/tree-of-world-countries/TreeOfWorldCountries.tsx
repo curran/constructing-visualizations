@@ -1,3 +1,4 @@
+import { CountryFinder } from './CountryFinder';
 import { useEffect, useRef, useState } from 'react';
 import { useHierarchyDataset } from './useHierarchyDataset';
 import type { Layout } from './treeLayout';
@@ -27,6 +28,7 @@ export function TreeOfWorldCountries() {
         </span>
         <LayoutMenu layout={layout} onChange={setLayout} />
       </header>
+      {data && <CountryFinder rows={data} />}
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
           className="absolute inset-0 w-full h-full"
