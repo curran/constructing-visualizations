@@ -8,6 +8,7 @@ interface Props {
 }
 
 export function Coverage({ rows, model }: Props) {
+  const list = new Intl.ListFormat('en', { type: 'unit' });
   const valid = new Set(filterRows(rows));
   const entries = model.countries.map((code) => {
     const group = rows.filter((row) => row.iso3 === code);
@@ -25,14 +26,15 @@ export function Coverage({ rows, model }: Props) {
   return (
     <details className="max-h-32 overflow-auto px-2 text-sm">
       <summary className="cursor-pointer">
-        Country key · {partial.map((d) => d.code).join(', ') || 'None'}{' '}
+        Country key ·{' '}
+        {list.format(partial.map((d) => d.code)) || 'None'}{' '}
         incomplete · available estimates only
       </summary>
       Legacy zeros may reflect rounding or missing source values.
       {entries.map(({ code, name, notes, count }) => (
         <p key={code}>
           {code} · {name} · {count}/{model.religionKeys.length} usable ·{' '}
-          {notes.join(', ')}
+          {list.format(notes)}
         </p>
       ))}
     </details>

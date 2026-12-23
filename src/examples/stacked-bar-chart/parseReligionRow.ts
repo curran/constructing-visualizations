@@ -24,8 +24,8 @@ export function parseReligionRow(row: Record<string, string>): ReligionRow {
     year: number(row.year),
     religion: row.religion,
     pct_2010: number(row.pct_2010),
-    status_2020: row.status_2020,
-    raw_2020: row.raw_2020,
+    ...(row.status_2020 && { status_2020: row.status_2020 }),
+    ...(row.raw_2020 && { raw_2020: row.raw_2020 }),
     pct_2020:
       row.status_2020 && row.status_2020 !== 'reported'
         ? NaN
