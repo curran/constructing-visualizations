@@ -19,8 +19,10 @@ export function MigrantDeathsExplorer() {
   if (error) {
     return (
       <p role="alert" className="p-3">
-        Could not load the historical snapshot. Run the dataset downloader from
-        the course repository and reload.
+        Check the map and incident files. From the course root run{' '}
+        <code>
+          node public/datasets/migrant-deaths/fetch-migrant-deaths.mjs
+        </code>
       </p>
     );
   }

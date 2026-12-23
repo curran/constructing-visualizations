@@ -1,4 +1,1 @@
-[
-  "datasets/palmer-penguins/penguins.csv",
-  "datasets/pew-religion/pew_religion.csv"
-]
+["datasets/pew-religion/pew_religion.csv"]
