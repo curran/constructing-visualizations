@@ -31,6 +31,7 @@ export function projectMap(
               x: point[0],
               y: point[1],
               r: radius(incident.total ?? 0),
+              unknown: incident.total === null,
               date: incident.date,
             },
           ]

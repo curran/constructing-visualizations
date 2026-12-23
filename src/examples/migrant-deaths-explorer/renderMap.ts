@@ -13,6 +13,7 @@ export function renderPoints(group: SVGGElement, points: Point[]) {
     .attr('cx', (d) => d.x)
     .attr('cy', (d) => d.y)
     .attr('r', (d) => d.r)
-    .attr('fill', '#252525')
+    .attr('fill', (d) => (d.unknown ? 'white' : '#252525'))
+    .attr('stroke', (d) => (d.unknown ? '#252525' : 'none'))
     .attr('opacity', 0.66);
 }
