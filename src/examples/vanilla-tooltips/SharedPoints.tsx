@@ -1,14 +1,9 @@
+import { sharedSites } from './sharedSites';
 import type { PenguinRow } from './PenguinRow';
 import { xValue, yValue } from './config';
 
 export function SharedPoints({ rows }: { rows: PenguinRow[] | null }) {
-  const groups = new Map<string, PenguinRow[]>();
-  for (const row of rows ?? []) {
-    const site = xValue(row) + ', ' + yValue(row);
-    const group = groups.get(site) ?? [];
-    group.push(row);
-    groups.set(site, group);
-  }
+  const groups = sharedSites(rows ?? [], xValue, yValue);
   const shared = [...groups].filter(([, group]) => group.length > 1);
   if (!shared.length) return null;
   return (

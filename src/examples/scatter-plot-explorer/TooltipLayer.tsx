@@ -1,3 +1,4 @@
+import { SiteCount } from './SiteCount';
 import { Tooltip } from './Tooltip';
 import { useInteraction } from './InteractionContext';
 import type { PenguinRow } from './PenguinRow';
@@ -16,6 +17,7 @@ export function TooltipLayer({ data }: Props) {
 
   return (
     <Tooltip x={tooltip.x} y={tooltip.y}>
+      <SiteCount rows={data} row={row} />
       <div className="font-medium">{row.species}</div>
       <div>Bill length: {row.bill_length_mm} mm</div>
       <div>Bill depth: {row.bill_depth_mm} mm</div>

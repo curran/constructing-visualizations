@@ -1,3 +1,4 @@
+import { sharedSites } from './sharedSites';
 import type { PenguinRow } from './PenguinRow';
 import { useInteraction } from './InteractionContext';
 
@@ -5,13 +6,7 @@ export function SharedPoints({ rows }: { rows: PenguinRow[] | null }) {
   const { xColumn, yColumn } = useInteraction();
   const xValue = xColumn.accessor;
   const yValue = yColumn.accessor;
-  const groups = new Map<string, PenguinRow[]>();
-  for (const row of rows ?? []) {
-    const site = xValue(row) + ', ' + yValue(row);
-    const group = groups.get(site) ?? [];
-    group.push(row);
-    groups.set(site, group);
-  }
+  const groups = sharedSites(rows ?? [], xValue, yValue);
   const shared = [...groups].filter(([, group]) => group.length > 1);
   if (!shared.length) return null;
   return (

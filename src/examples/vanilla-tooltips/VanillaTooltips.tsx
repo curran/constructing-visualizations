@@ -1,3 +1,4 @@
+import { SiteCount } from './SiteCount';
 import { SharedPoints } from './SharedPoints';
 import { useState } from 'react';
 import { useDimensions } from './useDimensions';
@@ -40,6 +41,7 @@ export function VanillaTooltips() {
       )}
       {tooltip && hoveredRow && (
         <Tooltip x={tooltip.x} y={tooltip.y}>
+          <SiteCount rows={filteredData} row={hoveredRow} />
           <PenguinTooltipContent row={hoveredRow} />
         </Tooltip>
       )}
