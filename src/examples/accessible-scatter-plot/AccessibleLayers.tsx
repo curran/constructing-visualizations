@@ -33,10 +33,10 @@ export function AccessibleLayers(props: Props) {
           key={i}
           cx={xScale(xValue(d))}
           cy={yScale(yValue(d))}
-          r={i === index ? 6 : 3}
+          r={i === index ? 8 : 3}
           fill={i === index ? 'white' : 'black'}
           stroke={i === index ? 'black' : 'none'}
-          strokeWidth={2}
+          strokeWidth={i === index ? 4 : 2}
         />
       ))}
       <Axes scales={scales} height={height} />

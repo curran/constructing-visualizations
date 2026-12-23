@@ -1,3 +1,4 @@
+import { SharedPoints } from './SharedPoints';
 import { useState } from 'react';
 import { useDimensions } from './useDimensions';
 import { usePenguinScatter } from './usePenguinScatter';
@@ -19,6 +20,7 @@ export function VanillaTooltips() {
 
   return (
     <div ref={divRef} className="relative w-full h-full">
+      <SharedPoints rows={filteredData} />
       <DataStatus data={data} error={error} />
       {dimensions && scales && (
         <ScatterLayers
