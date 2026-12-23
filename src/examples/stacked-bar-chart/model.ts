@@ -15,7 +15,8 @@ export function religionPopulations(data: ReligionRow[]) {
     .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
     .slice(0, 10)
     .map(([code]) => code);
-  const religionKeys = [...new Set(filteredData.map(religion))].sort();
+  const keys = new Set(data.map(religion).filter(Boolean));
+  const religionKeys = [...keys].sort();
   const counts = rollup(
     filteredData,
     (rows) => (population(rows[0]) * share(rows[0])) / 100,

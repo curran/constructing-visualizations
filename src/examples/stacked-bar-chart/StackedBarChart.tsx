@@ -1,3 +1,4 @@
+import { Coverage } from './Coverage.tsx';
 import { DataStatus } from './DataStatus.tsx';
 import { useMemo } from 'react';
 import { useDimensions } from './useDimensions.ts';
@@ -5,11 +6,7 @@ import { useReligionDataset } from './useReligionDataset.ts';
 import { religionPopulations } from './model.ts';
 import { makeScales, margin } from './scales.ts';
 import { StackedBarPlot } from './StackedBarPlot.tsx';
-
-const description =
-  'Stacked bar chart of estimated religious populations in 2020';
 const { left, right, top, bottom } = margin;
-
 export function StackedBarChart() {
   const { data, error } = useReligionDataset();
   const { ref, dimensions } = useDimensions();
@@ -28,22 +25,25 @@ export function StackedBarChart() {
     [model, dimensions],
   );
   return (
-    <div ref={ref} className="relative w-full h-full">
-      <DataStatus
-        data={model?.bars ?? null}
-        error={error}
-        loadingMessage="Loading religion data…"
-        emptyMessage="No religion records"
-      />
-      {!error && model && scales && dimensions ? (
-        <svg
-          className="absolute inset-0 w-full h-full"
-          role="img"
-          aria-label={description}
-        >
-          <StackedBarPlot {...{ model, scales, ...dimensions }} />
-        </svg>
-      ) : null}
+    <div className="flex h-full w-full flex-col">
+      {data && model && <Coverage rows={data} model={model} />}
+      <div ref={ref} className="relative min-h-0 flex-1">
+        <DataStatus
+          data={model?.bars ?? null}
+          error={error}
+          loadingMessage="Loading religion data…"
+          emptyMessage="No religion records"
+        />
+        {!error && model && scales && dimensions ? (
+          <svg
+            className="absolute inset-0 w-full h-full"
+            role="img"
+            aria-label="Religious population estimates by country, 2020"
+          >
+            <StackedBarPlot {...{ model, scales, ...dimensions }} />
+          </svg>
+        ) : null}
+      </div>
     </div>
   );
 }
