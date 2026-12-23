@@ -893,9 +893,9 @@
     "chapter": 13,
     "teachingOrder": 40,
     "vizhub": {
-      "id": null,
-      "url": null,
-      "status": "not-published"
+      "id": "1egC8b5PxtijxvX-hyawL",
+      "url": "https://vizhub.com/viz/1egC8b5PxtijxvX-hyawL",
+      "status": "located-not-runtime-verified"
     },
     "dagNodeId": "V121",
     "prerequisites": [
@@ -911,9 +911,9 @@
     "chapter": 9,
     "teachingOrder": 50,
     "vizhub": {
-      "id": null,
-      "url": null,
-      "status": "not-published"
+      "id": "Sn-5vV6iKB5bhVIZYf3mP",
+      "url": "https://vizhub.com/viz/Sn-5vV6iKB5bhVIZYf3mP",
+      "status": "located-not-runtime-verified"
     },
     "dagNodeId": "A053",
     "prerequisites": [
