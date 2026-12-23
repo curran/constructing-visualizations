@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { percentage, pair } from "./percentage.mjs";
 import { stringify } from "csv-stringify/sync";
 import { writeFileSync } from "fs";
 import { join, dirname } from "path";
@@ -7,7 +8,7 @@ import { fileURLToPath } from "url";
 import countries from "i18n-iso-countries";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUTPUT_FILE = join(__dirname, "pew_religion.csv");
+const OUTPUT_FILE = join(__dirname, "../../../pew_religion.candidate.csv");
 
 // --- URLs for the source data ---
 // These are Pew Research Center's own hosted dataset ZIP and raw CSVs.
@@ -264,17 +265,19 @@ async function main() {
     if (!countryData[country]) {
       countryData[country] = { iso3: null, region, code, years: {} };
     }
+    if (countryData[country].years[year]) {
+      throw new Error("Duplicate country/year: " + country + " " + year);
+    }
     countryData[country].years[year] = {
-      population: parseFloat(row[iPop]) || 0,
+      population: row[iPop]?.trim() ? Number(row[iPop]) : null,
       religionValues: {},
     };
 
     // Parse each religion's percentage
     for (const key of RELIGION_KEYS) {
       const idx = findColumnIndex(pH, key);
-      const val = parseFloat(row[idx]);
       countryData[country].years[year].religionValues[key] =
-        !isNaN(val) ? val : 0;
+        percentage(row[idx], [country, year, key].join(" / "));
     }
   }
 
@@ -321,8 +324,8 @@ async function main() {
     if (!y2010 && !y2020) continue;
 
     // Use whichever year's data is available (prefer 2020)
-    const pop2010 = y2010 ? Math.round(y2010.population) : 0;
-    const pop2020 = y2020 ? Math.round(y2020.population) : 0;
+    const pop2010 = Number.isFinite(y2010?.population) ? Math.round(y2010.population) : "";
+    const pop2020 = Number.isFinite(y2020?.population) ? Math.round(y2020.population) : "";
 
     // Diversity index from 2020 (fallback to 2010)
     let diversityIndex = "";
@@ -333,20 +336,13 @@ async function main() {
     }
 
     for (const key of RELIGION_KEYS) {
-      const pct2010 = y2010 ? y2010.religionValues[key] : 0;
-      const pct2020 = y2020 ? y2020.religionValues[key] : 0;
-
-      // Skip if both percentages are 0 (no adherents in either year)
-      if (pct2010 === 0 && pct2020 === 0) continue;
-
       outRows.push({
         country,
         iso3: data.iso3,
         region: data.region,
         year: 2020,
         religion: RELIGION_MAP[key],
-        pct_2010: parseFloat(pct2010.toFixed(1)),
-        pct_2020: parseFloat(pct2020.toFixed(1)),
+        ...pair(y2010?.religionValues[key], y2020?.religionValues[key]),
         population_2010: pop2010,
         population_2020: pop2020,
         diversity_index:
@@ -368,6 +364,11 @@ async function main() {
     return 0;
   });
 
+  const cells = new Set(outRows.map(r => JSON.stringify([r.country, r.religion])));
+  if (!cells.size || cells.size !== Object.keys(countryData).length * RELIGION_KEYS.length) {
+    throw new Error("Incomplete country/group grid");
+  }
+  console.table(outRows.filter(r => r.country === "Bangladesh"));
   // Write output CSV
   const csvString = stringify(outRows, {
     header: true,
@@ -382,6 +383,7 @@ async function main() {
       "population_2010",
       "population_2020",
       "diversity_index",
+      "raw_2010", "status_2010", "raw_2020", "status_2020",
     ],
   });
 

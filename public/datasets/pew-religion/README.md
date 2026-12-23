@@ -63,7 +63,7 @@ Contains:
 4. **Pivot** religion columns into rows — one row per country × religion.
 5. **Map** numeric UN country codes to ISO3 alpha-3 codes using `i18n-iso-countries`.
 6. **Join** diversity index scores from the diversity CSV.
-7. **Write** `pew_religion.csv` with the 10-column schema above.
+7. **Legacy output** — `pew_religion.csv` with the 10-column schema above.
 
 ### Prerequisites
 
@@ -88,3 +88,9 @@ Contains:
 ## License
 
 © Pew Research Center. Freely available for research and educational use.
+
+## Candidate for the next edition
+
+Run node public/datasets/pew-religion/fetch-pew.mjs to stage pew_religion.candidate.csv locally. The checked-in ten-column teaching snapshot remains unchanged until the grouped, stacked and normalized readers migrate together. Do not publish or commit the candidate before review.
+
+Compare every country/group with the archive using raw_2010 and raw_2020. A reported zero remains numeric. A blank, absent year, inequality or source marker has an empty numeric field and a status. Interpret markers as suppression only with documentation. Unexpected tokens halt the import. Inspect the printed Bangladesh rows before drawing conclusions about the two omitted combinations in the old extract. Recompute totals and coverage for the ten displayed countries before promotion.
