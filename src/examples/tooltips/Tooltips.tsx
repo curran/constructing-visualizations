@@ -23,10 +23,7 @@ export function Tooltips() {
       <DataStatus data={data} error={error} />
       {dimensions && (
         <ScatterLayers
-          data={filteredData}
-          scales={scales}
-          {...dimensions}
-          hoveredIndex={hoveredIndex}
+          {...{ data: filteredData, scales, ...dimensions, hoveredIndex }}
         >
           <VoronoiOverlay
             data={filteredData}
