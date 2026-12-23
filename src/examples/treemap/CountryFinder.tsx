@@ -1,11 +1,6 @@
 import { useState } from 'react';
 
-interface Place {
-  name: string;
-  m49_code: string;
-  parent_m49: string;
-  iso_alpha3: string;
-}
+type Place = Record<string, string>;
 
 interface Props {
   rows: Place[];
