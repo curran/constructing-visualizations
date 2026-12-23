@@ -19,7 +19,7 @@ export function Coverage({ geometry, rows, lookup }: Props) {
   }
   return (
     <p className="px-2 text-center text-sm">
-      Boundaries · {matched} with income · {invalid} without a usable value ·{' '}
+      Boundaries · {matched} with income · {invalid} unusable estimates ·{' '}
       {unmatched} without a matching ID
     </p>
   );
