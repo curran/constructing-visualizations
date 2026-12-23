@@ -15,14 +15,14 @@ export function Axes({
   useEffect(() => {
     if (!xAxis.current || !yAxis.current) return;
     select(xAxis.current)
-      .call(axisBottom(scales.x0).tickFormat(languageLabel))
+      .call(axisBottom(scales.x0).tickSizeOuter(0).tickFormat(languageLabel))
       .attr('font-size', 12);
     const axis = axisLeft(scales.y).ticks(
-      5,
+      measure === 'count' ? 10 : 5,
       measure === 'count' ? '~s' : '.0%',
     );
     if (measure === 'count') {
-      const format = scales.y.tickFormat(5, '~s');
+      const format = scales.y.tickFormat(10, '~s');
       axis.tickFormat((value) =>
         Number(value) === 0 ? '0' : format(value).replace('G', 'B'),
       );

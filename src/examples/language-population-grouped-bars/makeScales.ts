@@ -29,7 +29,7 @@ export function makeScales(
     .padding(0.05);
   const top = max(cells, (cell) => measureValue(cell, measure)) ?? 1;
   const y = scaleLinear()
-    .domain([0, top])
+    .domain([0, measure === 'count' ? top : 1])
     .nice()
     .range([height - margin.bottom, margin.top]);
   return { x0, x1, y };

@@ -21,7 +21,7 @@ export function renderAxes(
     .transition()
     .delay(axisTransitionDelay)
     .duration(axisTransitionDuration)
-    .call(axisBottom(xScale))
+    .call(axisBottom(xScale).tickSizeOuter(0))
     .attr('font-size', 12);
 
   axes
