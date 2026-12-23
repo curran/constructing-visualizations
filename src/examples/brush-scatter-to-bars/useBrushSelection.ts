@@ -16,22 +16,26 @@ export function useBrushSelection(data: PenguinRow[] | null, enc: Encoding) {
   const { xColumn, yColumn, setXKey, setYKey } = enc;
   const [brushRange, setBrushRange] = useState<DomainRect | null>(null);
 
+  const { run: onBrush, cancel } = useThrottledCallback(
+    setBrushRange,
+    brushThrottleInterval,
+  );
   const onXChange = useCallback(
     (key: string) => {
+      cancel();
       setXKey(key);
       setBrushRange(null);
     },
-    [setXKey],
+    [setXKey, cancel],
   );
   const onYChange = useCallback(
     (key: string) => {
+      cancel();
       setYKey(key);
       setBrushRange(null);
     },
-    [setYKey],
+    [setYKey, cancel],
   );
-
-  const onBrush = useThrottledCallback(setBrushRange, brushThrottleInterval);
 
   const filteredData = useMemo(
     () => filterByBrush(data, brushRange, xColumn.accessor, yColumn.accessor),

@@ -1,3 +1,4 @@
+import { Preset } from './Preset';
 import { clearButton } from './clearButton';
 import { HistogramPanel } from './HistogramPanel';
 import { attributes } from './config';
@@ -6,15 +7,14 @@ import { useDataset } from './useDataset';
 import { parsePenguinRow } from './parsePenguinRow';
 import type { PenguinRow } from './PenguinRow';
 import { DataStatus } from './DataStatus';
-
 const dataURL =
   import.meta.env.BASE_URL + 'datasets/palmer-penguins/penguins.csv';
-
 const grid = 'grid grid-cols-1 sm:grid-cols-2 flex-1 min-h-[400px] gap-2';
 
 export function CrossfilteredHistograms() {
   const { data, error } = useDataset<PenguinRow>(dataURL, parsePenguinRow);
-  const { filters, filteredData, change, clear } = useFilters(data);
+  const controls = useFilters(data);
+  const { filters, filteredData, change, clear } = controls;
   if (error || !data?.length || !filteredData) {
     return (
       <div className="relative h-full w-full">
@@ -30,9 +30,7 @@ export function CrossfilteredHistograms() {
           Clear filters
         </button>
       </header>
-      <p>
-        {filteredData.length} of {data.length} matching records
-      </p>
+      <Preset count={filteredData.length} total={data.length} {...controls} />
       <div className={grid}>
         {attributes.map((attribute) => (
           <HistogramPanel
