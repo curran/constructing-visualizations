@@ -10,6 +10,7 @@ The checked-in `package.json` provides a Vite development workflow:
 
 ```bash
 npm ci
+node scripts/check-book-data.mjs
 npm run dev
 npm run validate:examples
 npm run lint
@@ -22,6 +23,10 @@ npm run build
 - See [VizHub](https://vizhub.com/) for the visualization platform; this source repository is a separate educational project.
 
 CI runs on every PR targeting `main` and before deploying `main`. See the [CI runbook](docs/COURSE_CI.md) for required checks and deployment recovery.
+
+### Running the book examples
+
+Run the check above from the course root. It lists absent or empty files without downloading anything. For §9.4 run `node public/datasets/riaa-us-revenue/fetch-riaa-us-revenue.mjs`. For §10.5 run `node public/datasets/migrant-deaths/fetch-migrant-deaths.mjs`. To prepare both snapshots and atlas files together run `npm run validate:datasets:prepare`. Repeat the check and reload. Expect a labeled music streamgraph and an incident map above a monthly histogram. Offline, use Figures 9.7 and 10.7 for interpretation and defer the interaction exercises.
 
 ## Week 1
 

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useDimensions } from './useDimensions';
 import { useRevenueDataset } from './useRevenueDataset';
 import { prepareMusic, groupColors } from './musicModel';
+import { MusicStatus } from './MusicStatus';
 import { MusicPlot } from './MusicPlot';
 
 export function MusicStreamgraph() {
@@ -28,13 +29,7 @@ export function MusicStreamgraph() {
           </li>
         ))}
       </ul>
-      {error || (data && !model) ? (
-        <p role="alert">
-          Could not load the RIAA CSV. Run the dataset downloader.
-        </p>
-      ) : !data ? (
-        <p role="status">Loading historical music revenue…</p>
-      ) : null}
+      <MusicStatus error={error} loaded={!!data} valid={!!model} />
       <div ref={ref} className="flex-1 min-h-[260px] w-full">
         {model && dimensions && dimensions.width >= 120 && (
           <MusicPlot {...{ model, dimensions }} />
