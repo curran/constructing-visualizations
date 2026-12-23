@@ -34,6 +34,11 @@ export function useBrushBehavior(
       });
     behaviorRef.current = behavior;
     layer.call(behavior);
+    layer
+      .select('.selection')
+      .attr('fill', '#60a5fa')
+      .attr('fill-opacity', 0.12)
+      .attr('stroke', '#2563eb');
     return () => {
       layer.on('.brush', null);
       behaviorRef.current = null;

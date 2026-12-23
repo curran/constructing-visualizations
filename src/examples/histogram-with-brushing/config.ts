@@ -4,22 +4,22 @@ export type Interval = [number, number];
 export const attributes = [
   {
     key: 'body_mass_g',
-    label: 'Body mass (g)',
+    label: 'Body Mass (g)',
     value: (r: PenguinRow) => r.body_mass_g,
   },
   {
     key: 'bill_length_mm',
-    label: 'Bill length (mm)',
+    label: 'Bill Length (mm)',
     value: (r: PenguinRow) => r.bill_length_mm,
   },
   {
     key: 'bill_depth_mm',
-    label: 'Bill depth (mm)',
+    label: 'Bill Depth (mm)',
     value: (r: PenguinRow) => r.bill_depth_mm,
   },
   {
     key: 'flipper_length_mm',
-    label: 'Flipper length (mm)',
+    label: 'Flipper Length (mm)',
     value: (r: PenguinRow) => r.flipper_length_mm,
   },
 ] as const;
