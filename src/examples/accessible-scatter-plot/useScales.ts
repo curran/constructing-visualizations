@@ -1,10 +1,10 @@
 import type { Dimensions } from './useDimensions';
 import { useMemo } from 'react';
-import { extent } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import type { ScaleLinear } from 'd3-scale';
 import type { PenguinRow } from './PenguinRow';
 import type { Margin } from './margin';
+import { paddedExtent } from './paddedExtent';
 export interface Accessor {
   (row: PenguinRow): number;
 }
@@ -35,15 +35,14 @@ export function useScales({
     const valid = data.filter(
       (d) => Number.isFinite(xValue(d)) && Number.isFinite(yValue(d)),
     );
-    const [xMin, xMax] = extent(valid, xValue);
-    const [yMin, yMax] = extent(valid, yValue);
-    if (xMin === undefined || xMax === undefined) return null;
-    if (yMin === undefined || yMax === undefined) return null;
+    if (!valid.length) return null;
     const xScale = scaleLinear()
-      .domain([xMin, xMax])
+      .domain(paddedExtent(valid, xValue))
+      .nice()
       .range([margin.left, width - margin.right]);
     const yScale = scaleLinear()
-      .domain([yMin, yMax])
+      .domain(paddedExtent(valid, yValue))
+      .nice()
       .range([height - margin.bottom, margin.top]);
     return { xScale, yScale };
   }, [data, dimensions, margin, xValue, yValue]);
