@@ -16,5 +16,9 @@ export function useFilters(data: PenguinRow[] | null) {
       return next;
     });
   }
-  return { filters, filteredData, change, clear: () => setFilters({}) };
+  function preset() {
+    setFilters({ body_mass_g: [3500, 4000], bill_length_mm: [40, 45] });
+  }
+  const clear = () => setFilters({});
+  return { filters, filteredData, change, clear, preset };
 }
