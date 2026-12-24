@@ -30,14 +30,15 @@ jobs:
           - name: Build
             command: npm run build
           - name: Editorial browser regression
-            command: npx --no-install playwright test tests/browser/editorial-followup.spec.mjs --workers=2 --retries=0 --global-timeout=240000 --reporter=line
+            command: timeout 300s env DEBUG=pw:webserver ./node_modules/.bin/playwright test tests/browser/editorial-followup.spec.mjs --workers=2 --retries=0 --global-timeout=240000 --reporter=line
           - name: Example packaging
             command: npm run vizhub:package -- 020 && npm run vizhub:package -- 024 && npm run vizhub:package -- 033 && npm run vizhub:package -- 036 && npm run vizhub:package -- 040
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          # Playwright 1.50 predates Node 24; keep this arm on Node 22 LTS.
+          node-version: ${{ matrix.check.name == 'Editorial browser regression' && '22' || '24' }}
           cache: npm
       - run: npm ci
       # These two snapshots are generated locally and must not be uploaded
@@ -47,7 +48,13 @@ jobs:
         run: npm run validate:datasets:prepare
       - name: Install Chromium for focused browser check
         if: ${{ matrix.check.name == 'Editorial browser regression' }}
-        run: npx --no-install playwright install --with-deps chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Check editorial browser test discovery
+        if: ${{ matrix.check.name == 'Editorial browser regression' }}
+        run: |
+          node --version
+          ./node_modules/.bin/playwright --version
+          timeout 45s ./node_modules/.bin/playwright test tests/browser/editorial-followup.spec.mjs --list
       - run: ${{ matrix.check.command }}
   required:
     name: Course CI required
