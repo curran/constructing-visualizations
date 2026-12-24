@@ -33,7 +33,7 @@ export function Legend({
         <g transform={place(model.religionKeys.length)}>
           <rect x={0.5} y={0.5} width={9} height={9} {...missingStyle} />
           <text x={14} y={10} fontSize={10}>
-            No estimate
+            No usable row
           </text>
         </g>
       )}

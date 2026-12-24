@@ -14,7 +14,8 @@ export function religionPopulations(data: ReligionRow[]) {
     .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
     .slice(0, 10)
     .map(([code]) => code);
-  const religionKeys = [...new Set(filteredData.map(religion))].sort();
+  const keys = new Set(data.map(religion).filter(Boolean));
+  const religionKeys = [...keys].sort();
   const counts = rollup(
     filteredData,
     (rows) => (population(rows[0]) * share(rows[0])) / 100,
@@ -28,7 +29,7 @@ export function religionPopulations(data: ReligionRow[]) {
       count: counts.get(group)?.get(key),
     })),
   );
-  // A combination with no row has no estimate. It is not a zero.
+  // An absent lookup cannot establish a measured zero.
   const bars = cells.flatMap(({ group, key, count }) =>
     count === undefined ? [] : [{ group, key, low: 0, high: count }],
   );
