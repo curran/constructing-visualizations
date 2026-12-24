@@ -28,6 +28,8 @@ jobs:
             command: npm run lint
           - name: Build
             command: npm run build
+          - name: Editorial browser regression
+            command: npx --no-install playwright test tests/browser/editorial-followup.spec.mjs
           - name: Example packaging
             command: npm run vizhub:package -- 020 && npm run vizhub:package -- 024 && npm run vizhub:package -- 033 && npm run vizhub:package -- 036 && npm run vizhub:package -- 040
     steps:
@@ -42,6 +44,9 @@ jobs:
       - name: Prepare generated datasets for validation
         if: ${{ matrix.check.name == 'Example validation' || matrix.check.name == 'VizHub registry' }}
         run: npm run validate:datasets:prepare
+      - name: Install Chromium for focused browser check
+        if: ${{ matrix.check.name == 'Editorial browser regression' }}
+        run: npx --no-install playwright install --with-deps chromium
       - run: ${{ matrix.check.command }}
   required:
     name: Course CI required
