@@ -1,3 +1,4 @@
+import { representatives } from './sharedSites';
 import { Delaunay } from 'd3-delaunay';
 import type { PenguinRow } from './PenguinRow';
 import type { Scales } from './useScales';
@@ -17,10 +18,17 @@ export function voronoiCells(
   const right = width - margin.right;
   const bottom = height - margin.bottom;
   if (right <= margin.left || bottom <= margin.top) return null;
+  const { rows, indices } = representatives(data, xValue, yValue);
   const delaunay = Delaunay.from(
-    data,
+    rows,
     (d) => xScale(xValue(d)),
     (d) => yScale(yValue(d)),
   );
-  return delaunay.voronoi([margin.left, margin.top, right, bottom]);
+  const cells = delaunay.voronoi([margin.left, margin.top, right, bottom]);
+  return {
+    renderCell(index: number) {
+      const site = indices.get(data[index]);
+      return site === undefined ? null : cells.renderCell(site);
+    },
+  };
 }

@@ -1,3 +1,4 @@
+import { SharedPoints } from './SharedPoints';
 import { useDimensions } from './useDimensions';
 import { useExplorerScatter } from './useExplorerScatter';
 import { ExplorerHeader } from './ExplorerHeader';
@@ -17,6 +18,7 @@ export function Explorer() {
     <div className="flex w-full h-full">
       <ExplorerHeader />
       <div ref={divRef} className="relative flex-1 min-w-0">
+        <SharedPoints rows={filteredData} />
         <DataStatus data={data} error={error} />
         <svg
           className="absolute inset-0 w-full h-full"

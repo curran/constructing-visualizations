@@ -1,3 +1,5 @@
+import { SiteCount } from './SiteCount';
+import { SharedPoints } from './SharedPoints';
 import { useState } from 'react';
 import { useDimensions } from './useDimensions';
 import { usePenguinScatter } from './usePenguinScatter';
@@ -19,6 +21,7 @@ export function VanillaTooltips() {
 
   return (
     <div ref={divRef} className="relative w-full h-full">
+      <SharedPoints rows={filteredData} />
       <DataStatus data={data} error={error} />
       {dimensions && scales && (
         <ScatterLayers
@@ -38,6 +41,7 @@ export function VanillaTooltips() {
       )}
       {tooltip && hoveredRow && (
         <Tooltip x={tooltip.x} y={tooltip.y}>
+          <SiteCount rows={filteredData} row={hoveredRow} />
           <PenguinTooltipContent row={hoveredRow} />
         </Tooltip>
       )}

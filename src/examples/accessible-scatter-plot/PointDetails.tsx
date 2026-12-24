@@ -18,6 +18,7 @@ export function PointDetails({ id, row, index, count }: Props) {
         <div id={id}>
           Record {index + 1} of {count}: {row.species}, {row.island}. Bill
           length {row.bill_length_mm} mm; bill depth {row.bill_depth_mm} mm.
+          {' '}Year {row.year}. Mass {row.body_mass_g} g.
         </div>
       ) : (
         'No record selected.'
