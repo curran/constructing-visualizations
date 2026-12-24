@@ -9,6 +9,23 @@ export function matchesDate(date: number | null, selected: DateRange | null) {
   );
 }
 
+function utcInputDay(value: unknown) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+    return NaN;
+  const date = new Date(value);
+  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value
+    ? +date
+    : NaN;
+}
+
+export function dateInputRange(
+  first: unknown,
+  last: unknown,
+): DateRange | null {
+  const start = utcInputDay(first);
+  const end = utcInputDay(last);
+  return start <= end ? [start, end + day] : null;
+}
 const monthStart = (date: number, offset = 0) => {
   const utc = new Date(date);
   return Date.UTC(utc.getUTCFullYear(), utc.getUTCMonth() + offset);

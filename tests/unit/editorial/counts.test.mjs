@@ -77,3 +77,20 @@ test('FRED retains the interior gap and missing endpoint', async () => {
   assert.deepEqual(gaps('unemployment_rate'), ['2025-10-01']);
   assert.deepEqual(gaps('treasury_10y'), ['2026-01-01']);
 });
+
+for (const family of ['tooltips', 'vanilla-tooltips', 'scatter-plot-explorer']) {
+  test(family + ' keeps coincident birds accessible but uses one representative per site', async () => {
+    const { sharedSites, representatives } = await example(family + '/sharedSites');
+    const rows = brush({ x: [0, 100], y: [0, 100] });
+    const groups = sharedSites(rows, x, y);
+    const sites = representatives(rows, x, y);
+    assert.equal(groups.size, 338);
+    assert.equal(sites.rows.length, 338);
+    assert.equal(sites.indices.size, 338);
+    const twins = groups.get('37.9, 18.6');
+    assert.deepEqual(twins.map(row => row.body_mass_g), [3150, 2925]);
+    const index = sites.indices.get(twins[0]);
+    assert.equal(sites.rows[index], twins[0]);
+    assert.equal(sites.indices.has(twins[1]), false);
+  });
+}
