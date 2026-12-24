@@ -1,3 +1,4 @@
+import { Neighbors } from './Neighbors';
 import { useEffect, useMemo, useRef } from 'react';
 import { runNetwork } from './runNetwork';
 import { episodeGraph } from './starWarsNetwork';
@@ -5,7 +6,6 @@ import { useDimensions } from './useDimensions';
 import { useStarWarsDataset } from './useStarWarsDataset';
 import { NetworkCredit } from './NetworkCredit';
 import { ResetButton } from './ResetButton';
-
 export function InteractiveStarWarsNetwork() {
   const { data, error } = useStarWarsDataset();
   const { ref, dimensions } = useDimensions();
@@ -43,6 +43,7 @@ export function InteractiveStarWarsNetwork() {
           <g ref={layer} />
         </svg>
       </div>
+      {graph && <Neighbors graph={graph} />}
       <NetworkCredit />
     </main>
   );

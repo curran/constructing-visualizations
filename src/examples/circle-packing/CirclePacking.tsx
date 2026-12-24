@@ -1,3 +1,4 @@
+import { CountryFinder } from './CountryFinder';
 import { useEffect, useRef } from 'react';
 import { select } from 'd3-selection';
 import { renderCircles } from './renderCircles';
@@ -21,6 +22,9 @@ export function CirclePacking() {
     <main className="flex flex-col w-full h-full">
       <header className="p-2 text-center text-xl">{rootLabel}</header>
       <RegionKey regions={regions} color={color} />
+      {data && model?.value && (
+        <CountryFinder rows={data.hierarchy} missing={model.value.missing} />
+      )}
       <div ref={ref} className="relative flex-1 min-h-0">
         <svg
           className="absolute inset-0 w-full h-full"
