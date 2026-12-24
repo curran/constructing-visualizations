@@ -1,3 +1,4 @@
+import { Coverage } from './Coverage';
 import { useEffect, useMemo, useRef } from 'react';
 import { useCountyIncome } from './useCountyIncome';
 import { useCountyGeometry } from './useCountyGeometry';
@@ -7,7 +8,6 @@ import { makePath } from './projection';
 import { incomeLookup } from './incomeLookup';
 import { renderCounties } from './renderCounties';
 import { CountyChoroplethView } from './CountyChoroplethView';
-
 export function CountyChoropleth() {
   const { data: geometry, error: geometryError } = useCountyGeometry();
   const { data: rows, error: incomeError } = useCountyIncome();
@@ -31,9 +31,16 @@ export function CountyChoropleth() {
   }, [geometry, lookup, path]);
   const error = geometryError || incomeError;
   return (
+    <div className="flex h-full flex-col">
+      {geometry && rows && lookup && (
+        <Coverage {...{ geometry, rows, lookup }} />
+      )}
+      <div className="relative min-h-0 flex-1">
     <CountyChoroplethView
-      {...{ geometry, dimensions, matched, error, layer, ref }}
-      ready={path !== null}
-    />
+          {...{ geometry, dimensions, matched, error, layer, ref }}
+          ready={path !== null}
+        />
+      </div>
+    </div>
   );
 }
