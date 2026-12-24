@@ -12,7 +12,8 @@ concurrency:
 jobs:
   validate:
     name: ${{ matrix.check.name }}
-    runs-on: ubuntu-latest
+    # The pinned Playwright 1.50 does not support Ubuntu 26.04.
+    runs-on: ${{ matrix.check.name == 'Editorial browser regression' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
