@@ -30,7 +30,7 @@ jobs:
           - name: Build
             command: npm run build
           - name: Editorial browser regression
-            command: npx --no-install playwright test tests/browser/editorial-followup.spec.mjs
+            command: npx --no-install playwright test tests/browser/editorial-followup.spec.mjs --workers=2 --retries=0 --global-timeout=240000 --reporter=line
           - name: Example packaging
             command: npm run vizhub:package -- 020 && npm run vizhub:package -- 024 && npm run vizhub:package -- 033 && npm run vizhub:package -- 036 && npm run vizhub:package -- 040
     steps:
