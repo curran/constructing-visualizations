@@ -28,3 +28,21 @@ test('income lookup preserves leading zeros and drops invalid values', () => {
     { GEOID: '01003', median_household_income: NaN }];
   assert.deepEqual([...incomeLookup(rows)], [['01001', 65000]]);
 });
+
+test('inclusive UTC date controls use the same half-open day boundaries', () => {
+  const { dateInputRange, matchesDate } = helpers('migrant-deaths-explorer/dates');
+  const before = Date.UTC(2019, 0, 31);
+  const [first, through, after] = [1, 2, 3].map(day => Date.UTC(2019, 1, day));
+  const range = dateInputRange('2019-02-01', '2019-02-02');
+  assert.deepEqual(range, [first, after]);
+  assert.equal(matchesDate(before, range), false);
+  assert.equal(matchesDate(first, range), true);
+  assert.equal(matchesDate(through, range), true);
+  assert.equal(matchesDate(after, range), false);
+  assert.deepEqual(dateInputRange('2019-02-01', '2019-02-01'), [first, through]);
+  assert.equal(dateInputRange('2019-02-02', '2019-02-01'), null);
+  assert.equal(dateInputRange('', '2019-02-01'), null);
+  assert.equal(dateInputRange(null, '2019-02-01'), null);
+  assert.equal(dateInputRange('2019-02-30', '2019-03-03'), null);
+  assert.equal(dateInputRange('2019-02-01T12:00:00', '2019-03-03'), null);
+});

@@ -19,7 +19,7 @@
     "scatter-plot-explorer": ["ScatterPlotExplorer.tsx", "DataProvider.tsx", "InteractionContext.ts", "InteractionProvider.tsx", "Explorer.tsx", "Marks.tsx", "markAppearance.ts", "renderMarks.ts"],
     "species-bar-chart": ["SpeciesBarChart.tsx", "useAggregatedData.ts", "measures.ts", "useScales.ts", "renderBars.ts"],
     "scatter-plot-and-bar-chart": ["ScatterPlotAndBarChart.tsx", "ScatterPlot.tsx", "SpeciesBarChart.tsx", "renderBars.ts", "highlight.ts"],
-    "brush-scatter-to-bars": ["BrushScatterToBars.tsx", "useBrushSelection.ts", "renderBrushOverlay.ts", "brushProjection.ts", "useThrottledCallback.ts", "brushPredicate.ts", "useBarView.ts", "BackgroundBars.tsx", "growBars.ts", "focus.ts", "BrushOverlay.tsx"],
+    "brush-scatter-to-bars": ["BrushScatterToBars.tsx", "useBrushSelection.ts", "renderBrushOverlay.ts", "brushProjection.ts", "useThrottledCallback.ts", "throttle.ts", "brushPredicate.ts", "useBarView.ts", "BackgroundBars.tsx", "growBars.ts", "focus.ts", "BrushOverlay.tsx"],
     "basic-histogram": ["config.ts", "useBins.ts", "useScales.ts", "renderMarks.ts", "Marks.tsx", "Axes.tsx", "Labels.tsx", "BasicHistogram.tsx"],
     "single-histogram": ["attributes.ts", "binAccessors.ts", "useHistogramBins.ts", "useHistogramControls.ts", "histogramReadout.ts", "HistogramHeader.tsx", "SingleHistogram.tsx", "Bars.tsx", "renderBars.ts", "enterBars.ts", "exitBars.ts", "renderBarHighlight.ts"],
     "small-multiples-histograms": ["histogramDefinitions.ts", "prepareHistograms.ts", "Histogram.tsx", "SmallMultiplesHistograms.tsx"],

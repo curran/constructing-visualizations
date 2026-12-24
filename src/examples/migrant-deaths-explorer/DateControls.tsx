@@ -1,30 +1,33 @@
+import { useEffect, useRef } from 'react';
 import type { DateRange, Incident } from './types';
-import { day, matchesDate } from './dates';
-
+import { day, matchesDate, dateInputRange } from './dates';
 interface Props {
   rows: Incident[];
   range: DateRange | null;
   set: (range: DateRange | null) => void;
 }
-
 const iso = (time: number) => new Date(time).toISOString().slice(0, 10);
-
 export function DateControls({ rows, range, set }: Props) {
   const selected = rows.filter((row) => matchesDate(row.date, range));
   const mapped = selected.filter((row) => row.coordinates);
   const unknown = mapped.filter((row) => row.total === null);
   const start = range ? iso(range[0]) : '';
   const end = range ? iso(range[1] - day) : '';
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => formRef.current?.reset(), [start, end]);
+  function clear() {
+    formRef.current?.reset();
+    set(null);
+  }
   return (
     <form
-      key={start + end}
+      ref={formRef}
       className="flex flex-wrap gap-2 text-sm"
       onSubmit={(event) => {
         event.preventDefault();
         const form = new FormData(event.currentTarget);
-        const first = Date.parse(String(form.get('first')));
-        const last = Date.parse(String(form.get('last')));
-        if (first <= last) set([first, last + day]);
+        const next = dateInputRange(form.get('first'), form.get('last'));
+        if (next) set(next);
         else window.alert('Choose an end date on or after the start.');
       }}
     >
@@ -35,7 +38,7 @@ export function DateControls({ rows, range, set }: Props) {
         Through <input type="date" name="last" defaultValue={end} required />
       </label>
       <button className="border px-2">Apply UTC dates</button>
-      <button type="button" onClick={() => set(null)}>
+      <button type="button" onClick={clear}>
         All dates
       </button>
       <output>
