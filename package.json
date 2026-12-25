@@ -15,6 +15,7 @@
     "vizhub:package": "node scripts/package-vizhub-example.mjs",
     "vizhub:compare": "node scripts/compare-vizhub-example.mjs",
     "vizhub:validate": "node scripts/validate-vizhub-registry.mjs",
+    "vizhub-export": "node scripts/vizhub-export.mjs",
     "validate:source-readability": "node scripts/validate-source-readability.mjs",
     "validate:publication": "node scripts/validate-publication-sources.mjs",
     "capture:screenshots": "node scripts/capture-screenshots.mjs",
