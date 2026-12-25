@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474" height="152" viewBox="0 0 474 152" role="img" aria-labelledby="title description">
+  <title id="title">Teams and Machines</title>
+  <desc id="description">A loop between teams and machines. Teams perceive what machines present, then interact, which changes what the machines present next.</desc>
+  <rect x="0" y="0" width="474" height="36" fill="#F8F8F8"/>
+  <rect x="0" y="116" width="474" height="36" fill="#F8F8F8"/>
+  <text x="12" y="23" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="start" fill="#555555">machines</text>
+  <text x="12" y="139" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="start" fill="#555555">teams</text>
+
+  <g data-loop="1" transform="translate(24 0)">
+    <path data-flow="interaction-to-perception" d="M180 60 A62.1 62.1 0 0 0 60 60" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+    <path d="M60 60 L65.7 52.2 L58.9 50.4 Z" fill="#111111"/>
+    <text x="60" y="81" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="middle" fill="#555555">perception</text>
+    <text x="180" y="81" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="middle" fill="#555555">interaction</text>
+    <path data-flow="perception-to-interaction" d="M60 92 A62.1 62.1 0 0 0 180 92" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+    <path d="M180 92 L181.1 101.6 L174.3 99.8 Z" fill="#111111"/>
+  </g>
+
+  <g data-loop="2" transform="translate(24 0)">
+    <path data-flow="interaction-to-perception" d="M390 60 A62.1 62.1 0 0 0 270 60" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+    <path d="M270 60 L275.7 52.2 L268.9 50.4 Z" fill="#111111"/>
+    <text x="270" y="81" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="middle" fill="#555555">perception</text>
+    <text x="390" y="81" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="middle" fill="#555555">interaction</text>
+    <path data-flow="perception-to-interaction" d="M270 92 A62.1 62.1 0 0 0 390 92" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+    <path d="M390 92 L391.1 101.6 L384.3 99.8 Z" fill="#111111"/>
+  </g>
+</svg>

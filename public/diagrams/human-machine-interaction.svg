@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="180" viewBox="0 -8 400 180" role="img" aria-labelledby="title description">
+  <title id="title">Human Machine Interaction</title>
+  <desc id="description">A loop between a machine and a human. The human perceives what the machine presents, then interacts, which changes what the machine presents next.</desc>
+  <rect x="0" y="-8" width="400" height="51" fill="#F8F8F8"/>
+  <rect x="0" y="121" width="400" height="51" fill="#F8F8F8"/>
+  <text x="20" y="23" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="start" fill="#555555">machine</text>
+  <text x="20" y="152" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="start" fill="#555555">human</text>
+  <path data-flow="interaction-to-perception" d="M267 62 A69.38 69.38 0 0 0 135.89 53.48" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M133 62 L132.49 52.32 L139.3 54.64 Z" fill="#111111"/>
+  <text x="133" y="83" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="middle" fill="#555555">perception</text>
+  <text x="267" y="83" data-role="label" font-family="Epigrafica, sans-serif" font-size="15" text-anchor="middle" fill="#555555">interaction</text>
+  <path data-flow="perception-to-interaction" d="M133 98 A69.38 69.38 0 0 0 264.11 106.52" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M267 98 L267.51 107.68 L260.7 105.36 Z" fill="#111111"/>
+</svg>
