@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 test('diagram registry matches the standalone SVG assets', () => {
   const diagrams = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
-  assert.equal(diagrams.length, 45);
+  assert.equal(diagrams.length, 46);
   assert.deepEqual([...new Set(diagrams.map(d => d.chapter))],
     Array.from({ length: 12 }, (_, i) => i + 1));
   assert.ok(diagrams.some(d => d.id === 'animation-frame-throttling' && d.chapter === 12));
@@ -35,7 +35,10 @@ test('diagram typography, artboards, ink and semantic exceptions', () => {
     );
     const root = attrs(svg.split('>')[0]);
     const [x, y, width, height] = root.viewBox.split(' ').map(Number);
-    assert.deepEqual([x, width, +root.width, +root.height], [0, style.width, width, height], id);
+    assert.deepEqual([x, +root.width, +root.height], [0, width, height], id);
+    // A wider diagram shrinks to the same printed width, and so does its text.
+    assert.ok(width >= style.width, id);
+    const printScale = style.width / width;
     assert.ok(Number.isFinite(y) && height > 0, id);
     assert.equal(root['aria-labelledby'], 'title description');
     assert.doesNotMatch(svg, /\b(?:style|marker-\w+)=|DejaVu|#192e40/i);
@@ -52,8 +55,8 @@ test('diagram typography, artboards, ink and semantic exceptions', () => {
       const a = attrs(tag);
       const [family, minimumSize] = style.roles[a['data-role']] ?? [];
       assert.equal(a['font-family'], family, id);
-      // Role sizes are minimums. A diagram may use larger text for emphasis.
-      assert.ok(+a['font-size'] >= minimumSize, id);
+      // Role sizes are printed minimums. A diagram may use larger text for emphasis.
+      assert.ok(+a['font-size'] * printScale >= minimumSize, id);
       assert.ok(+a.x >= 0 && +a.x <= width && +a.y >= y + 9 && +a.y <= y + height - 2, id);
     }
   }
