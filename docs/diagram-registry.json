@@ -28,6 +28,13 @@
     "filename": "unidirectional-data-flow.svg"
   },
   {
+    "id": "human-machine-interaction",
+    "title": "Human Machine Interaction",
+    "chapter": 1,
+    "description": "A loop between a machine and a human. The human perceives what the machine presents, then interacts, which changes what the machine presents next.",
+    "filename": "human-machine-interaction.svg"
+  },
+  {
     "id": "ownership",
     "title": "Rendering ownership",
     "chapter": 1,
