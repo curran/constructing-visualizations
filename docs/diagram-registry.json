@@ -35,6 +35,13 @@
     "filename": "human-machine-interaction.svg"
   },
   {
+    "id": "teams-and-machines",
+    "title": "Teams and Machines",
+    "chapter": 1,
+    "description": "A loop between teams and machines. Teams perceive what machines present, then interact, which changes what the machines present next.",
+    "filename": "teams-and-machines.svg"
+  },
+  {
     "id": "ownership",
     "title": "Rendering ownership",
     "chapter": 1,
