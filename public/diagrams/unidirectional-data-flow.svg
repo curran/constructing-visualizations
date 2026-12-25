@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="172" viewBox="0 0 400 172" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="180" viewBox="0 -8 400 180" role="img" aria-labelledby="title description">
   <title id="title">Unidirectional Data Flow</title>
   <desc id="description">An event listener changes state when a person interacts, and the application renders from that state. The person perceives and interprets the result, then decides how to act again.</desc>
   <rect x="0" y="121" width="400" height="51" fill="#F8F8F8"/>
-  <text x="200" y="16" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#111111">change state</text>
-  <path data-flow="interact-to-render" d="M267 62 C249 5 151 5 133 62" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M133 62 L132 53 L139 56 Z" fill="#111111"/>
-  <text x="133" y="83" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">render</text>
-  <text x="267" y="83" data-role="label" font-family="Epigrafica, sans-serif" font-size="10" text-anchor="middle" fill="#111111">interact</text>
+  <text x="200" y="2" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">change state</text>
+  <path data-flow="interact-to-render" d="M267 62 A69.38 69.38 0 0 0 135.89 53.48" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M133 62 L132.49 52.32 L139.3 54.64 Z" fill="#111111"/>
+  <text x="133" y="83" data-role="label" font-family="Epigrafica, sans-serif" font-size="13" text-anchor="middle" fill="#555555">render</text>
+  <text x="267" y="83" data-role="label" font-family="Epigrafica, sans-serif" font-size="13" text-anchor="middle" fill="#555555">interact</text>
   <text x="122" y="102" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="end" fill="#555555">idempotent rendering</text>
   <text x="278" y="62" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="start" fill="#555555">event listener</text>
-  <path data-flow="render-to-interact" d="M133 98 C151 155 249 155 267 98" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M267 98 L268 107 L261 104 Z" fill="#111111"/>
-  <text x="111" y="152" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">perception &amp; cognition</text>
-  <text x="289" y="152" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">volition &amp; action</text>
+  <path data-flow="render-to-interact" d="M133 98 A69.38 69.38 0 0 0 264.11 106.52" fill="none" stroke="#111111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M267 98 L267.51 107.68 L260.7 105.36 Z" fill="#111111"/>
+  <text x="111" y="149.5" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">perception &amp; cognition</text>
+  <text x="289" y="149.5" data-role="note" font-family="Epigrafica, sans-serif" font-size="9" text-anchor="middle" fill="#555555">volition &amp; action</text>
 </svg>
