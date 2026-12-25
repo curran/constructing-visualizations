@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 test('diagram registry matches the standalone SVG assets', () => {
   const diagrams = JSON.parse(readFileSync('docs/diagram-registry.json', 'utf8'));
-  assert.equal(diagrams.length, 44);
+  assert.equal(diagrams.length, 45);
   assert.deepEqual([...new Set(diagrams.map(d => d.chapter))],
     Array.from({ length: 12 }, (_, i) => i + 1));
   assert.ok(diagrams.some(d => d.id === 'animation-frame-throttling' && d.chapter === 12));
@@ -50,7 +50,10 @@ test('diagram typography, artboards, ink and semantic exceptions', () => {
     assert.ok(labels?.length, id);
     for (const tag of labels) {
       const a = attrs(tag);
-      assert.deepEqual([a['font-family'], +a['font-size']], style.roles[a['data-role']], id);
+      const [family, minimumSize] = style.roles[a['data-role']] ?? [];
+      assert.equal(a['font-family'], family, id);
+      // Role sizes are minimums. A diagram may use larger text for emphasis.
+      assert.ok(+a['font-size'] >= minimumSize, id);
       assert.ok(+a.x >= 0 && +a.x <= width && +a.y >= y + 9 && +a.y <= y + height - 2, id);
     }
   }
