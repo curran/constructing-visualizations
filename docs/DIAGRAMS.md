@@ -46,6 +46,8 @@ No example IDs or curriculum nodes are allocated by this feature.
 2. Add a chapter-ordered entry with a unique lowercase slug, title, chapter,
    description and matching slug.svg filename. Keep published slugs stable.
 3. Write standalone UTF-8 SVG with a 400-unit wide, content-height viewBox and matching dimensions.
+   A diagram may be wider if its text still meets the minimum sizes once it is
+   scaled down to 400 units.
    Use title and desc elements referenced by aria-labelledby. Match their text
    to the registry. Use inline presentation attributes, no CSS, active content,
    embedded images, links, remote fonts or other resource references.
