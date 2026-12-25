@@ -2,7 +2,27 @@
 
 The Diagrams entry is a separate page, not a numbered runnable example. The
 registry defines gallery order, descriptive slugs, chapter associations and
-accessible descriptions. The SVGs under `public/diagrams/` are canonical.
+accessible descriptions. The SVGs under `public/diagrams/` are canonical,
+except those listed in [vizhub-exports.json](vizhub-exports.json).
+
+## Diagrams edited in VizHub
+
+VizHub is the source of truth for the diagrams in
+[vizhub-exports.json](vizhub-exports.json). Edit them there, not here. Then run:
+
+```bash
+npm run vizhub-export
+npm run test:unit
+```
+
+The export copies the latest saved version of each public viz over the SVG in
+this repository. It needs no API key. Review the diff before committing. If you
+change a title or description in VizHub, update the registry to match.
+
+To add one, keep the SVG in its own file in the viz, then add its viz ID, file
+name and destination to `vizhub-exports.json`, and an entry to the registry.
+
+## Asset history
 
 Initial assets were extracted from the five inline SVGs at
 https://vizhub.com/curran/textbook-diagrams (saved revision
@@ -32,6 +52,7 @@ No example IDs or curriculum nodes are allocated by this feature.
 4. At 33 picas wide, 10 SVG units give roughly 10 pt labels. Use 9 for notes.
    Label text uses Epigrafica at 10, annotations 9, code and identifiers
    Inconsolata 9.5, math CMU Serif (Computer Modern Unicode) 10.5.
+   These sizes are minimums. Larger text is allowed for emphasis.
    Set data-role, font-family and font-size on every text element.
    Use 1-unit primary lines, 0.75 secondary lines, 0.6 guides, 4–5 unit
    arrowheads, and 2-unit radii on grouping panels. Keep about 5 units
