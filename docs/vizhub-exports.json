@@ -18,5 +18,15 @@
         "to": "public/diagrams/human-machine-interaction.svg"
       }
     ]
+  },
+  {
+    "name": "Teams and Machines",
+    "vizId": "oYBfjpfH9MDmBXxHbZbmn",
+    "files": [
+      {
+        "from": "teams-and-machines.svg",
+        "to": "public/diagrams/teams-and-machines.svg"
+      }
+    ]
   }
 ]
