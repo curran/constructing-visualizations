@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Unidirectional Data Flow",
+    "vizId": "Q3xvuC_VeHU-x6A8XmmgE",
+    "files": [
+      {
+        "from": "unidirectional-data-flow.svg",
+        "to": "public/diagrams/unidirectional-data-flow.svg"
+      }
+    ]
+  },
+  {
+    "name": "Human Machine Interaction",
+    "vizId": "Km1n8oRWjdvn2YaK3o7I2",
+    "files": [
+      {
+        "from": "human-machine-interaction.svg",
+        "to": "public/diagrams/human-machine-interaction.svg"
+      }
+    ]
+  }
+]
